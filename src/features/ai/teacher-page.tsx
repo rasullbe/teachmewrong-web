@@ -101,7 +101,7 @@ export function TeacherPage() {
       />
 
       {!canUseAi ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-warning bg-warning-soft/40 px-4 py-3 text-[13px] leading-relaxed text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-warning bg-warning-soft/40 px-4 py-3 text-caption leading-relaxed text-muted">
           <span>{t('api.state.aiRequired')}</span>
           <Button asChild variant="outline" size="sm">
             <Link to="/auth/sign-in"><KeyRound className="h-3.5 w-3.5" />{t('nav.signIn')}</Link>
@@ -109,13 +109,13 @@ export function TeacherPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-        <Panel className="flex min-h-[620px] flex-col">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+        <Panel className="flex flex-col">
           <PanelHeader
             title={t('teacher.conversation')}
-            action={<span className="flex items-center gap-1.5 text-[13px] text-muted"><Bot className="h-3.5 w-3.5" />{topicTitle}</span>}
+            action={<span className="flex items-center gap-1.5 text-caption text-muted"><Bot className="h-3.5 w-3.5" />{topicTitle}</span>}
           />
-          <div ref={scrollRef} className="tmw-scrollbar flex-1 space-y-5 overflow-y-auto p-5">
+          <div ref={scrollRef} className="tmw-scrollbar max-h-[620px] min-h-[220px] flex-1 space-y-5 overflow-y-auto p-5">
             {messages.map((message) => (
               <article
                 key={message.id}
@@ -128,11 +128,11 @@ export function TeacherPage() {
               </article>
             ))}
             {pending ? (
-              <p className="flex items-center gap-2 text-[13px] text-muted" role="status">
+              <p className="flex items-center gap-2 text-caption text-muted" role="status">
                 <Sparkles className="h-3.5 w-3.5 animate-pulse text-navy" />{t('teacher.thinking')}
               </p>
             ) : null}
-            {error ? <p className="border-l-2 border-danger bg-danger-soft/50 p-3 text-[13px] text-danger" role="alert">{error}</p> : null}
+            {error ? <p className="border-l-2 border-danger bg-danger-soft/50 p-3 text-caption text-danger" role="alert">{error}</p> : null}
           </div>
           <form onSubmit={onSubmit} className="border-t border-line p-4">
             <label htmlFor="teacher-message" className="sr-only">{t('teacher.placeholder')}</label>
@@ -144,7 +144,7 @@ export function TeacherPage() {
               className="min-h-20"
             />
             <div className="mt-3 flex items-center justify-between gap-3">
-              <p className="text-[13px] text-subtle">{canUseAi ? t('teacher.context') : t('api.state.local')}</p>
+              <p className="text-caption text-subtle">{canUseAi ? t('teacher.context') : t('api.state.aiRequired')}</p>
               <Button type="submit" size="sm" disabled={!input.trim() || pending || !canUseAi || backend.topicId === null}>
                 {t('teacher.send')}<ArrowUp className="h-3.5 w-3.5" />
               </Button>
@@ -179,7 +179,7 @@ export function TeacherPage() {
                 </Select>
               </Field>
               <Badge tone="navy">{topicTitle}</Badge>
-              {backend.isLoading ? <p className="text-[13px] text-muted">{t('common.loading')}</p> : null}
+              {backend.isLoading ? <p className="text-caption text-muted">{t('common.loading')}</p> : null}
             </div>
           </Panel>
           <Panel>
@@ -190,7 +190,7 @@ export function TeacherPage() {
                   key={suggestion}
                   type="button"
                   onClick={() => void ask(suggestion)}
-                  className="border border-line px-3 py-2 text-left text-[13px] font-semibold text-navy transition-colors hover:border-line-strong hover:bg-navy-soft/50 disabled:cursor-not-allowed disabled:text-muted"
+                  className="border border-line px-3 py-2 text-left text-caption font-semibold text-navy transition-colors hover:border-line-strong hover:bg-navy-soft/50 disabled:cursor-not-allowed disabled:text-muted"
                   disabled={pending || !canUseAi || backend.topicId === null}
                 >
                   {suggestion}
