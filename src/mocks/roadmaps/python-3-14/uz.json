@@ -1,0 +1,1312 @@
+{
+  "id": "python-3-14",
+  "name": "TEACH ME WRONG: Python 3.14 Backend o‘quv yo‘li",
+  "area": "Backend",
+  "programmingLanguage": "Python",
+  "contentLanguage": "ru",
+  "languageVersion": "Python 3.14",
+  "technologyStack": [
+    "FastAPI",
+    "Django",
+    "PostgreSQL"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Python asoslari va muhit",
+      "topics": [
+        {
+          "order": 1,
+          "title": "Python nima va u qayerda qo‘llanadi"
+        },
+        {
+          "order": 2,
+          "title": "Python tarixi va til falsafasi"
+        },
+        {
+          "order": 3,
+          "title": "Python 3.14 o‘rnatish"
+        },
+        {
+          "order": 4,
+          "title": "CPython va Pythonning boshqa implementatsiyalari"
+        },
+        {
+          "order": 5,
+          "title": "Interpreter va interaktiv REPL rejimi"
+        },
+        {
+          "order": 6,
+          "title": "Python dasturlarini ishga tushirish"
+        },
+        {
+          "order": 7,
+          "title": "Python loyihasi tuzilmasi"
+        },
+        {
+          "order": 8,
+          "title": "O‘zgaruvchilar va nomlash qoidalari"
+        },
+        {
+          "order": 9,
+          "title": "Izohlar va kodni hujjatlashtirish"
+        },
+        {
+          "order": 10,
+          "title": "PEP 8 va kod uslubi"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Python asosiy sintaksisi",
+      "topics": [
+        {
+          "order": 11,
+          "title": "Ma’lumot turlari va dinamik tiplar"
+        },
+        {
+          "order": 12,
+          "title": "Son ma’lumot turlari"
+        },
+        {
+          "order": 13,
+          "title": "Satrlar va satr amallari"
+        },
+        {
+          "order": 14,
+          "title": "Boolean va mantiqiy qiymatlar"
+        },
+        {
+          "order": 15,
+          "title": "Tur konversiyasi"
+        },
+        {
+          "order": 16,
+          "title": "Operatorlar va amallar ustunligi"
+        },
+        {
+          "order": 17,
+          "title": "if, elif, else shart konstruksiyalari"
+        },
+        {
+          "order": 18,
+          "title": "for va while tsikllari"
+        },
+        {
+          "order": 19,
+          "title": "break, continue va pass"
+        },
+        {
+          "order": 20,
+          "title": "Ichma-ich tsikllar va shartlar"
+        },
+        {
+          "order": 21,
+          "title": "Taqqoslash operatorlari va mantiqiy operatorlar"
+        },
+        {
+          "order": 22,
+          "title": "Kiritish va chiqarish"
+        },
+        {
+          "order": 23,
+          "title": "Satr formatlash va f-stringlar"
+        },
+        {
+          "order": 24,
+          "title": "None bilan ishlash"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Kolleksiyalar va ma’lumot tuzilmalari",
+      "topics": [
+        {
+          "order": 25,
+          "title": "Ro‘yxatlar (List)"
+        },
+        {
+          "order": 26,
+          "title": "Tuplar (Tuple)"
+        },
+        {
+          "order": 27,
+          "title": "To‘plamlar (Set)"
+        },
+        {
+          "order": 28,
+          "title": "Lug‘atlar (Dictionary)"
+        },
+        {
+          "order": 29,
+          "title": "Indekslash va slicing"
+        },
+        {
+          "order": 30,
+          "title": "Collection metodlari"
+        },
+        {
+          "order": 31,
+          "title": "Ichma-ich collectionlar"
+        },
+        {
+          "order": 32,
+          "title": "List comprehensionlar"
+        },
+        {
+          "order": 33,
+          "title": "Dictionary va set comprehensions"
+        },
+        {
+          "order": 34,
+          "title": "Collectionlarni ochish"
+        },
+        {
+          "order": 35,
+          "title": "Iteratorlar va iterable"
+        },
+        {
+          "order": 36,
+          "title": "Generatorlar va yield"
+        },
+        {
+          "order": 37,
+          "title": "Collectionlar bilan ishlash uchun built-in funksiyalar"
+        },
+        {
+          "order": 38,
+          "title": "Ma’lumot tuzilmalarining taqqoslanishi va ularning unumdorligi"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Funksiyalar va funksional imkoniyatlar",
+      "topics": [
+        {
+          "order": 39,
+          "title": "Funksiyani e’lon qilish va chaqirish"
+        },
+        {
+          "order": 40,
+          "title": "Funksiya argumentlari va parametrlari"
+        },
+        {
+          "order": 41,
+          "title": "Pozitsion va nomlangan argumentlar"
+        },
+        {
+          "order": 42,
+          "title": "Argumentlarning standart qiymatlari"
+        },
+        {
+          "order": 43,
+          "title": "*args va **kwargs"
+        },
+        {
+          "order": 44,
+          "title": "Qaytariladigan qiymatlar"
+        },
+        {
+          "order": 45,
+          "title": "O‘zgaruvchilar doirasi"
+        },
+        {
+          "order": 46,
+          "title": "LEGB qoidasi"
+        },
+        {
+          "order": 47,
+          "title": "Lambda funksiyalari"
+        },
+        {
+          "order": 48,
+          "title": "Yuqori tartibli funksiyalar"
+        },
+        {
+          "order": 49,
+          "title": "Closurelar"
+        },
+        {
+          "order": 50,
+          "title": "Decoratorlar"
+        },
+        {
+          "order": 51,
+          "title": "Rekursiya"
+        },
+        {
+          "order": 52,
+          "title": "Funksiya tipi annotatsiyalari"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Obyektga yo‘naltirilgan dasturlash",
+      "topics": [
+        {
+          "order": 53,
+          "title": "Python’dagi OOP asoslari"
+        },
+        {
+          "order": 54,
+          "title": "Classlar va obyektlar"
+        },
+        {
+          "order": 55,
+          "title": "Atributlar va metodlar"
+        },
+        {
+          "order": 56,
+          "title": "__init__ konstruktori"
+        },
+        {
+          "order": 57,
+          "title": "self va cls"
+        },
+        {
+          "order": 58,
+          "title": "Inkapsulyatsiya"
+        },
+        {
+          "order": 59,
+          "title": "Meros olish"
+        },
+        {
+          "order": 60,
+          "title": "Polimorfizm"
+        },
+        {
+          "order": 61,
+          "title": "Abstraksiya"
+        },
+        {
+          "order": 62,
+          "title": "Ko‘p meros olish"
+        },
+        {
+          "order": 63,
+          "title": "MRO va super()"
+        },
+        {
+          "order": 64,
+          "title": "Class metodlari va static metodlar"
+        },
+        {
+          "order": 65,
+          "title": "Property va @property"
+        },
+        {
+          "order": 66,
+          "title": "Magic metodlar"
+        },
+        {
+          "order": 67,
+          "title": "Dunder metodlar"
+        },
+        {
+          "order": 68,
+          "title": "Dataclasslar"
+        },
+        {
+          "order": 69,
+          "title": "Enum"
+        },
+        {
+          "order": 70,
+          "title": "Composition va aggregation"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Python ilg'or imkoniyatlari",
+      "topics": [
+        {
+          "order": 71,
+          "title": "Modullar va import"
+        },
+        {
+          "order": 72,
+          "title": "O‘z modullarini yaratish"
+        },
+        {
+          "order": 73,
+          "title": "Paketlar va paket tuzilmasi"
+        },
+        {
+          "order": 74,
+          "title": "init.py"
+        },
+        {
+          "order": 75,
+          "title": "Mutlaq va nisbiy importlar"
+        },
+        {
+          "order": 76,
+          "title": "Exception tizimi"
+        },
+        {
+          "order": 77,
+          "title": "try, except, else va finally"
+        },
+        {
+          "order": 78,
+          "title": "O‘z exceptionlarini yaratish"
+        },
+        {
+          "order": 79,
+          "title": "Context managerlar"
+        },
+        {
+          "order": 80,
+          "title": "with va contextmanager operatori"
+        },
+        {
+          "order": 81,
+          "title": "Fayllar bilan ishlash"
+        },
+        {
+          "order": 82,
+          "title": "JSON o‘qish va yozish"
+        },
+        {
+          "order": 83,
+          "title": "CSV bilan ishlash"
+        },
+        {
+          "order": 84,
+          "title": "XML bilan ishlash"
+        },
+        {
+          "order": 85,
+          "title": "Regular expressionlar"
+        },
+        {
+          "order": 86,
+          "title": "Sana va vaqt bilan ishlash"
+        },
+        {
+          "order": 87,
+          "title": "Environment o‘zgaruvchilari bilan ishlash"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Python tipizatsiyasi va ichki tuzilishi",
+      "topics": [
+        {
+          "order": 88,
+          "title": "Type hintlar"
+        },
+        {
+          "order": 89,
+          "title": "typing moduli"
+        },
+        {
+          "order": 90,
+          "title": "Union va Optional"
+        },
+        {
+          "order": 91,
+          "title": "Any va Never"
+        },
+        {
+          "order": 92,
+          "title": "Generic tiplar"
+        },
+        {
+          "order": 93,
+          "title": "TypeVar va ParamSpec"
+        },
+        {
+          "order": 94,
+          "title": "Protocol"
+        },
+        {
+          "order": 95,
+          "title": "TypedDict"
+        },
+        {
+          "order": 96,
+          "title": "Literal va Annotated"
+        },
+        {
+          "order": 97,
+          "title": "Statik tip tekshiruvi"
+        },
+        {
+          "order": 98,
+          "title": "mypy va Pyright"
+        },
+        {
+          "order": 99,
+          "title": "Python obyektlarining ichki tuzilmasi"
+        },
+        {
+          "order": 100,
+          "title": "Havolalar va xotirani boshqarish"
+        },
+        {
+          "order": 101,
+          "title": "Garbage Collection mexanizmi"
+        },
+        {
+          "order": 102,
+          "title": "GIL va threading xususiyatlari"
+        },
+        {
+          "order": 103,
+          "title": "Interpreter ishi va bytecode"
+        },
+        {
+          "order": 104,
+          "title": "Descriptor va metaclasslar"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Asinxronlik va ko‘p ipliklilik",
+      "topics": [
+        {
+          "order": 105,
+          "title": "Processlar va threadlar"
+        },
+        {
+          "order": 106,
+          "title": "threading moduli"
+        },
+        {
+          "order": 107,
+          "title": "multiprocessing moduli"
+        },
+        {
+          "order": 108,
+          "title": "Concurrency va parallelism"
+        },
+        {
+          "order": 109,
+          "title": "Asinxron dasturlash"
+        },
+        {
+          "order": 110,
+          "title": "async va await"
+        },
+        {
+          "order": 111,
+          "title": "Event loop"
+        },
+        {
+          "order": 112,
+          "title": "asyncio"
+        },
+        {
+          "order": 113,
+          "title": "Coroutine va Tasklar"
+        },
+        {
+          "order": 114,
+          "title": "Asinxron generatorlar"
+        },
+        {
+          "order": 115,
+          "title": "Asinxron context managerlar"
+        },
+        {
+          "order": 116,
+          "title": "Sinxronizatsiya va locklar"
+        },
+        {
+          "order": 117,
+          "title": "Race condition va deadlocklar"
+        },
+        {
+          "order": 118,
+          "title": "Asinxron tarmoq dasturlash"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Loyihalar va bog'liqliklarni boshqarish",
+      "topics": [
+        {
+          "order": 119,
+          "title": "pip va paket o‘rnatish"
+        },
+        {
+          "order": 120,
+          "title": "PyPI va kutubxona ekotizimi"
+        },
+        {
+          "order": 121,
+          "title": "Virtual muhitlar"
+        },
+        {
+          "order": 122,
+          "title": "venv"
+        },
+        {
+          "order": 123,
+          "title": "Bog‘liqliklarni boshqarish"
+        },
+        {
+          "order": 124,
+          "title": "requirements.txt"
+        },
+        {
+          "order": 125,
+          "title": "pyproject.toml"
+        },
+        {
+          "order": 126,
+          "title": "uv va loyihani boshqarish"
+        },
+        {
+          "order": 127,
+          "title": "Bog‘liqliklarni versiyalash"
+        },
+        {
+          "order": 128,
+          "title": "O‘z Python paketlarini yaratish"
+        },
+        {
+          "order": 129,
+          "title": "Paketlarni nashr qilish"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Git va GitHub",
+      "topics": [
+        {
+          "order": 130,
+          "title": "Version control tizimi asoslari"
+        },
+        {
+          "order": 131,
+          "title": "Git o‘rnatish va sozlash"
+        },
+        {
+          "order": 132,
+          "title": "Git init, clone va status"
+        },
+        {
+          "order": 133,
+          "title": "Git add va commit"
+        },
+        {
+          "order": 134,
+          "title": "Git push va pull"
+        },
+        {
+          "order": 135,
+          "title": "Branchlar va merge qilish"
+        },
+        {
+          "order": 136,
+          "title": "Merge va rebase"
+        },
+        {
+          "order": 137,
+          "title": "Konfliktlarni hal qilish"
+        },
+        {
+          "order": 138,
+          "title": "Git stash va cherry-pick"
+        },
+        {
+          "order": 139,
+          "title": ".gitignore"
+        },
+        {
+          "order": 140,
+          "title": "GitHub va masofaviy repozitoriylar"
+        },
+        {
+          "order": 141,
+          "title": "Pull request va code review"
+        },
+        {
+          "order": 142,
+          "title": "GitHub Actions va CI/CD"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "SQL va PostgreSQL",
+      "topics": [
+        {
+          "order": 143,
+          "title": "Relational ma’lumotlar bazasi asoslari"
+        },
+        {
+          "order": 144,
+          "title": "SQL va uning asosiy konstruksiyalari"
+        },
+        {
+          "order": 145,
+          "title": "Jadvallar yaratish va cheklovlar"
+        },
+        {
+          "order": 146,
+          "title": "Primary va foreign keylar"
+        },
+        {
+          "order": 147,
+          "title": "SELECT, INSERT, UPDATE va DELETE"
+        },
+        {
+          "order": 148,
+          "title": "WHERE, ORDER BY va GROUP BY"
+        },
+        {
+          "order": 149,
+          "title": "JOIN va subquerylar"
+        },
+        {
+          "order": 150,
+          "title": "Agregat funksiyalar"
+        },
+        {
+          "order": 151,
+          "title": "Indekslar va so‘rov optimizatsiyasi"
+        },
+        {
+          "order": 152,
+          "title": "Transactionlar va ACID"
+        },
+        {
+          "order": 153,
+          "title": "Ma’lumotlar bazasini normalizatsiyalash"
+        },
+        {
+          "order": 154,
+          "title": "PostgreSQL"
+        },
+        {
+          "order": 155,
+          "title": "PostgreSQL: ma’lumot turlari va sxemalar"
+        },
+        {
+          "order": 156,
+          "title": "PostgreSQL: indekslar va EXPLAIN"
+        },
+        {
+          "order": 157,
+          "title": "PostgreSQL: locklar va parallel kirish"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Python’da ma’lumot bazalari bilan ishlash",
+      "topics": [
+        {
+          "order": 158,
+          "title": "DB-API va ma’lumotlar bazasiga ulanish"
+        },
+        {
+          "order": 159,
+          "title": "psycopg va PostgreSQL"
+        },
+        {
+          "order": 160,
+          "title": "ORM asoslari"
+        },
+        {
+          "order": 161,
+          "title": "SQLAlchemy 2.x"
+        },
+        {
+          "order": 162,
+          "title": "Declarative mapping va modellar"
+        },
+        {
+          "order": 163,
+          "title": "Engine va connection"
+        },
+        {
+          "order": 164,
+          "title": "Session va transactionlarni boshqarish"
+        },
+        {
+          "order": 165,
+          "title": "Relationship va model bog‘lanishlari"
+        },
+        {
+          "order": 166,
+          "title": "Lazy va eager loading"
+        },
+        {
+          "order": 167,
+          "title": "Alembic va migratsiyalar"
+        },
+        {
+          "order": 168,
+          "title": "Asinxron SQLAlchemy"
+        },
+        {
+          "order": 169,
+          "title": "So‘rov optimizatsiyasi va N+1 muammosi"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "FastAPI va Backend ishlab chiqish",
+      "topics": [
+        {
+          "order": 170,
+          "title": "HTTP asoslari va client-server arxitekturasi"
+        },
+        {
+          "order": 171,
+          "title": "HTTP metodlari va status kodlari"
+        },
+        {
+          "order": 172,
+          "title": "REST API va REST printsiplari"
+        },
+        {
+          "order": 173,
+          "title": "FastAPI asoslari"
+        },
+        {
+          "order": 174,
+          "title": "FastAPI ilovasi tuzilmasi"
+        },
+        {
+          "order": 175,
+          "title": "Path va query parametrlari"
+        },
+        {
+          "order": 176,
+          "title": "Request body va response model"
+        },
+        {
+          "order": 177,
+          "title": "Pydantic va ma’lumot validatsiyasi"
+        },
+        {
+          "order": 178,
+          "title": "Dependency Injection tushunchasi va uning ishlash prinsipi"
+        },
+        {
+          "order": 179,
+          "title": "Middleware"
+        },
+        {
+          "order": 180,
+          "title": "FastAPI’da exceptionlarni boshqarish"
+        },
+        {
+          "order": 181,
+          "title": "Routerlar va ilovani ajratish"
+        },
+        {
+          "order": 182,
+          "title": "Fayl va uploadlar bilan ishlash"
+        },
+        {
+          "order": 183,
+          "title": "Background tasklar"
+        },
+        {
+          "order": 184,
+          "title": "Asinxron endpointlar"
+        },
+        {
+          "order": 185,
+          "title": "Swagger"
+        },
+        {
+          "order": 186,
+          "title": "Pagination va filtrlash"
+        },
+        {
+          "order": 187,
+          "title": "WebSockets"
+        },
+        {
+          "order": 188,
+          "title": "Server-Sent Events"
+        },
+        {
+          "order": 189,
+          "title": "HTTP so‘rovlarini log qilish"
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "Django va muqobil vositalar",
+      "topics": [
+        {
+          "order": 190,
+          "title": "Django arxitekturasi"
+        },
+        {
+          "order": 191,
+          "title": "Django loyihasi va applicationlar"
+        },
+        {
+          "order": 192,
+          "title": "Django ORM"
+        },
+        {
+          "order": 193,
+          "title": "Django modellari va migratsiyalari"
+        },
+        {
+          "order": 194,
+          "title": "Django view va URL routing"
+        },
+        {
+          "order": 195,
+          "title": "Django Templates"
+        },
+        {
+          "order": 196,
+          "title": "Django Forms"
+        },
+        {
+          "order": 197,
+          "title": "Django Admin"
+        },
+        {
+          "order": 198,
+          "title": "Django Authentication"
+        },
+        {
+          "order": 199,
+          "title": "Django REST Framework"
+        },
+        {
+          "order": 200,
+          "title": "Django va FastAPI taqqoslanishi"
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "Autentifikatsiya va xavfsizlik",
+      "topics": [
+        {
+          "order": 201,
+          "title": "Axborot xavfsizligi asoslari"
+        },
+        {
+          "order": 202,
+          "title": "Parollarni hash qilish"
+        },
+        {
+          "order": 203,
+          "title": "JWT va token tuzilmasi"
+        },
+        {
+          "order": 204,
+          "title": "OAuth 2.0"
+        },
+        {
+          "order": 205,
+          "title": "OpenID Connect"
+        },
+        {
+          "order": 206,
+          "title": "Access va refresh tokenlar"
+        },
+        {
+          "order": 207,
+          "title": "Rollarga asoslangan kirish nazorati"
+        },
+        {
+          "order": 208,
+          "title": "Permissions va Authorization"
+        },
+        {
+          "order": 209,
+          "title": "CORS"
+        },
+        {
+          "order": 210,
+          "title": "CSRF va XSS"
+        },
+        {
+          "order": 211,
+          "title": "SQL inyeksiyasi"
+        },
+        {
+          "order": 212,
+          "title": "So‘rov tezligini cheklash"
+        },
+        {
+          "order": 213,
+          "title": "Secret va konfiguratsiyani himoya qilish"
+        },
+        {
+          "order": 214,
+          "title": "HTTPS va TLS"
+        },
+        {
+          "order": 215,
+          "title": "Xavfsiz API ishlab chiqish"
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Testlash va kod sifati",
+      "topics": [
+        {
+          "order": 216,
+          "title": "Software testing asoslari"
+        },
+        {
+          "order": 217,
+          "title": "Unit testlash"
+        },
+        {
+          "order": 218,
+          "title": "Integratsion testlash"
+        },
+        {
+          "order": 219,
+          "title": "End-to-end testlash"
+        },
+        {
+          "order": 220,
+          "title": "pytest"
+        },
+        {
+          "order": 221,
+          "title": "Fixture va parametrizatsiya"
+        },
+        {
+          "order": 222,
+          "title": "Mocking va unittest.mock"
+        },
+        {
+          "order": 223,
+          "title": "FastAPI testlash"
+        },
+        {
+          "order": 224,
+          "title": "Ma’lumotlar bazasini testlash"
+        },
+        {
+          "order": 225,
+          "title": "Test qoplami"
+        },
+        {
+          "order": 226,
+          "title": "Ruff va kod formatlash"
+        },
+        {
+          "order": 227,
+          "title": "Linterlar va statik tahlil"
+        },
+        {
+          "order": 228,
+          "title": "Logging va xatolarni boshqarish"
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "Kesh qilish va fon vazifalari",
+      "topics": [
+        {
+          "order": 229,
+          "title": "Caching asoslari"
+        },
+        {
+          "order": 230,
+          "title": "Redis"
+        },
+        {
+          "order": 231,
+          "title": "Redis ma’lumot tuzilmalari"
+        },
+        {
+          "order": 232,
+          "title": "So‘rov natijalarini cache qilish"
+        },
+        {
+          "order": 233,
+          "title": "Cache invalidatsiyasi"
+        },
+        {
+          "order": 234,
+          "title": "Message brokerlar"
+        },
+        {
+          "order": 235,
+          "title": "RabbitMQ"
+        },
+        {
+          "order": 236,
+          "title": "Celery"
+        },
+        {
+          "order": 237,
+          "title": "Workerlar va task queuelar"
+        },
+        {
+          "order": 238,
+          "title": "Retry va vazifa xatolarini boshqarish"
+        },
+        {
+          "order": 239,
+          "title": "Background tasklarni rejalashtirish"
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Docker va konteynerizatsiya",
+      "topics": [
+        {
+          "order": 240,
+          "title": "Virtualizatsiya va konteynerizatsiya asoslari"
+        },
+        {
+          "order": 241,
+          "title": "Docker arxitekturasi"
+        },
+        {
+          "order": 242,
+          "title": "Image va containerlar"
+        },
+        {
+          "order": 243,
+          "title": "Dockerfile"
+        },
+        {
+          "order": 244,
+          "title": "Docker Compose"
+        },
+        {
+          "order": 245,
+          "title": "Volume va networklar"
+        },
+        {
+          "order": 246,
+          "title": "Docker’dagi environment o‘zgaruvchilari"
+        },
+        {
+          "order": 247,
+          "title": "Multi-stage buildlar"
+        },
+        {
+          "order": 248,
+          "title": "FastAPI’ni konteynerlashtirish"
+        },
+        {
+          "order": 249,
+          "title": "PostgreSQL va Redis’ni konteynerlashtirish"
+        },
+        {
+          "order": 250,
+          "title": "Production’da containerlarni boshqarish"
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Arxitektura va professional ishlab chiqish",
+      "topics": [
+        {
+          "order": 251,
+          "title": "Dasturiy dizayn printsiplari"
+        },
+        {
+          "order": 252,
+          "title": "SOLID"
+        },
+        {
+          "order": 253,
+          "title": "DRY, KISS va YAGNI"
+        },
+        {
+          "order": 254,
+          "title": "Qatlamli arxitektura"
+        },
+        {
+          "order": 255,
+          "title": "Clean Architecture"
+        },
+        {
+          "order": 256,
+          "title": "Domain-driven design"
+        },
+        {
+          "order": 257,
+          "title": "Repository pattern"
+        },
+        {
+          "order": 258,
+          "title": "Ish birligi patterni"
+        },
+        {
+          "order": 259,
+          "title": "Dependency Injection tushunchasi va uning ishlash prinsipi"
+        },
+        {
+          "order": 260,
+          "title": "Service layer"
+        },
+        {
+          "order": 261,
+          "title": "Modular monolith"
+        },
+        {
+          "order": 262,
+          "title": "Mikroservis arxitekturasi"
+        },
+        {
+          "order": 263,
+          "title": "Event-driven arxitektura"
+        },
+        {
+          "order": 264,
+          "title": "Message queue va event processing"
+        },
+        {
+          "order": 265,
+          "title": "API versiyalash"
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "Production, DevOps va unumdorlik",
+      "topics": [
+        {
+          "order": 266,
+          "title": "ASGI va WSGI"
+        },
+        {
+          "order": 267,
+          "title": "Uvicorn va Gunicorn"
+        },
+        {
+          "order": 268,
+          "title": "Nginx va reverse proxy"
+        },
+        {
+          "order": 269,
+          "title": "Backend ishlab chiquvchilar uchun Linux"
+        },
+        {
+          "order": 270,
+          "title": "Bash va buyruq qatori"
+        },
+        {
+          "order": 271,
+          "title": "Environment o‘zgaruvchilari va konfiguratsiya"
+        },
+        {
+          "order": 272,
+          "title": "Python uchun GitHub Actions"
+        },
+        {
+          "order": 273,
+          "title": "CI/CD pipelinelari"
+        },
+        {
+          "order": 274,
+          "title": "Deployment va hosting"
+        },
+        {
+          "order": 275,
+          "title": "Ilovani monitoring qilish"
+        },
+        {
+          "order": 276,
+          "title": "Tuzilgan logging"
+        },
+        {
+          "order": 277,
+          "title": "Metrikalar va observability"
+        },
+        {
+          "order": 278,
+          "title": "OpenTelemetry"
+        },
+        {
+          "order": 279,
+          "title": "Python ilovalarini profil qilish"
+        },
+        {
+          "order": 280,
+          "title": "Unumdorlikni optimizatsiyalash"
+        },
+        {
+          "order": 281,
+          "title": "Backend ilovalarini masshtablash"
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Yakuniy loyihalar",
+      "topics": [
+        {
+          "order": 282,
+          "title": "Fayllar bilan ishlash uchun CLI ilovasi"
+        },
+        {
+          "order": 283,
+          "title": "OOP asosidagi konsol vazifa menejeri"
+        },
+        {
+          "order": 284,
+          "title": "Vazifalarni boshqarish uchun REST API"
+        },
+        {
+          "order": 285,
+          "title": "PostgreSQL va SQLAlchemy asosidagi CRUD ilovasi"
+        },
+        {
+          "order": 286,
+          "title": "Ro‘yxatdan o‘tish va autentifikatsiya tizimi"
+        },
+        {
+          "order": 287,
+          "title": "Katalog va buyurtmalar bilan onlayn do‘kon"
+        },
+        {
+          "order": 288,
+          "title": "Redis asosidagi bildirishnoma tizimi"
+        },
+        {
+          "order": 289,
+          "title": "Celery orqali background tasklarni qayta ishlash"
+        },
+        {
+          "order": 290,
+          "title": "WebSockets orqali real-time chat"
+        },
+        {
+          "order": 291,
+          "title": "Docker, testlar va CI/CD bilan production’ga tayyor backend"
+        }
+      ]
+    }
+  ]
+}

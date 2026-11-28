@@ -7,17 +7,17 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states';
 import { useI18n } from '@/i18n';
 import { apiErrorMessage } from '@/lib/api/errors';
 import { learningPathsApi } from '@/lib/api/services';
-import { pathProgressCounts, isTopicComplete, nextIncompleteTopic } from '@/lib/progress';
-import { cn } from '@/lib/utils';
 import {
-  countTopics,
-  directions,
-  findDirection,
-  resolveModuleTitle,
-  resolveTopicTitle,
-  type CatalogPath,
-} from '@/mocks/roadmaps';
-import { useLearningStore } from '@/store/learning';
+  findTopicByOrder,
+  findTrack,
+  masteredTopicIds,
+  useCurriculumTrack,
+  useCurriculumTracks,
+  useMyTopicProgress,
+} from '@/lib/curriculum';
+import { pathProgressCounts, nextIncompleteTopic, type TopicCompletionCheck } from '@/lib/progress';
+import { cn } from '@/lib/utils';
+import { countTopics, directions, findDirection, type CatalogPath } from '@/mocks/roadmaps';
 import type { LearningPath } from '@/types/api';
 
 function toCatalogPath(path: LearningPath): CatalogPath {
@@ -34,11 +34,9 @@ function toCatalogPath(path: LearningPath): CatalogPath {
     modules: (path.Modules ?? []).map((module) => ({
       order: module.Order,
       title: module.Title,
-      titleTranslations: module.TitleTranslations,
       topics: (module.Topics ?? []).map((topic) => ({
         order: topic.Order,
         title: topic.Title,
-        titleTranslations: topic.TitleTranslations,
       })),
     })),
   };
@@ -51,7 +49,9 @@ async function loadPaths(): Promise<CatalogPath[]> {
 
 export function PathsPage() {
   const { t } = useI18n();
-  const completedStages = useLearningStore((state) => state.completedStages);
+  const progressQuery = useMyTopicProgress();
+  const tracksQuery = useCurriculumTracks();
+  const mastered = masteredTopicIds(progressQuery.data);
   const { data, isPending, error, refetch } = useQuery({
     queryKey: ['learning-paths'],
     queryFn: loadPaths,
@@ -84,10 +84,15 @@ export function PathsPage() {
   return (
     <div className="space-y-8">
       {heading}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="tmw-stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {directions.map((direction) => {
           const path = data.find((item) => item.id === direction.pathId);
           if (!path) return null;
+          const track = findTrack(tracksQuery.data ?? [], direction.id);
+          const isComplete: TopicCompletionCheck = (order) => {
+            const topic = findTopicByOrder(track, order);
+            return topic ? mastered.has(topic.TopicId) : false;
+          };
           const topics = countTopics(path);
           return (
             <Link key={direction.id} to={`/app/paths/${direction.id}`} className="tmw-lift group border border-line bg-paper p-5 hover:bg-surface">
@@ -101,7 +106,7 @@ export function PathsPage() {
                 <span>{path.modules.length} {t('common.modules')}</span>
                 <span>{topics} {t('common.topics')}</span>
               </div>
-              <ProgressBar value={pathProgressCounts(path, completedStages).topicsDone} max={topics} className="mt-2" />
+              <ProgressBar value={pathProgressCounts(path, isComplete).topicsDone} max={topics} className="mt-2" />
               <span className="mt-5 inline-flex items-center gap-2 text-caption font-bold text-navy transition-transform group-hover:translate-x-0.5">
                 {t('paths.roadmap')} <ChevronRight className="h-3.5 w-3.5" />
               </span>
@@ -116,10 +121,12 @@ export function PathsPage() {
 
 export function PathDetailPage() {
   const { directionId = '' } = useParams();
-  const { t, locale } = useI18n();
-  const completedStages = useLearningStore((state) => state.completedStages);
+  const { t } = useI18n();
   const direction = findDirection(directionId);
   const pathId = direction?.pathId ?? directionId;
+  const curriculum = useCurriculumTrack(directionId);
+  const progressQuery = useMyTopicProgress();
+  const mastered = masteredTopicIds(progressQuery.data);
 
   const { data, isPending, error, refetch } = useQuery({
     queryKey: ['learning-path', pathId],
@@ -147,10 +154,14 @@ export function PathDetailPage() {
   }
 
   const path = data;
+  const isComplete: TopicCompletionCheck = (order) => {
+    const topic = findTopicByOrder(curriculum.track, order);
+    return topic ? mastered.has(topic.TopicId) : false;
+  };
   const topicCount = countTopics(path);
-  const counts = pathProgressCounts(path, completedStages);
+  const counts = pathProgressCounts(path, isComplete);
   const progress = topicCount === 0 ? 0 : Math.round((counts.topicsDone / topicCount) * 100);
-  const currentOrder = nextIncompleteTopic(path, completedStages);
+  const currentOrder = nextIncompleteTopic(path, isComplete);
 
   return (
     <div className="space-y-8">
@@ -188,8 +199,7 @@ export function PathDetailPage() {
         </div>
         <div className="space-y-5">
           {path.modules.map((module) => {
-            const moduleTitle = resolveModuleTitle(path, module, locale);
-            const completedCount = module.topics.filter((topic) => isTopicComplete(path.id, topic.order, completedStages)).length;
+            const completedCount = module.topics.filter((topic) => isComplete(topic.order)).length;
             return (
               <Panel key={module.order}>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
@@ -198,16 +208,14 @@ export function PathDetailPage() {
                       {String(module.order).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3 className="break-words text-sm font-bold text-navy" title={moduleTitle.title}>{moduleTitle.title}</h3>
-                      {moduleTitle.isSourceLanguage ? <p className="text-caption text-subtle">{path.contentLanguage.toUpperCase()} · {t('paths.sourceTitle')}</p> : null}
+                      <h3 className="break-words text-sm font-bold text-navy" title={module.title}>{module.title}</h3>
                     </div>
                   </div>
                   <span className="text-caption text-muted">{completedCount} / {module.topics.length} {t('common.topics')}</span>
                 </div>
                 <ol className="relative divide-y divide-line">
                   {module.topics.map((topic, index) => {
-                    const resolved = resolveTopicTitle(path, topic, locale);
-                    const done = isTopicComplete(path.id, topic.order, completedStages);
+                    const done = isComplete(topic.order);
                     const current = topic.order === currentOrder;
                     const content = (
                       <div
@@ -223,11 +231,10 @@ export function PathDetailPage() {
                           ) : null}
                         </span>
                         <div className="min-w-0">
-                          <p className="break-words text-sm font-semibold text-ink" title={resolved.title}>{resolved.title}</p>
+                          <p className="break-words text-sm font-semibold text-ink" title={topic.title}>{topic.title}</p>
                           <div className="mt-1 flex flex-wrap items-center gap-2 text-caption text-muted">
                             <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" />45 {t('common.minutes')}</span>
                             {current ? <Badge tone="navy">{t('paths.current')}</Badge> : null}
-                            {resolved.isSourceLanguage ? <span className="text-subtle">{path.contentLanguage.toUpperCase()} · {t('paths.sourceTitle')}</span> : null}
                           </div>
                         </div>
                         <span className="inline-flex items-center gap-1.5 text-caption font-bold text-navy">

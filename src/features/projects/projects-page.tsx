@@ -3,6 +3,7 @@ import { ArrowRight, Check, FolderKanban } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
+import { MarkdownContent } from '@/components/content/markdown';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/field';
 import { Badge, Panel, PanelHeader } from '@/components/ui/surfaces';
@@ -329,7 +330,7 @@ export function ProjectDetailPage() {
                     <p className="flex items-start gap-2 text-caption font-bold text-ink">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy" />{requirement.Title}
                     </p>
-                    <p className="ml-5 text-caption leading-relaxed text-muted">{requirement.Description}</p>
+                    <MarkdownContent content={requirement.Description} compact className="ml-5 max-w-none text-muted" />
                   </li>
                 ))}
               </ul>
@@ -337,11 +338,11 @@ export function ProjectDetailPage() {
           ) : null}
           <Panel>
             <PanelHeader title={t('projects.constraints')} />
-            <p className="whitespace-pre-line p-5 text-caption leading-relaxed text-ink">{project.Constraints}</p>
+            <MarkdownContent content={project.Constraints} compact className="max-w-none p-5" />
           </Panel>
           <Panel>
             <PanelHeader title={t('projects.acceptance')} />
-            <p className="whitespace-pre-line p-5 text-caption leading-relaxed text-muted">{project.ExpectedOutcome}</p>
+            <MarkdownContent content={project.ExpectedOutcome} compact className="max-w-none p-5 text-muted" />
           </Panel>
         </div>
 

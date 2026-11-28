@@ -263,6 +263,21 @@ p {
   font-weight: 700;
 }
 
+.tmw-prose h1,
+.tmw-prose h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.tmw-prose h1 {
+  font-size: 1.375rem;
+}
+
+.tmw-prose h4 {
+  font-size: 0.9375rem;
+}
+
 .tmw-prose p + p {
   margin-top: 1rem;
 }
@@ -291,13 +306,28 @@ p {
   color: var(--tmw-navy);
 }
 
-.tmw-prose code {
+.tmw-prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.82em;
   background: var(--tmw-navy-soft);
   color: var(--tmw-navy);
   padding: 0.15em 0.35em;
   border-radius: 2px;
+}
+
+.tmw-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+.tmw-prose a {
+  color: var(--tmw-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .tmw-prose blockquote {
@@ -307,11 +337,144 @@ p {
   color: var(--tmw-muted);
 }
 
+.tmw-prose table {
+  display: block;
+  max-width: 100%;
+  margin-block: 1rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.tmw-prose th,
+.tmw-prose td {
+  border: 1px solid var(--tmw-line-strong);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tmw-prose th {
+  background: var(--tmw-navy-soft);
+  color: var(--tmw-navy);
+  font-weight: 700;
+}
+
 .tmw-code-block {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
   tab-size: 2;
+}
+
+/* Motion system: short, purposeful, and disabled by prefers-reduced-motion. */
+.tmw-dialog-overlay[data-state='open'] {
+  animation: tmw-overlay-in 180ms ease-out both;
+}
+
+.tmw-dialog-overlay[data-state='closed'] {
+  animation: tmw-overlay-out 140ms ease-in both;
+}
+
+.tmw-dialog-content[data-state='open'] {
+  animation: tmw-dialog-in 220ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+.tmw-dialog-content[data-state='closed'] {
+  animation: tmw-dialog-out 150ms ease-in both;
+}
+
+.tmw-popover-content[data-state='open'] {
+  animation: tmw-popover-in 160ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+.tmw-popover-content[data-state='closed'] {
+  animation: tmw-popover-out 120ms ease-in both;
+}
+
+.tmw-tooltip-content[data-state='delayed-open'],
+.tmw-tooltip-content[data-state='instant-open'] {
+  animation: tmw-tooltip-in 140ms ease-out both;
+}
+
+.tmw-tab-trigger::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: -2px;
+  height: 2px;
+  background: var(--tmw-navy);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.tmw-tab-trigger[data-state='active']::after {
+  transform: scaleX(1);
+}
+
+.tmw-stagger > * {
+  animation: tmw-fade-up 460ms cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+.tmw-stagger > *:nth-child(2) { animation-delay: 55ms; }
+.tmw-stagger > *:nth-child(3) { animation-delay: 110ms; }
+.tmw-stagger > *:nth-child(4) { animation-delay: 165ms; }
+.tmw-stagger > *:nth-child(5) { animation-delay: 220ms; }
+.tmw-stagger > *:nth-child(6) { animation-delay: 275ms; }
+.tmw-stagger > *:nth-child(n+7) { animation-delay: 330ms; }
+
+.tmw-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.tmw-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: tmw-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes tmw-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tmw-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes tmw-dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes tmw-dialog-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -49%) scale(0.98); }
+}
+
+@keyframes tmw-popover-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tmw-popover-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-3px) scale(0.985); }
+}
+
+@keyframes tmw-tooltip-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tmw-shimmer {
+  100% { transform: translateX(100%); }
 }
 }
 

@@ -26,10 +26,10 @@ export function DialogContent({
   const { t } = useI18n();
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-navy-deep/45 backdrop-blur-[1px]" />
+      <DialogPrimitive.Overlay className="tmw-dialog-overlay fixed inset-0 z-50 bg-navy-deep/45 backdrop-blur-[1px]" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-panel border border-line-strong bg-paper p-6 shadow-[0_18px_50px_rgba(0,34,49,0.18)] focus:outline-none',
+          'tmw-dialog-content fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-panel border border-line-strong bg-paper p-6 shadow-[0_18px_50px_rgba(0,34,49,0.18)] focus:outline-none',
           className,
         )}
       >
@@ -73,7 +73,7 @@ export function DropdownMenuContent({
         align={align}
         sideOffset={6}
         className={cn(
-          'z-50 min-w-44 rounded-panel border border-line-strong bg-paper p-1 shadow-[0_10px_30px_rgba(0,34,49,0.12)] focus:outline-none',
+          'tmw-popover-content z-50 min-w-44 rounded-panel border border-line-strong bg-paper p-1 shadow-[0_10px_30px_rgba(0,34,49,0.12)] focus:outline-none',
           className,
         )}
       >
@@ -128,7 +128,7 @@ export function TabsTrigger({
     <TabsPrimitive.Trigger
       value={value}
       className={cn(
-        'shrink-0 border-b-2 border-transparent px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-navy data-[state=active]:border-navy data-[state=active]:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy',
+        'tmw-tab-trigger relative shrink-0 border-b-2 border-transparent px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-navy data-[state=active]:border-navy data-[state=active]:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy',
         className,
       )}
     >
@@ -148,7 +148,7 @@ export function TooltipContent({ children }: { children: ReactNode }) {
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         sideOffset={6}
-        className="z-50 rounded-tight bg-navy px-2.5 py-1.5 text-caption text-on-navy shadow-md"
+        className="tmw-tooltip-content z-50 rounded-tight bg-navy px-2.5 py-1.5 text-caption text-on-navy shadow-md"
       >
         {children}
         <TooltipPrimitive.Arrow className="fill-navy" />

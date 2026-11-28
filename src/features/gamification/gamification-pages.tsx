@@ -116,7 +116,7 @@ export function AchievementsPage() {
       {definitions.length === 0 ? (
         <EmptyState title={t('gamif.achievements')} message={t('state.empty.message')} />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="tmw-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {definitions.map((achievement) => {
             const Icon = achievementIcons[achievement.IconKey ?? ''] ?? Award;
             const unlocked = earnedIds.has(achievement.AchievementId);

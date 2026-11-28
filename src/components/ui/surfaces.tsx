@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useEffect, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/i18n';
 
@@ -70,6 +70,13 @@ export function ProgressBar({
 }) {
   const percent = max === 0 ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
   const fill = tone === 'success' ? 'bg-success' : tone === 'warning' ? 'bg-warning' : 'bg-navy';
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setWidth(percent));
+    return () => cancelAnimationFrame(frame);
+  }, [percent]);
+
   return (
     <div
       className={cn('h-1.5 w-full overflow-hidden rounded-full bg-line', className)}
@@ -79,7 +86,10 @@ export function ProgressBar({
       aria-valuemax={100}
       aria-label={label}
     >
-      <div className={cn('h-full transition-[width] duration-500', fill)} style={{ width: `${percent}%` }} />
+      <div
+        className={cn('h-full will-change-[width] transition-[width] duration-[720ms] ease-[cubic-bezier(0.22,0.8,0.24,1)]', fill)}
+        style={{ width: `${width}%` }}
+      />
     </div>
   );
 }

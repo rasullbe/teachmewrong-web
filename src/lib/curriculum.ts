@@ -1,6 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { curriculumApi } from '@/lib/api/services';
-import type { CourseModule, LanguageTrack, Topic } from '@/types/api';
+import { useAuthStore } from '@/store/auth';
+import {
+  LearningProgressStatus,
+  type CourseModule,
+  type LanguageTrack,
+  type Topic,
+  type TopicProgress,
+} from '@/types/api';
 
 /**
  * Frontend catalog ids are stable slugs. Backend tracks are identified by the
@@ -52,13 +59,18 @@ export function findModuleByOrder(track: LanguageTrack | undefined, order: numbe
   return (track?.Modules ?? []).find((module) => module.Order === order);
 }
 
-export function useCurriculumTrack(directionId: string) {
-  const query = useQuery({
+export function useCurriculumTracks(enabled = true) {
+  return useQuery({
     queryKey: ['curriculum', 'tracks'],
     queryFn: () => curriculumApi.getTracks(false),
+    enabled,
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
+}
+
+export function useCurriculumTrack(directionId: string, enabled = true) {
+  const query = useCurriculumTracks(enabled);
 
   return {
     ...query,
@@ -76,4 +88,31 @@ export function useBackendTopicId(directionId: string, order: number) {
     topic,
     topicId: topic?.TopicId ?? null,
   };
+}
+
+/** Backend progress is the only completion truth for verified users. */
+export function useMyTopicProgress(enabled = true) {
+  const session = useAuthStore((state) => state.session);
+  const verification = useAuthStore((state) => state.verification);
+  const userId = session?.user.userId ?? null;
+
+  return useQuery({
+    queryKey: ['curriculum', 'my-progress', userId],
+    queryFn: () => curriculumApi.getMyProgress(),
+    enabled: enabled && userId !== null && verification === 'verified',
+    staleTime: 30 * 1000,
+    retry: 1,
+  });
+}
+
+export function masteredTopicIds(progress: TopicProgress[] | undefined): Set<number> {
+  return new Set(
+    (progress ?? [])
+      .filter((item) => item.Status === LearningProgressStatus.Mastered)
+      .map((item) => item.TopicId),
+  );
+}
+
+export function topicProgressById(progress: TopicProgress[] | undefined): Map<number, TopicProgress> {
+  return new Map((progress ?? []).map((item) => [item.TopicId, item]));
 }

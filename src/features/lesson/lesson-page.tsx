@@ -1,7 +1,9 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Code2, LockKeyhole, NotebookPen, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, Code2, LockKeyhole, NotebookPen, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
+import { MarkdownContent } from '@/components/content/markdown';
 import { Button } from '@/components/ui/button';
 import { Field, Textarea } from '@/components/ui/field';
 import { Badge, Panel, PanelHeader, ProgressBar } from '@/components/ui/surfaces';
@@ -9,20 +11,26 @@ import { PageHeading } from '@/components/ui/section';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states';
 import { useI18n, type TranslationKey } from '@/i18n';
 import { apiErrorMessage } from '@/lib/api/errors';
-import { aiExaminerApi, aiTeacherApi, exercisesApi } from '@/lib/api/services';
-import { useBackendTopicId } from '@/lib/curriculum';
-import { cn, topicKey } from '@/lib/utils';
+import { aiTeacherApi, exercisesApi } from '@/lib/api/services';
+import { topicProgressById, useBackendTopicId, useMyTopicProgress } from '@/lib/curriculum';
+import { cn } from '@/lib/utils';
 import {
   findDirection,
   findPath,
   flattenTopics,
-  resolveTopicTitle,
   type CatalogPath,
   type DirectionInfo,
 } from '@/mocks/roadmaps';
 import { useAuthStore } from '@/store/auth';
 import { useLearningStore } from '@/store/learning';
-import type { Exercise, ExerciseAssessment, ExerciseAttempt } from '@/types/api';
+import {
+  ExerciseType,
+  LearningProgressStatus,
+  LessonMaterialStatus,
+  type Exercise,
+  type ExerciseAssessment,
+  type ExerciseAttempt,
+} from '@/types/api';
 
 const stages = [
   'introduction',
@@ -39,6 +47,14 @@ const stages = [
 
 type Stage = (typeof stages)[number];
 type RoadmapEntry = ReturnType<typeof flattenTopics>[number];
+
+const interactiveStages: Stage[] = ['practice', 'twm', 'check'];
+
+const stageExerciseType: Partial<Record<Stage, ExerciseType>> = {
+  practice: ExerciseType.Coding,
+  twm: ExerciseType.ErrorDetection,
+  check: ExerciseType.ExplainError,
+};
 
 const stageLabels: Record<Stage, TranslationKey> = {
   introduction: 'lesson.stage.introduction',
@@ -63,9 +79,9 @@ function latestAssessment(attempt: ExerciseAttempt): ExerciseAssessment | null {
 
 export function LessonPage() {
   const { pathId = '', order = '' } = useParams();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const direction = findDirection(pathId);
-  const path = direction ? findPath(direction.pathId) : undefined;
+  const path = direction ? findPath(direction.pathId, locale) : undefined;
   const orderNumber = Number(order);
   const entry = path ? flattenTopics(path).find((item) => item.order === orderNumber) : undefined;
   const backend = useBackendTopicId(direction?.id ?? '', orderNumber);
@@ -99,6 +115,9 @@ interface LessonTopicProps {
 
 function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
   const { t, locale } = useI18n();
+  const queryClient = useQueryClient();
+  const reduceMotion = useReducedMotion();
+  const submittingRef = useRef(false);
   const session = useAuthStore((state) => state.session);
   const verification = useAuthStore((state) => state.verification);
   const realAccount = Boolean(session && verification === 'verified');
@@ -107,100 +126,150 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
   const checkingSession = Boolean(session && verification === 'checking');
 
   const [stage, setStage] = useState<Stage>('introduction');
+  const [furthestStage, setFurthestStage] = useState(0);
   const [answer, setAnswerText] = useState('');
   const [correction, setCorrection] = useState('');
   const [reasoning, setReasoning] = useState('');
-  const [assessment, setAssessment] = useState<ExerciseAssessment | null>(null);
+  const [checkAnswer, setCheckAnswer] = useState('');
+  const [assessments, setAssessments] = useState<Record<number, ExerciseAssessment>>({});
   const [evaluating, setEvaluating] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [checkChoice, setCheckChoice] = useState<number | null>(null);
 
-  const completedStages = useLearningStore((state) => state.completedStages);
   const notes = useLearningStore((state) => state.notes);
-  const completeStage = useLearningStore((state) => state.completeStage);
   const setNote = useLearningStore((state) => state.setNote);
-  const setAnswer = useLearningStore((state) => state.setAnswer);
 
-  const key = topicKey(`${path.id}:${entry.order}`);
+  const key = `tmw.topic.${path.id}:${entry.order}`;
   const topics = flattenTopics(path);
   const hasNextTopic = topics.some((item) => item.order > entry.order);
-  const resolvedTopic = resolveTopicTitle(path, entry, locale);
-  const done = completedStages[key] ?? [];
-  const stageIndex = stages.indexOf(stage);
-  const progress = Math.round((done.length / stages.length) * 100);
   const note = notes[key] ?? '';
 
   const exercisesQuery = useQuery({
-    queryKey: ['lesson', 'exercises', topicId],
+    queryKey: ['lesson', 'exercises', topicId, locale],
     queryFn: () => (topicId === null ? [] : exercisesApi.getByTopic(topicId)),
     enabled: real,
     retry: 1,
   });
 
   const lessonQuery = useQuery({
-    queryKey: ['lesson', 'material', topicId],
+    queryKey: ['lesson', 'material', topicId, locale],
     queryFn: () => (topicId === null ? null : aiTeacherApi.generateLesson(topicId)),
     enabled: real,
-    retry: 1,
+    // Generation is billable and non-idempotent. Cache per locale; never retry automatically.
+    retry: false,
+    staleTime: 10 * 60_000,
+    gcTime: 30 * 60_000,
   });
 
-  const exercise = useMemo(() => {
+  const progressQuery = useMyTopicProgress();
+  const topicProgress = topicId === null ? undefined : topicProgressById(progressQuery.data).get(topicId);
+  const isMastered = topicProgress?.Status === LearningProgressStatus.Mastered;
+  const lessonFailed = lessonQuery.data?.Status === LessonMaterialStatus.Failed;
+
+  const exercises = useMemo(() => {
     const published = (exercisesQuery.data ?? []).filter((item) => item.IsPublished);
-    published.sort((left, right) => left.Order - right.Order);
-    return published[0] ?? null;
+    return published.sort((left, right) => left.Order - right.Order);
   }, [exercisesQuery.data]);
 
+  const exerciseIds = exercises.map((exercise) => exercise.ExerciseId).join(',');
+  const attemptsQuery = useQuery({
+    queryKey: ['lesson', 'attempts', topicId, exerciseIds],
+    queryFn: async (): Promise<ExerciseAttempt[]> => {
+      if (topicId === null || exercises.length === 0) return [];
+      const groups = await Promise.all(
+        exercises.map((exercise) => exercisesApi.getMyAttempts(exercise.ExerciseId)),
+      );
+      return groups.flat();
+    },
+    enabled: real && exercises.length > 0,
+    retry: 1,
+    staleTime: 30 * 1000,
+  });
+
+  const exerciseByType = useMemo(() => {
+    const map = new Map<ExerciseType, Exercise>();
+    for (const exercise of exercises) {
+      if (!map.has(exercise.Type)) map.set(exercise.Type, exercise);
+    }
+    return map;
+  }, [exercises]);
+
   useEffect(() => {
-    setAnswerText('');
-    setCorrection('');
-    setReasoning('');
-    setAssessment(null);
-    setSubmitError('');
-    setCheckChoice(null);
-  }, [exercise?.ExerciseId ?? null, real]);
+    const restored: Record<number, ExerciseAssessment> = {};
+    for (const attempt of attemptsQuery.data ?? []) {
+      const latest = latestAssessment(attempt);
+      if (!latest) continue;
+      const current = restored[attempt.ExerciseId];
+      if (!current || latest.ExerciseAssessmentId > current.ExerciseAssessmentId) {
+        restored[attempt.ExerciseId] = latest;
+      }
+    }
+    setAssessments(restored);
+  }, [attemptsQuery.data]);
 
-  const hasServerPass = real && assessment !== null && assessment.Passed === true;
+  const exerciseForStage = (item: Stage): Exercise | null => {
+    const type = stageExerciseType[item];
+    return type === undefined ? null : exerciseByType.get(type) ?? null;
+  };
 
-  const submitAnswer = async (response: string) => {
+  const activeExercise = exerciseForStage(stage);
+  const activeAssessment = activeExercise ? assessments[activeExercise.ExerciseId] ?? null : null;
+  const stagePassed = (item: Stage): boolean => {
+    const exercise = exerciseForStage(item);
+    return exercise ? assessments[exercise.ExerciseId]?.Passed === true : false;
+  };
+  const allInteractivePassed = interactiveStages.every(stagePassed);
+
+  const submitAnswer = async (exerciseId: number, response: string) => {
     const text = response.trim();
-    if (!real || !exercise || !text || evaluating) return;
+    if (!real || !text || submittingRef.current) return;
+    submittingRef.current = true;
     setEvaluating(true);
     setSubmitError('');
-    setAssessment(null);
     try {
-      const attempt = await exercisesApi.submitAttempt(exercise.ExerciseId, text);
-      let latest = latestAssessment(attempt);
+      const attempt = await exercisesApi.submitAttempt(exerciseId, text);
+      const latest = latestAssessment(attempt);
       if (!latest) {
-        latest = await aiExaminerApi.evaluateAttempt(attempt.ExerciseAttemptId);
+        setSubmitError(t('ai.result.noFeedback'));
+        return;
       }
-      setAssessment(latest);
-      setAnswer(`${key}:answer`, text);
+      setAssessments((current) => ({ ...current, [exerciseId]: latest }));
+      queryClient.invalidateQueries({ queryKey: ['lesson', 'attempts', topicId] });
+      queryClient.invalidateQueries({ queryKey: ['curriculum', 'my-progress'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['learning-paths'] });
+      queryClient.invalidateQueries({ queryKey: ['learning-path'] });
     } catch (error) {
       setSubmitError(apiErrorMessage(error, t));
     } finally {
+      submittingRef.current = false;
       setEvaluating(false);
     }
   };
 
   const canContinue = () => {
-    if (stage === 'practice') return real ? hasServerPass : answer.trim().length > 0;
-    if (stage === 'twm') {
-      return real ? hasServerPass : correction.trim().length > 0 && reasoning.trim().length > 0;
-    }
-    if (stage === 'check') return real ? hasServerPass : checkChoice !== null;
+    if (stage === 'completion') return allInteractivePassed && isMastered;
+    if (stageExerciseType[stage] !== undefined) return real ? stagePassed(stage) : false;
     return true;
   };
 
   const goNext = () => {
     if (!canContinue()) return;
-    completeStage(key, stage);
-    if (stageIndex < stages.length - 1) {
-      setStage(stages[stageIndex + 1]);
+    const index = stages.indexOf(stage);
+    setFurthestStage((current) => Math.max(current, index + 1));
+    if (index < stages.length - 1) {
+      setStage(stages[index + 1]);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  const loadError = backend.error ?? exercisesQuery.error ?? lessonQuery.error;
+  const loadError = backend.error ?? exercisesQuery.error ?? lessonQuery.error ?? progressQuery.error ?? attemptsQuery.error;
+  const stageIndex = stages.indexOf(stage);
+  const stageDone = (item: Stage, index: number) => {
+    if (item === 'completion') return allInteractivePassed && isMastered;
+    if (stageExerciseType[item] !== undefined) return stagePassed(item);
+    return index < furthestStage;
+  };
+  const progress = Math.round((stages.filter(stageDone).length / stages.length) * 100);
 
   return (
     <div className="space-y-8">
@@ -214,7 +283,7 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
 
       <PageHeading
         eyebrow={`${t('lesson.stageProgress')} ${stageIndex + 1} / ${stages.length}`}
-        title={resolvedTopic.title}
+        title={entry.title}
         actions={
           <>
             {real ? (
@@ -242,6 +311,8 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
       {loadError ? <ErrorState message={apiErrorMessage(loadError, t)} onRetry={() => {
         void exercisesQuery.refetch();
         void lessonQuery.refetch();
+        void progressQuery.refetch();
+        void attemptsQuery.refetch();
       }} /> : null}
       {real && backend.isLoading ? <LoadingState label={t('ai.exercise.loading')} /> : null}
 
@@ -260,29 +331,39 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
             {checkingSession ? (
               <LoadingState label={t('api.state.checking')} />
             ) : (
-              <LessonStage
-                stage={stage}
-                real={real}
-                hasServerPass={hasServerPass}
-                exercise={exercise}
-                lessonContent={lessonQuery.data?.Content ?? null}
-                assessment={assessment}
-                evaluating={evaluating}
-                errorText={submitError}
-                exerciseLoading={exercisesQuery.isLoading}
-                lessonLoading={lessonQuery.isLoading}
-                answer={answer}
-                setAnswerText={setAnswerText}
-                correction={correction}
-                setCorrection={setCorrection}
-                reasoning={reasoning}
-                setReasoning={setReasoning}
-                checkChoice={checkChoice}
-                setCheckChoice={setCheckChoice}
-                submitAnswer={(text) => void submitAnswer(text)}
-                nextHref={hasNextTopic ? `/app/learn/${direction.id}/${entry.order + 1}` : `/app/paths/${direction.id}`}
-                nextLabel={hasNextTopic ? t('lesson.completion.next') : t('lesson.completion.backPath')}
-              />
+              <motion.div
+                key={stage}
+                initial={reduceMotion ? false : { opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 0.8, 0.24, 1] }}
+              >
+                <LessonStage
+                  stage={stage}
+                  real={real}
+                  exercise={activeExercise}
+                  lessonContent={lessonFailed ? null : lessonQuery.data?.Content ?? null}
+                  lessonFailed={lessonFailed}
+                  onRetryLesson={() => void lessonQuery.refetch()}
+                  assessment={activeAssessment}
+                  evaluating={evaluating}
+                  errorText={submitError}
+                  exerciseLoading={exercisesQuery.isLoading}
+                  lessonLoading={lessonQuery.isLoading}
+                  answer={answer}
+                  setAnswerText={setAnswerText}
+                  correction={correction}
+                  setCorrection={setCorrection}
+                  reasoning={reasoning}
+                  setReasoning={setReasoning}
+                  checkAnswer={checkAnswer}
+                  setCheckAnswer={setCheckAnswer}
+                  submitAnswer={(exerciseId, text) => void submitAnswer(exerciseId, text)}
+                  allInteractivePassed={allInteractivePassed}
+                  isMastered={isMastered}
+                  nextHref={hasNextTopic ? `/app/learn/${direction.id}/${entry.order + 1}` : `/app/paths/${direction.id}`}
+                  nextLabel={hasNextTopic ? t('lesson.completion.next') : t('lesson.completion.backPath')}
+                />
+              </motion.div>
             )}
 
             <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
@@ -316,10 +397,13 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
             <PanelHeader title={t('lesson.stageProgress')} />
             <ol className="p-3">
               {stages.map((item, index) => {
-                const isDone = done.includes(item);
+                const isDone = stageDone(item, index);
                 const active = item === stage;
-                const gated = item === 'completion' && real && !hasServerPass;
-                const locked = gated || (index > stageIndex && !isDone);
+                const previousInteractiveLocked =
+                  (item === 'twm' && !stagePassed('practice')) ||
+                  (item === 'check' && !stagePassed('twm'));
+                const gated = item === 'completion' && !(allInteractivePassed && isMastered);
+                const locked = gated || previousInteractiveLocked || (index > furthestStage + 1);
                 return (
                   <li key={item}>
                     <button
@@ -342,6 +426,25 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
                 );
               })}
             </ol>
+          </Panel>
+
+          <Panel>
+            <PanelHeader title={t('lesson.aiTools')} />
+            <div className="space-y-4 p-4">
+              <p className="text-caption leading-relaxed text-muted">{t('lesson.aiToolsNote')}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button asChild variant="outline" size="sm">
+                  <Link to={`/app/teacher?direction=${direction.id}&topic=${entry.order}`}>
+                    <Sparkles className="h-3.5 w-3.5" />{t('lesson.askTeacher')}
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <Link to={`/app/examiner?direction=${direction.id}&topic=${entry.order}`}>
+                    <ClipboardCheck className="h-3.5 w-3.5" />{t('lesson.openExaminer')}
+                  </Link>
+                </Button>
+              </div>
+            </div>
           </Panel>
 
           <Panel>
@@ -373,9 +476,10 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
 interface StageProps {
   stage: Stage;
   real: boolean;
-  hasServerPass: boolean;
   exercise: Exercise | null;
   lessonContent: string | null;
+  lessonFailed: boolean;
+  onRetryLesson: () => void;
   assessment: ExerciseAssessment | null;
   evaluating: boolean;
   errorText: string;
@@ -387,9 +491,11 @@ interface StageProps {
   setCorrection: (value: string) => void;
   reasoning: string;
   setReasoning: (value: string) => void;
-  checkChoice: number | null;
-  setCheckChoice: (value: number) => void;
-  submitAnswer: (text: string) => void;
+  checkAnswer: string;
+  setCheckAnswer: (value: string) => void;
+  submitAnswer: (exerciseId: number, response: string) => void;
+  allInteractivePassed: boolean;
+  isMastered: boolean;
   nextHref: string;
   nextLabel: string;
 }
@@ -401,7 +507,7 @@ function ExerciseBrief({ exercise }: { exercise: Exercise }) {
     <div className="space-y-3 border border-line bg-paper p-4">
       <p className="tmw-eyebrow">{t('examiner.exercise')}</p>
       <p className="text-base font-bold text-navy">{exercise.Title}</p>
-      <p className="tmw-prose text-caption">{exercise.Prompt}</p>
+      <MarkdownContent content={exercise.Prompt} compact className="max-w-none" />
       <p className="text-caption text-muted">{t('ai.result.maxScore')}: {exercise.MaximumScore}</p>
       {criteria.length > 0 ? (
         <ul className="space-y-2 border-t border-line pt-3">
@@ -439,7 +545,7 @@ function AssessmentReport({ assessment, maximumScore }: { assessment: ExerciseAs
         label={t('ai.result.maxScore')}
         tone={assessment.Passed ? 'success' : 'warning'}
       />
-      <p className="text-caption leading-relaxed text-muted">{assessment.Feedback || t('ai.result.noFeedback')}</p>
+      <MarkdownContent content={assessment.Feedback || t('ai.result.noFeedback')} compact className="max-w-none text-muted" />
       {criteria.length > 0 ? (
         <div className="space-y-3 border-t border-line pt-3">
           {criteria.map((criterion, index) => (
@@ -450,7 +556,7 @@ function AssessmentReport({ assessment, maximumScore }: { assessment: ExerciseAs
                   {criterion.Score} / {criterion.RubricCriterion?.MaxScore ?? maximumScore}
                 </span>
               </div>
-              <p className="mt-1 text-caption leading-relaxed text-muted">{criterion.Feedback}</p>
+              <MarkdownContent content={criterion.Feedback} compact className="mt-1 max-w-none text-muted" />
             </div>
           ))}
         </div>
@@ -460,7 +566,9 @@ function AssessmentReport({ assessment, maximumScore }: { assessment: ExerciseAs
         {findings.length > 0 ? (
           <ul className="mt-2 list-disc space-y-1 pl-5 text-caption leading-relaxed text-muted">
             {findings.map((finding, index) => (
-              <li key={finding.AssessmentFindingId || index}>{finding.Description}</li>
+              <li key={finding.AssessmentFindingId || index}>
+                <MarkdownContent content={finding.Description} compact className="max-w-none text-muted" />
+              </li>
             ))}
           </ul>
         ) : (
@@ -487,20 +595,20 @@ function LessonStage(props: StageProps) {
         ) : (
           <EmptyState message={t('ai.exercise.noExercise')} />
         )}
-        <Field label={t('examiner.answer')} htmlFor="lesson-practice-answer">
+        <Field label={t('lesson.practice.prompt')} htmlFor="lesson-practice-answer">
           <Textarea
             id="lesson-practice-answer"
             value={props.answer}
             onChange={(event) => props.setAnswerText(event.target.value)}
-            placeholder={t('examiner.placeholder')}
+            placeholder={t('lesson.practice.placeholder')}
           />
         </Field>
         <div className="flex flex-wrap items-center gap-3">
           <Button
-            onClick={() => props.submitAnswer(props.answer)}
+            onClick={() => props.exercise && props.submitAnswer(props.exercise.ExerciseId, props.answer)}
             disabled={!props.answer.trim() || !props.exercise || props.evaluating}
           >
-            {props.evaluating ? t('api.state.checking') : t('examiner.evaluate')}
+            {props.evaluating ? t('lesson.practice.checking') : t('lesson.practice.run')}
           </Button>
           <span className="text-caption text-subtle">{t('examiner.scoreHelp')}</span>
         </div>
@@ -515,6 +623,7 @@ function LessonStage(props: StageProps) {
   if (props.stage === 'twm') {
     return (
       <div className="space-y-5">
+        {props.exerciseLoading ? <LoadingState label={t('ai.exercise.loading')} /> : null}
         {props.exercise ? <ExerciseBrief exercise={props.exercise} /> : <EmptyState message={t('ai.exercise.noExercise')} />}
         <div className="space-y-2">
           <label htmlFor="twm-correction" className="text-caption font-bold text-navy">{t('lesson.twm.correction')}</label>
@@ -525,10 +634,13 @@ function LessonStage(props: StageProps) {
           <Textarea id="twm-reasoning" value={props.reasoning} onChange={(event) => props.setReasoning(event.target.value)} placeholder={t('lesson.twm.reasoningPlaceholder')} />
         </div>
         <Button
-          onClick={() => props.submitAnswer(`${props.correction}\n\n${props.reasoning}`)}
+          onClick={() => props.exercise && props.submitAnswer(
+            props.exercise.ExerciseId,
+            `${props.correction}\n\n${props.reasoning}`,
+          )}
           disabled={!props.correction.trim() || !props.reasoning.trim() || !props.exercise || props.evaluating}
         >
-          {props.evaluating ? t('api.state.checking') : t('lesson.twm.send')}
+          {props.evaluating ? t('lesson.twm.evaluating') : t('lesson.twm.send')}
         </Button>
         {props.errorText ? <ErrorState message={props.errorText} /> : null}
         {props.assessment && props.exercise ? (
@@ -541,7 +653,23 @@ function LessonStage(props: StageProps) {
   if (props.stage === 'check') {
     return (
       <div className="space-y-5">
-        <Badge tone="navy">{t('api.state.live')}</Badge>
+        {props.exerciseLoading ? <LoadingState label={t('ai.exercise.loading')} /> : null}
+        {props.exercise ? <ExerciseBrief exercise={props.exercise} /> : <EmptyState message={t('ai.exercise.noExercise')} />}
+        <Field label={t('lesson.check.answer')} htmlFor="lesson-check-answer">
+          <Textarea
+            id="lesson-check-answer"
+            value={props.checkAnswer}
+            onChange={(event) => props.setCheckAnswer(event.target.value)}
+            placeholder={t('lesson.check.placeholder')}
+          />
+        </Field>
+        <Button
+          onClick={() => props.exercise && props.submitAnswer(props.exercise.ExerciseId, props.checkAnswer)}
+          disabled={!props.checkAnswer.trim() || !props.exercise || props.evaluating}
+        >
+          {props.evaluating ? t('lesson.practice.checking') : t('lesson.check.send')}
+        </Button>
+        {props.errorText ? <ErrorState message={props.errorText} /> : null}
         {props.assessment && props.exercise ? (
           <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
         ) : (
@@ -552,8 +680,8 @@ function LessonStage(props: StageProps) {
   }
 
   if (props.stage === 'completion') {
-    if (!props.hasServerPass) {
-      return <EmptyState title={t('examiner.report')} message={t('examiner.notPassed')} />;
+    if (!props.allInteractivePassed || !props.isMastered) {
+      return <EmptyState title={t('lesson.completion.title')} message={t('lesson.completion.pending')} />;
     }
     return (
       <div className="space-y-6">
@@ -567,9 +695,6 @@ function LessonStage(props: StageProps) {
         </div>
         <div className="flex flex-wrap gap-3">
           <Badge tone="success">{t('examiner.passed')}</Badge>
-          {props.assessment && props.exercise ? (
-            <Badge tone="navy">{props.assessment.Score} / {props.exercise.MaximumScore}</Badge>
-          ) : null}
           <Button asChild variant={props.nextLabel === t('lesson.completion.backPath') ? 'primary' : 'outline'} size="sm">
             <Link to={props.nextHref}>{props.nextLabel}</Link>
           </Button>
@@ -580,106 +705,19 @@ function LessonStage(props: StageProps) {
 
   return (
     <div className="space-y-4">
-      <Badge tone="navy">{t('ai.lesson.generated')}</Badge>
-      {props.lessonLoading ? <LoadingState label={t('ai.lesson.generating')} /> : null}
-      {props.lessonContent ? (
-        <MarkdownLesson content={props.lessonContent} />
+      {props.lessonFailed ? (
+        <ErrorState message={t('ai.lesson.failed')} onRetry={props.onRetryLesson} retryLabel={t('ai.lesson.retry')} />
       ) : (
-        <EmptyState message={t('api.state.unavailable')} />
-      )}
-    </div>
-  );
-}
-type LessonBlock =
-  | { kind: 'heading'; level: 1 | 2 | 3; text: string }
-  | { kind: 'paragraph'; text: string }
-  | { kind: 'list'; ordered: boolean; items: string[] }
-  | { kind: 'code'; text: string };
-
-function parseLessonMarkdown(content: string): LessonBlock[] {
-  const blocks: LessonBlock[] = [];
-  const lines = content.replace(/\r\n/g, '\n').split('\n');
-  let paragraph: string[] = [];
-
-  const flushParagraph = () => {
-    if (paragraph.length > 0) {
-      blocks.push({ kind: 'paragraph', text: paragraph.join(' ').trim() });
-      paragraph = [];
-    }
-  };
-
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index] ?? '';
-    const trimmed = line.trim();
-
-    if (trimmed.startsWith('```')) {
-      flushParagraph();
-      const codeLines: string[] = [];
-      index += 1;
-      while (index < lines.length && !(lines[index] ?? '').trim().startsWith('```')) {
-        codeLines.push(lines[index] ?? '');
-        index += 1;
-      }
-      blocks.push({ kind: 'code', text: codeLines.join('\n') });
-      continue;
-    }
-    if (!trimmed) {
-      flushParagraph();
-      continue;
-    }
-    const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
-    if (heading) {
-      flushParagraph();
-      const level = Math.min(3, (heading[1] ?? '').length) as 1 | 2 | 3;
-      blocks.push({ kind: 'heading', level, text: heading[2] ?? '' });
-      continue;
-    }
-    const unordered = /^[-*]\s+(.+)$/.exec(trimmed);
-    const ordered = /^\d+\.\s+(.+)$/.exec(trimmed);
-    if (unordered || ordered) {
-      flushParagraph();
-      const isOrdered = Boolean(ordered);
-      const items: string[] = [];
-      while (index < lines.length) {
-        const current = (lines[index] ?? '').trim();
-        const match = isOrdered ? /^\d+\.\s+(.+)$/.exec(current) : /^[-*]\s+(.+)$/.exec(current);
-        if (!match) break;
-        items.push(match[1] ?? '');
-        index += 1;
-      }
-      index -= 1;
-      blocks.push({ kind: 'list', ordered: isOrdered, items });
-      continue;
-    }
-    paragraph.push(trimmed);
-  }
-  flushParagraph();
-  return blocks;
-}
-
-function MarkdownLesson({ content }: { content: string }) {
-  const blocks = useMemo(() => parseLessonMarkdown(content), [content]);
-  return (
-    <div className="tmw-prose space-y-4">
-      {blocks.map((block, index) => {
-        if (block.kind === 'heading') {
-          const Tag = `h${block.level + 1}` as 'h2' | 'h3' | 'h4';
-          return <Tag key={index}>{block.text}</Tag>;
-        }
-        if (block.kind === 'paragraph') return <p key={index}>{block.text}</p>;
-        if (block.kind === 'list') {
-          return block.ordered ? (
-            <ol key={index}>{block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}</ol>
+        <>
+          <Badge tone="navy">{t('ai.lesson.generated')}</Badge>
+          {props.lessonLoading ? <LoadingState label={t('ai.lesson.generating')} /> : null}
+          {props.lessonContent ? (
+            <MarkdownContent content={props.lessonContent} />
           ) : (
-            <ul key={index}>{block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}</ul>
-          );
-        }
-        return (
-          <pre key={index} className="tmw-code-block overflow-x-auto border-l-2 border-navy bg-navy-soft/60 p-4">
-            <code>{block.text}</code>
-          </pre>
-        );
-      })}
+            <EmptyState message={t('api.state.unavailable')} />
+          )}
+        </>
+      )}
     </div>
   );
 }

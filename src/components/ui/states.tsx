@@ -15,7 +15,15 @@ export function LoadingState({ label }: { label?: ReactNode }) {
   );
 }
 
-export function ErrorState({ message, onRetry }: { message?: ReactNode; onRetry?: () => void }) {
+export function ErrorState({
+  message,
+  onRetry,
+  retryLabel,
+}: {
+  message?: ReactNode;
+  onRetry?: () => void;
+  retryLabel?: ReactNode;
+}) {
   const { t } = useI18n();
   return (
     <Panel className="flex flex-col items-start gap-4 p-6" role="alert">
@@ -27,7 +35,7 @@ export function ErrorState({ message, onRetry }: { message?: ReactNode; onRetry?
       {onRetry ? (
         <Button variant="outline" size="sm" onClick={onRetry}>
           <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-          {t('common.retry')}
+          {retryLabel ?? t('common.retry')}
         </Button>
       ) : null}
     </Panel>

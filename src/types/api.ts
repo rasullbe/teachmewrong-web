@@ -141,6 +141,12 @@ export enum PublicationStatus {
   Archived = 2,
 }
 
+export enum LessonMaterialStatus {
+  Draft = 0,
+  Ready = 1,
+  Failed = 2,
+}
+
 export enum LearningProgressStatus {
   NotStarted = 0,
   InProgress = 1,
@@ -213,7 +219,7 @@ export interface LessonMaterial {
   TeacherPromptVersionId?: number | null;
   Version: number;
   Title: string;
-  Status: number;
+  Status: LessonMaterialStatus;
   Content: string;
   CreatedAt: string;
 }
@@ -270,20 +276,17 @@ export interface TopicProgress {
 export interface LearningTopic {
   Order: number;
   Title: string;
-  TitleTranslations?: Record<string, string>;
 }
 
 export interface LearningModule {
   Order: number;
   Title: string;
-  TitleTranslations?: Record<string, string>;
   Topics: LearningTopic[];
 }
 
 export interface LearningPath {
   Id: string;
   Name: string;
-  NameTranslations?: Record<string, string>;
   Area: string;
   ProgrammingLanguage: string;
   ContentLanguage: string;

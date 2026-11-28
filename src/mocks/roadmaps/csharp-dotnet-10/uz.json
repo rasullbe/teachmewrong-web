@@ -1,0 +1,1030 @@
+{
+  "id": "csharp-dotnet-10",
+  "name": "TEACH ME WRONG: C# / .NET 10 o‘quv yo‘li",
+  "area": "Backend",
+  "programmingLanguage": "C#",
+  "contentLanguage": "ru",
+  "languageVersion": "C# 14",
+  "technologyStack": [
+    ".NET 10"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Dasturlash asoslari va .NET",
+      "topics": [
+        {
+          "order": 1,
+          "title": "Dasturlash asoslari, algoritmlar va kompyuter arxitekturasi"
+        },
+        {
+          "order": 2,
+          "title": "Operatsion tizimlar, jarayonlar, xotira va fayl tizimi"
+        },
+        {
+          "order": 3,
+          "title": "Kompilyatsiya, interpretatsiya va dasturning hayot aylanishi"
+        },
+        {
+          "order": 4,
+          "title": ".NET ekotizimi: C#, SDK, Runtime, CLR, IL va JIT"
+        },
+        {
+          "order": 5,
+          "title": ".NET 10 o‘rnatish va dasturlash muhitini sozlash"
+        },
+        {
+          "order": 6,
+          "title": "Loyiha tuzilmasi, Solution, .csproj va .NET CLI"
+        },
+        {
+          "order": 7,
+          "title": "NuGet, bog‘liqliklar va build konfiguratsiyalari"
+        },
+        {
+          "order": 8,
+          "title": "Ilovalarni debug qilish va diagnostika asoslari"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "C# asoslari",
+      "topics": [
+        {
+          "order": 9,
+          "title": "O‘zgaruvchilar, konstantalar, ma’lumot turlari va tiplashtirish"
+        },
+        {
+          "order": 10,
+          "title": "Turlarni o‘zgartirish, boxing va unboxing"
+        },
+        {
+          "order": 11,
+          "title": "Operatorlar va ifodalar"
+        },
+        {
+          "order": 12,
+          "title": "Shartli konstruktsiyalar va pattern matching"
+        },
+        {
+          "order": 13,
+          "title": "Tsikllar va dastur oqimini boshqarish"
+        },
+        {
+          "order": 14,
+          "title": "Metodlar, parametrlar, overloadlar va qaytariladigan qiymatlar"
+        },
+        {
+          "order": 15,
+          "title": "Ko‘lamlar, lokal funksiyalar va rekursiya"
+        },
+        {
+          "order": 16,
+          "title": "Stringlar, formatlashtirish va interpolyatsiya"
+        },
+        {
+          "order": 17,
+          "title": "Massivlar, indekslar va diapazonlar"
+        },
+        {
+          "order": 18,
+          "title": "Nullable turlar va yo‘q qiymatlarni boshqarish"
+        },
+        {
+          "order": 19,
+          "title": "Enumlar, tupllar va dekonstruksiya"
+        },
+        {
+          "order": 20,
+          "title": "Kiritish, chiqarish va foydalanuvchi ma’lumotlari bilan ishlash"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Obyektga yo‘naltirilgan dasturlash",
+      "topics": [
+        {
+          "order": 21,
+          "title": "Classlar, obyektlar, maydonlar, propertylar va konstruktorlar"
+        },
+        {
+          "order": 22,
+          "title": "Inkapsulyatsiya va kirish modifikatorlari"
+        },
+        {
+          "order": 23,
+          "title": "Meros olish va polimorfizm"
+        },
+        {
+          "order": 24,
+          "title": "Abstract classlar va interfacelar"
+        },
+        {
+          "order": 25,
+          "title": "Kompozitsiya, agregatsiya va assotsiatsiya"
+        },
+        {
+          "order": 26,
+          "title": "Structlar, classlar va qiymat turlari"
+        },
+        {
+          "order": 27,
+          "title": "Records, init, required va with"
+        },
+        {
+          "order": 28,
+          "title": "Statik a’zolar, partial classlar va ichki turlar"
+        },
+        {
+          "order": 29,
+          "title": "Delegatlar, hodisalar va lambda ifodalar"
+        },
+        {
+          "order": 30,
+          "title": "Indeksatorlar, operator overloadlari va initializatorlar"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Kolleksiyalar, Generics va ilg'or C#",
+      "topics": [
+        {
+          "order": 31,
+          "title": "Asosiy .NET collectionlari va ularni qo‘llash"
+        },
+        {
+          "order": 32,
+          "title": "Collection interfacelari va IEnumerable"
+        },
+        {
+          "order": 33,
+          "title": "Generic dasturlash va Generic Constraints"
+        },
+        {
+          "order": 34,
+          "title": "Kovariantsiya va kontravariantsiya"
+        },
+        {
+          "order": 35,
+          "title": "Iteratorlar va kechiktirilgan ketma-ketliklar"
+        },
+        {
+          "order": 36,
+          "title": "C# 14 dagi Extension Methods va Extension Members"
+        },
+        {
+          "order": 37,
+          "title": "Nullable Reference Types va null holatini tahlil qilish"
+        },
+        {
+          "order": 38,
+          "title": "Attributes, Reflection va metadata"
+        },
+        {
+          "order": 39,
+          "title": "Expression Trees va Dynamic"
+        },
+        {
+          "order": 40,
+          "title": "Span, Memory va past darajadagi xotira bilan ishlash"
+        },
+        {
+          "order": 41,
+          "title": "Unsafe Code, ko‘rsatkichlar va native kod bilan o‘zaro ishlash"
+        },
+        {
+          "order": 42,
+          "title": "Source Generators va Roslyn"
+        },
+        {
+          "order": 43,
+          "title": "C# 14 dagi yangi imkoniyatlar"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Istisnolar, resurslar va LINQ",
+      "topics": [
+        {
+          "order": 44,
+          "title": "Exceptionlar va xatolarni boshqarish strategiyalari"
+        },
+        {
+          "order": 45,
+          "title": "IDisposable, IAsyncDisposable va resurslarni boshqarish"
+        },
+        {
+          "order": 46,
+          "title": "Garbage Collection va xotirani qaytarib olish"
+        },
+        {
+          "order": 47,
+          "title": "LINQ asoslari va so‘rovlar tuzish"
+        },
+        {
+          "order": 48,
+          "title": "Filtrlash, proyeksiyalash, saralash va guruhlash"
+        },
+        {
+          "order": 49,
+          "title": "Birlashtirish, agregatsiya va ketma-ketliklarni o‘zgartirish"
+        },
+        {
+          "order": 50,
+          "title": "Deferred Execution va Immediate Execution"
+        },
+        {
+          "order": 51,
+          "title": "IEnumerable va IQueryable farqi"
+        },
+        {
+          "order": 52,
+          "title": "Samaradorlik va LINQ optimizatsiyasi"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Asinxronlik va ko‘p ipliklilik",
+      "topics": [
+        {
+          "order": 53,
+          "title": "Jarayonlar, iplar, konkurrentlik va parallelizm"
+        },
+        {
+          "order": 54,
+          "title": "Thread, ThreadPool va iplarni boshqarish"
+        },
+        {
+          "order": 55,
+          "title": "Race Conditions, Deadlocks va Thread Safety"
+        },
+        {
+          "order": 56,
+          "title": "Sinxronizatsiya: lock, Monitor, Semaphore va Interlocked"
+        },
+        {
+          "order": 57,
+          "title": "C# dagi asinxronlik: Task, async va await"
+        },
+        {
+          "order": 58,
+          "title": "Task.WhenAll, Task.WhenAny va TaskCompletionSource"
+        },
+        {
+          "order": 59,
+          "title": "CancellationToken va operatsiyalarni bekor qilish"
+        },
+        {
+          "order": 60,
+          "title": "Exceptionlar va asinxron kodda holatni boshqarish"
+        },
+        {
+          "order": 61,
+          "title": "ValueTask va IAsyncEnumerable"
+        },
+        {
+          "order": 62,
+          "title": "Parallel, PLINQ va Channels"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Fayllar, tarmoq va serializatsiya",
+      "topics": [
+        {
+          "order": 63,
+          "title": "Fayllar va fayl tizimi bilan ishlash"
+        },
+        {
+          "order": 64,
+          "title": "Ma’lumot oqimlari va asinxron I/O"
+        },
+        {
+          "order": 65,
+          "title": "JSON, XML, CSV va serializatsiya"
+        },
+        {
+          "order": 66,
+          "title": "HTTP, HTTPS va tarmoq aloqasi asoslari"
+        },
+        {
+          "order": 67,
+          "title": "HttpClient va IHttpClientFactory"
+        },
+        {
+          "order": 68,
+          "title": "Tashqi REST APIlar bilan ishlash"
+        },
+        {
+          "order": 69,
+          "title": "Timeoutlar, so‘rovlarni bekor qilish va tarmoq xatolarini boshqarish"
+        },
+        {
+          "order": 70,
+          "title": "WebSockets va tarmoq ulanishlari"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": ".NET ichki tuzilishi",
+      "topics": [
+        {
+          "order": 71,
+          "title": "CLR arxitekturasi, IL va JIT"
+        },
+        {
+          "order": 72,
+          "title": "Managed va unmanaged code"
+        },
+        {
+          "order": 73,
+          "title": "Stack, heap va xotira tashkil etilishi"
+        },
+        {
+          "order": 74,
+          "title": "Garbage Collector, avlodlar va LOH"
+        },
+        {
+          "order": 75,
+          "title": "JIT, Tiered Compilation va ReadyToRun"
+        },
+        {
+          "order": 76,
+          "title": "Assemblies, metadata va assembly yuklash"
+        },
+        {
+          "order": 77,
+          "title": "Native AOT, Trimming va nashr qilish usullari"
+        },
+        {
+          "order": 78,
+          "title": ".NET ilovalarini diagnostika qilish va profilash"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Git va GitHub",
+      "topics": [
+        {
+          "order": 79,
+          "title": "Versiyalarni boshqarish va Git arxitekturasi"
+        },
+        {
+          "order": 80,
+          "title": "Repositories, commitlar va o‘zgarishlar tarixi"
+        },
+        {
+          "order": 81,
+          "title": "Branchlash, merge, rebase va ziddiyatlarni hal qilish"
+        },
+        {
+          "order": 82,
+          "title": "Reset, revert, stash, cherry-pick va restore"
+        },
+        {
+          "order": 83,
+          "title": "Remote repositories, fetch, pull va push"
+        },
+        {
+          "order": 84,
+          "title": "SSH Authentication va GitHub bilan ishlash"
+        },
+        {
+          "order": 85,
+          "title": "GitHub Issues, Projects va Pull Requests"
+        },
+        {
+          "order": 86,
+          "title": "Code Review, Conventional Commits va Git Workflow"
+        },
+        {
+          "order": 87,
+          "title": "Semantic Versioning, Tags va Releases"
+        },
+        {
+          "order": 88,
+          "title": "GitHub Actions va CI/CD asoslari"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "SQL va PostgreSQL",
+      "topics": [
+        {
+          "order": 89,
+          "title": "Relyatsion ma’lumotlar bazalari va sxema loyihalash"
+        },
+        {
+          "order": 90,
+          "title": "SQL: CRUD, filtrlash va saralash"
+        },
+        {
+          "order": 91,
+          "title": "JOIN, subso‘rovlar va CTE"
+        },
+        {
+          "order": 92,
+          "title": "Agregatsiya va ma’lumotlarni guruhlash"
+        },
+        {
+          "order": 93,
+          "title": "Constraints, kalitlar va ma’lumotlar butunligi"
+        },
+        {
+          "order": 94,
+          "title": "Normallashtirish va denormallashtirish"
+        },
+        {
+          "order": 95,
+          "title": "Indekslar va so‘rovlarni optimizatsiya qilish"
+        },
+        {
+          "order": 96,
+          "title": "Transactionlar, ACID, qulflar va izolyatsiya darajalari"
+        },
+        {
+          "order": 97,
+          "title": "PostgreSQL: arxitektura, ma’lumot turlari va JSONB"
+        },
+        {
+          "order": 98,
+          "title": "PostgreSQL: indekslar, EXPLAIN va optimizatsiya"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "ADO.NET va Entity Framework Core 10",
+      "topics": [
+        {
+          "order": 99,
+          "title": "ADO.NET: ulanishlar, komandalar va ma’lumotlarni o‘qish"
+        },
+        {
+          "order": 100,
+          "title": "Parametrli so‘rovlar va SQL Injectionga qarshi himoya"
+        },
+        {
+          "order": 101,
+          "title": "ORM va Entity Framework Core arxitekturasi"
+        },
+        {
+          "order": 102,
+          "title": "DbContext, DbSet va modellarni sozlash"
+        },
+        {
+          "order": 103,
+          "title": "Code First, Database First va Fluent API"
+        },
+        {
+          "order": 104,
+          "title": "Entity munosabatlari va navigation propertylar"
+        },
+        {
+          "order": 105,
+          "title": "Migrations va ma’lumotlar bazasi sxemasini boshqarish"
+        },
+        {
+          "order": 106,
+          "title": "LINQ so‘rovlari va Change Tracker"
+        },
+        {
+          "order": 107,
+          "title": "Tracking, No-Tracking va ma’lumotlarni yuklash strategiyalari"
+        },
+        {
+          "order": 108,
+          "title": "Transactionlar va konkurrentlikni boshqarish"
+        },
+        {
+          "order": 109,
+          "title": "Global so‘rov filtrlari, Soft Delete va Raw SQL"
+        },
+        {
+          "order": 110,
+          "title": "EF Core optimizatsiyasi va EF Core 10 dagi yangi imkoniyatlar"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "ASP.NET Core 10 va Web API",
+      "topics": [
+        {
+          "order": 111,
+          "title": "Veb ishlab chiqish asoslari, HTTP va REST"
+        },
+        {
+          "order": 112,
+          "title": "ASP.NET Core 10 arxitekturasi va Web API yaratish"
+        },
+        {
+          "order": 113,
+          "title": "Program.cs, Host va Kestrel"
+        },
+        {
+          "order": 114,
+          "title": "Middleware pipeline va routing"
+        },
+        {
+          "order": 115,
+          "title": "Minimal APIs va Controllerlar"
+        },
+        {
+          "order": 116,
+          "title": "Model Binding, validatsiya va action natijalari"
+        },
+        {
+          "order": 117,
+          "title": "Dependency Injection va servislarning hayot aylanishi"
+        },
+        {
+          "order": 118,
+          "title": "Configuration, Options Pattern va Environment Variables"
+        },
+        {
+          "order": 119,
+          "title": "Logging va exceptionlarni global boshqarish"
+        },
+        {
+          "order": 120,
+          "title": "DTO, Request va Response modellari"
+        },
+        {
+          "order": 121,
+          "title": "REST API Design: sahifalash, filtrlash va saralash"
+        },
+        {
+          "order": 122,
+          "title": "API Versioning va Swagger"
+        },
+        {
+          "order": 123,
+          "title": "CORS, Rate Limiting va API himoyasi"
+        },
+        {
+          "order": 124,
+          "title": "Response Caching va Output Caching"
+        },
+        {
+          "order": 125,
+          "title": "Background Services va Health Checks"
+        },
+        {
+          "order": 126,
+          "title": "Fayllar va tashqi HTTP xizmatlari bilan ishlash"
+        },
+        {
+          "order": 127,
+          "title": "SignalR va WebSockets"
+        },
+        {
+          "order": 128,
+          "title": "Production Configuration va ASP.NET Core 10 imkoniyatlari"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "Dasturiy ta'minot arxitekturasi va loyihalash",
+      "topics": [
+        {
+          "order": 129,
+          "title": "SOLID, DRY, KISS, YAGNI va Clean Code"
+        },
+        {
+          "order": 130,
+          "title": "Qatlamli arxitektura va vazifalarni ajratish"
+        },
+        {
+          "order": 131,
+          "title": "Clean Architecture va Dependency Rule"
+        },
+        {
+          "order": 132,
+          "title": "Domain-Driven Design va asosiy tushunchalar"
+        },
+        {
+          "order": 133,
+          "title": "Entities, Value Objects va Aggregates"
+        },
+        {
+          "order": 134,
+          "title": "Repository, Unit of Work va Specification patternlari"
+        },
+        {
+          "order": 135,
+          "title": "GoFning asosiy dizayn patternlari"
+        },
+        {
+          "order": 136,
+          "title": "CQRS va Mediator Pattern"
+        },
+        {
+          "order": 137,
+          "title": "Domain Events va Integration Events"
+        },
+        {
+          "order": 138,
+          "title": "Modulli monolit va mikroservis arxitekturasi"
+        },
+        {
+          "order": 139,
+          "title": "API Contracts va arxitektura hujjatlari"
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "Xavfsizlik va autentifikatsiya",
+      "topics": [
+        {
+          "order": 140,
+          "title": "Axborot xavfsizligi asoslari va OWASP"
+        },
+        {
+          "order": 141,
+          "title": "Authentication, Authorization va ASP.NET Core Identity"
+        },
+        {
+          "order": 142,
+          "title": "Claims, rollar va Policy-based Authorization"
+        },
+        {
+          "order": 143,
+          "title": "JWT, Access Tokens va Refresh Tokens"
+        },
+        {
+          "order": 144,
+          "title": "OAuth 2.0 va OpenID Connect"
+        },
+        {
+          "order": 145,
+          "title": "Password Hashing, Email Confirmation va Password Recovery"
+        },
+        {
+          "order": 146,
+          "title": "MFA, Passkeys va tashqi autentifikatsiya"
+        },
+        {
+          "order": 147,
+          "title": "XSS, CSRF, SQL Injection va SSRF"
+        },
+        {
+          "order": 148,
+          "title": "HTTPS, TLS, shifrlash va raqamli imzolar"
+        },
+        {
+          "order": 149,
+          "title": "Secrets Management va konfiguratsiyani himoya qilish"
+        },
+        {
+          "order": 150,
+          "title": "API xavfsizligi va zaifliklarni audit qilish"
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "Kod sinovi va sifati",
+      "topics": [
+        {
+          "order": 151,
+          "title": "Sinov asoslari va Test Pyramid"
+        },
+        {
+          "order": 152,
+          "title": "Unit Testing va xUnit"
+        },
+        {
+          "order": 153,
+          "title": "Assertions, Fixtures va parametrlashtirilgan testlar"
+        },
+        {
+          "order": 154,
+          "title": "Mocking, Fake, Stub va Test Doubles"
+        },
+        {
+          "order": 155,
+          "title": "Biznes mantiq va servislarni sinovdan o‘tkazish"
+        },
+        {
+          "order": 156,
+          "title": "ASP.NET Core da Integration Testing"
+        },
+        {
+          "order": 157,
+          "title": "WebApplicationFactory va TestServer"
+        },
+        {
+          "order": 158,
+          "title": "Ma’lumotlar bazasini sinovdan o‘tkazish va Testcontainers"
+        },
+        {
+          "order": 159,
+          "title": "Code Coverage va Mutation Testing"
+        },
+        {
+          "order": 160,
+          "title": "Performance Testing va BenchmarkDotNet"
+        },
+        {
+          "order": 161,
+          "title": "Static Analysis, Roslyn Analyzers va SonarQube"
+        },
+        {
+          "order": 162,
+          "title": "CI da test avtomatlashtirish"
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Docker va konteynerizatsiya",
+      "topics": [
+        {
+          "order": 163,
+          "title": "Virtuallashtirish, konteynerlar va Docker arxitekturasi"
+        },
+        {
+          "order": 164,
+          "title": "Docker Engine, imagelar va konteynerlar"
+        },
+        {
+          "order": 165,
+          "title": "Docker CLI va konteynerlarni boshqarish"
+        },
+        {
+          "order": 166,
+          "title": "Dockerfile, build ko‘rsatmalari va Build Context"
+        },
+        {
+          "order": 167,
+          "title": "Image qatlamlari, caching va multi-stage buildlar"
+        },
+        {
+          "order": 168,
+          "title": "ASP.NET Core 10 ni konteynerizatsiya qilish"
+        },
+        {
+          "order": 169,
+          "title": "Docker Networks, Ports va Volumes"
+        },
+        {
+          "order": 170,
+          "title": "Docker Compose va ko‘p konteynerli ilovalar"
+        },
+        {
+          "order": 171,
+          "title": "ASP.NET Core va PostgreSQL ni Compose orqali ishga tushirish"
+        },
+        {
+          "order": 172,
+          "title": "Environment Variables, Healthchecks va konfiguratsiya"
+        },
+        {
+          "order": 173,
+          "title": "Docker xavfsizligi va resurslarni boshqarish"
+        },
+        {
+          "order": 174,
+          "title": "Image nashr qilish va CI/CD dagi Docker"
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "Kesh qilish va fon vazifalari",
+      "topics": [
+        {
+          "order": 175,
+          "title": "Kesh qilish asoslari va ma’lumotlarni saqlash strategiyalari"
+        },
+        {
+          "order": 176,
+          "title": "IMemoryCache va IDistributedCache"
+        },
+        {
+          "order": 177,
+          "title": "Redis va ASP.NET Core bilan integratsiya"
+        },
+        {
+          "order": 178,
+          "title": "Cache Invalidation, Expiration va Cache Stampede"
+        },
+        {
+          "order": 179,
+          "title": "Background Services va Worker Services"
+        },
+        {
+          "order": 180,
+          "title": "Hangfire va Quartz.NET"
+        },
+        {
+          "order": 181,
+          "title": "Task Queues va fon operatsiyalarini qayta ishlash"
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Monitoring va samaradorlik",
+      "topics": [
+        {
+          "order": 182,
+          "title": "Observability: Logs, Metrics va Traces"
+        },
+        {
+          "order": 183,
+          "title": "Structured Logging va Serilog"
+        },
+        {
+          "order": 184,
+          "title": "OpenTelemetry va Distributed Tracing"
+        },
+        {
+          "order": 185,
+          "title": "Prometheus, Grafana va Monitoring"
+        },
+        {
+          "order": 186,
+          "title": "Health Checks va Production Diagnostics"
+        },
+        {
+          "order": 187,
+          "title": "CPU Profiling, Memory Profiling va GC optimizatsiyasi"
+        },
+        {
+          "order": 188,
+          "title": "LINQ, Async va EF Core optimizatsiyasi"
+        },
+        {
+          "order": 189,
+          "title": "dotnet-counters, dotnet-trace va dotnet-dump"
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Tarqatilgan tizimlar va mikroservislar",
+      "topics": [
+        {
+          "order": 190,
+          "title": "Distributed Systems va CAP Theorem"
+        },
+        {
+          "order": 191,
+          "title": "Eventual Consistency va tarqatilgan transactionlar"
+        },
+        {
+          "order": 192,
+          "title": "RabbitMQ, Exchanges, Queues va Routing"
+        },
+        {
+          "order": 193,
+          "title": "MassTransit va asinxron servislar o‘zaro ishlashi"
+        },
+        {
+          "order": 194,
+          "title": "Event-driven Architecture va xabarlarni qayta ishlash"
+        },
+        {
+          "order": 195,
+          "title": "Outbox, Inbox va Idempotency Patternlari"
+        },
+        {
+          "order": 196,
+          "title": "Saga Pattern va tarqatilgan jarayonlarni boshqarish"
+        },
+        {
+          "order": 197,
+          "title": "API Gateway, Reverse Proxy va YARP"
+        },
+        {
+          "order": 198,
+          "title": "gRPC va Protocol Buffers"
+        },
+        {
+          "order": 199,
+          "title": "Resilience Patternlari: Retry, Circuit Breaker va Timeout"
+        },
+        {
+          "order": 200,
+          "title": ".NET Aspire va servis orkestratsiyasi"
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "DevOps va professional ishlab chiqish",
+      "topics": [
+        {
+          "order": 201,
+          "title": "DevOps va CI/CD asoslari"
+        },
+        {
+          "order": 202,
+          "title": "GitHub Actions: Workflows, Jobs, Runners va Artifacts"
+        },
+        {
+          "order": 203,
+          "title": "Avtomatlashtirilgan build, test va .NET ilovalarini nashr qilish"
+        },
+        {
+          "order": 204,
+          "title": "Docker Registry va image versiyalarini boshqarish"
+        },
+        {
+          "order": 205,
+          "title": "Deployment strategiyalari va Rollback"
+        },
+        {
+          "order": 206,
+          "title": "Infrastructure as Code va muhitlarni boshqarish"
+        },
+        {
+          "order": 207,
+          "title": "Dastur ishlab chiqish hayot aylanishi va talablar tahlili"
+        },
+        {
+          "order": 208,
+          "title": "Agile, Scrum va Kanban"
+        },
+        {
+          "order": 209,
+          "title": "Code Review, Refactoring va Technical Debt"
+        },
+        {
+          "order": 210,
+          "title": "Texnik hujjatlar, litsenziyalash va Open Source"
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Yakuniy loyihalar",
+      "topics": [
+        {
+          "order": 211,
+          "title": "OOP, collectionlar va fayllar asosida console ilovasi"
+        },
+        {
+          "order": 212,
+          "title": "PostgreSQL va ADO.NET asosida ilova"
+        },
+        {
+          "order": 213,
+          "title": "EF Core 10 asosida CRUD API"
+        },
+        {
+          "order": 214,
+          "title": "JWT va rollar tizimi asosida REST API"
+        },
+        {
+          "order": 215,
+          "title": "Clean Architecture asosida avtomatlashtirilgan testli API"
+        },
+        {
+          "order": 216,
+          "title": "Redis, Background Services va tashqi integratsiyalar asosida backend"
+        },
+        {
+          "order": 217,
+          "title": "Docker Compose asosida konteynerlashtirilgan ilova"
+        },
+        {
+          "order": 218,
+          "title": "CI/CD, monitoring va xavfsizlik bilan Production API"
+        },
+        {
+          "order": 219,
+          "title": "Bir nechta biznes modullari bilan modulli monolit"
+        },
+        {
+          "order": 220,
+          "title": "RabbitMQ va API Gateway bilan mikroservis tizimi"
+        },
+        {
+          "order": 221,
+          "title": "Yakuniy tijoriy backend loyihasi va keng qamrovli texnik ko‘rib chiqish"
+        }
+      ]
+    }
+  ]
+}

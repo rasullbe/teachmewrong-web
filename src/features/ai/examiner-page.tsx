@@ -1,17 +1,18 @@
 import { ArrowRight, ClipboardCheck, Info } from 'lucide-react';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link, useSearchParams } from 'react-router-dom';
+import { MarkdownContent } from '@/components/content/markdown';
 import { Button } from '@/components/ui/button';
 import { Field, Select, Textarea } from '@/components/ui/field';
 import { Badge, Panel, PanelHeader, ProgressBar } from '@/components/ui/surfaces';
 import { PageHeading } from '@/components/ui/section';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states';
-import { useI18n } from '@/i18n';
+import { useI18n, type Locale } from '@/i18n';
 import { apiErrorMessage } from '@/lib/api/errors';
-import { aiExaminerApi, exercisesApi } from '@/lib/api/services';
+import { exercisesApi } from '@/lib/api/services';
 import { useBackendTopicId } from '@/lib/curriculum';
-import { directions, findPath, flattenTopics, resolveTopicTitle } from '@/mocks/roadmaps';
+import { directions, findPath, flattenTopics } from '@/mocks/roadmaps';
 import { useAuthStore } from '@/store/auth';
 import type { ExerciseAssessment, ExerciseAttempt } from '@/types/api';
 
@@ -23,25 +24,48 @@ function latestAssessment(attempt: ExerciseAttempt): ExerciseAssessment | null {
   );
 }
 
+function initialSelection(params: URLSearchParams, locale: Locale) {
+  const direction = directions.find((item) => item.id === params.get('direction')) ?? directions[0];
+  const path = findPath(direction.pathId, locale);
+  const requested = Number(params.get('topic'));
+  return {
+    directionId: direction.id,
+    topicOrder:
+      Number.isInteger(requested) && requested > 0
+        ? requested
+        : (path ? flattenTopics(path)[0]?.order ?? 1 : 1),
+  };
+}
+
 export function ExaminerPage() {
   const { t, locale } = useI18n();
+  const queryClient = useQueryClient();
+  const pendingRef = useRef(false);
   const session = useAuthStore((state) => state.session);
   const verification = useAuthStore((state) => state.verification);
   const real = Boolean(session && verification === 'verified');
   const checkingSession = Boolean(session && verification === 'checking');
 
-  const [directionId, setDirectionId] = useState(directions[0].id);
+  const [params] = useSearchParams();
+  const [initial] = useState(() => initialSelection(params, locale));
+  const [directionId, setDirectionId] = useState(initial.directionId);
   const direction = directions.find((item) => item.id === directionId) ?? directions[0];
-  const path = findPath(direction.pathId);
-  const topics = path ? flattenTopics(path).slice(0, 40) : [];
-  const [topicOrder, setTopicOrder] = useState(topics[0]?.order ?? 1);
+  const path = findPath(direction.pathId, locale);
+  const [topicOrder, setTopicOrder] = useState(initial.topicOrder);
+  const topics = useMemo(() => {
+    if (!path) return [];
+    const all = flattenTopics(path);
+    const base = all.slice(0, 40);
+    const linked = all.find((item) => item.order === topicOrder);
+    return linked && !base.some((item) => item.order === topicOrder) ? [...base, linked] : base;
+  }, [path, topicOrder]);
   const topic = topics.find((item) => item.order === topicOrder) ?? topics[0];
-  const topicTitle = path && topic ? resolveTopicTitle(path, topic, locale).title : t('examiner.topic');
+  const topicTitle = topic?.title ?? t('examiner.topic');
   const backend = useBackendTopicId(direction.id, topicOrder);
   const topicId = backend.topicId;
 
   const exercisesQuery = useQuery({
-    queryKey: ['examiner', 'exercises', topicId],
+    queryKey: ['examiner', 'exercises', topicId, locale],
     queryFn: () => (topicId === null ? [] : exercisesApi.getByTopic(topicId)),
     enabled: real && topicId !== null,
     retry: 1,
@@ -68,20 +92,25 @@ export function ExaminerPage() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!real || !exercise || pending || !answer.trim()) return;
+    if (!real || !exercise || pendingRef.current || !answer.trim()) return;
+    pendingRef.current = true;
     setPending(true);
     setErrorText('');
     setAssessment(null);
     try {
       const attempt = await exercisesApi.submitAttempt(exercise.ExerciseId, answer.trim());
-      let latest = latestAssessment(attempt);
+      const latest = latestAssessment(attempt);
       if (!latest) {
-        latest = await aiExaminerApi.evaluateAttempt(attempt.ExerciseAttemptId);
+        setErrorText(t('ai.result.noFeedback'));
+        return;
       }
       setAssessment(latest);
+      queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['lesson', 'exercises', topicId] });
     } catch (error) {
       setErrorText(apiErrorMessage(error, t));
     } finally {
+      pendingRef.current = false;
       setPending(false);
     }
   };
@@ -117,7 +146,7 @@ export function ExaminerPage() {
           <Field label={t('profile.directions')} htmlFor="examiner-direction">
             <Select id="examiner-direction" value={directionId} onChange={(event) => {
               const next = directions.find((item) => item.id === event.target.value);
-              const nextPath = next ? findPath(next.pathId) : undefined;
+              const nextPath = next ? findPath(next.pathId, locale) : undefined;
               const nextOrder = nextPath ? flattenTopics(nextPath)[0]?.order ?? 1 : 1;
               setDirectionId(event.target.value);
               setTopicOrder(nextOrder);
@@ -127,7 +156,7 @@ export function ExaminerPage() {
           </Field>
           <Field label={t('teacher.topicLabel')} htmlFor="examiner-topic">
             <Select id="examiner-topic" value={topicOrder} onChange={(event) => setTopicOrder(Number(event.target.value))}>
-              {topics.map((item) => <option key={item.order} value={item.order}>{path ? resolveTopicTitle(path, item, locale).title : item.title}</option>)}
+              {topics.map((item) => <option key={item.order} value={item.order}>{item.title}</option>)}
             </Select>
           </Field>
         </div>
@@ -163,7 +192,7 @@ export function ExaminerPage() {
               <div className="space-y-3 border border-line bg-paper p-4">
                 <p className="tmw-eyebrow">{t('examiner.exercise')}</p>
                 <p className="text-base font-bold text-navy">{exercise.Title}</p>
-                <p className="tmw-prose text-caption">{exercise.Prompt}</p>
+                <MarkdownContent content={exercise.Prompt} compact className="max-w-none" />
                 <p className="text-caption text-muted">{t('ai.result.maxScore')}: {exercise.MaximumScore}</p>
                 {criteria.length > 0 ? (
                   <ul className="space-y-2 border-t border-line pt-3">
@@ -212,7 +241,7 @@ export function ExaminerPage() {
                   label={t('ai.result.maxScore')}
                   tone={assessment.Passed ? 'success' : 'warning'}
                 />
-                <p className="text-sm leading-relaxed text-ink">{assessment.Feedback || t('ai.result.noFeedback')}</p>
+                <MarkdownContent content={assessment.Feedback || t('ai.result.noFeedback')} className="max-w-none" />
                 {(assessment.CriterionResults ?? []).length > 0 ? (
                   <div className="space-y-3 border-t border-line pt-3">
                     {assessment.CriterionResults?.map((criterion, index) => (
@@ -223,7 +252,7 @@ export function ExaminerPage() {
                             {criterion.Score} / {criterion.RubricCriterion?.MaxScore ?? exercise?.MaximumScore ?? 0}
                           </span>
                         </div>
-                        <p className="mt-1 text-caption leading-relaxed text-muted">{criterion.Feedback}</p>
+                        <MarkdownContent content={criterion.Feedback} compact className="mt-1 max-w-none text-muted" />
                       </div>
                     ))}
                   </div>
@@ -233,7 +262,9 @@ export function ExaminerPage() {
                   {(assessment.Findings ?? []).length > 0 ? (
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-caption leading-relaxed text-muted">
                       {assessment.Findings?.map((finding, index) => (
-                        <li key={finding.AssessmentFindingId || index}>{finding.Description}</li>
+                        <li key={finding.AssessmentFindingId || index}>
+                          <MarkdownContent content={finding.Description} compact className="max-w-none text-muted" />
+                        </li>
                       ))}
                     </ul>
                   ) : (

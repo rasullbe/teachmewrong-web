@@ -1,0 +1,1030 @@
+{
+  "id": "csharp-dotnet-10",
+  "name": "TEACH ME WRONG: C# / .NET 10 Learning Path",
+  "area": "Backend",
+  "programmingLanguage": "C#",
+  "contentLanguage": "ru",
+  "languageVersion": "C# 14",
+  "technologyStack": [
+    ".NET 10"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Fundamentals of Programming and .NET",
+      "topics": [
+        {
+          "order": 1,
+          "title": "Fundamentals of programming, algorithms, and computer architecture"
+        },
+        {
+          "order": 2,
+          "title": "Operating systems, processes, memory, and file system"
+        },
+        {
+          "order": 3,
+          "title": "Compilation, interpretation, and program lifecycle"
+        },
+        {
+          "order": 4,
+          "title": "The .NET ecosystem: C#, SDK, Runtime, CLR, IL, and JIT"
+        },
+        {
+          "order": 5,
+          "title": ".NET 10 installation and development environment setup"
+        },
+        {
+          "order": 6,
+          "title": "Project structure, Solution, .csproj, and .NET CLI"
+        },
+        {
+          "order": 7,
+          "title": "NuGet, dependencies, and build configurations"
+        },
+        {
+          "order": 8,
+          "title": "Application debugging and diagnostics fundamentals"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Fundamentals of C#",
+      "topics": [
+        {
+          "order": 9,
+          "title": "Variables, constants, data types, and typing"
+        },
+        {
+          "order": 10,
+          "title": "Type conversion, boxing, and unboxing"
+        },
+        {
+          "order": 11,
+          "title": "Operators and expressions"
+        },
+        {
+          "order": 12,
+          "title": "Conditional constructs and pattern matching"
+        },
+        {
+          "order": 13,
+          "title": "Loops and program flow control"
+        },
+        {
+          "order": 14,
+          "title": "Methods, parameters, overloads, and return values"
+        },
+        {
+          "order": 15,
+          "title": "Scopes, local functions, and recursion"
+        },
+        {
+          "order": 16,
+          "title": "Strings, formatting, and interpolation"
+        },
+        {
+          "order": 17,
+          "title": "Arrays, indices, and ranges"
+        },
+        {
+          "order": 18,
+          "title": "Nullable types and handling of missing values"
+        },
+        {
+          "order": 19,
+          "title": "Enumerations, tuples, and deconstruction"
+        },
+        {
+          "order": 20,
+          "title": "Input, output, and working with user data"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Object-Oriented Programming",
+      "topics": [
+        {
+          "order": 21,
+          "title": "Classes, objects, fields, properties, and constructors"
+        },
+        {
+          "order": 22,
+          "title": "Encapsulation and access modifiers"
+        },
+        {
+          "order": 23,
+          "title": "Inheritance and polymorphism"
+        },
+        {
+          "order": 24,
+          "title": "Abstract classes and interfaces"
+        },
+        {
+          "order": 25,
+          "title": "Composition, aggregation, and association"
+        },
+        {
+          "order": 26,
+          "title": "Structures, classes, and value types"
+        },
+        {
+          "order": 27,
+          "title": "Records, init, required, and with"
+        },
+        {
+          "order": 28,
+          "title": "Static members, partial classes, and nested types"
+        },
+        {
+          "order": 29,
+          "title": "Delegates, events, and lambda expressions"
+        },
+        {
+          "order": 30,
+          "title": "Indexers, operator overloads, and initializers"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Collections, Generics, and Advanced C#",
+      "topics": [
+        {
+          "order": 31,
+          "title": "Core .NET collections and their use"
+        },
+        {
+          "order": 32,
+          "title": "Collection interfaces and IEnumerable"
+        },
+        {
+          "order": 33,
+          "title": "Generic programming and Generic Constraints"
+        },
+        {
+          "order": 34,
+          "title": "Covariance and contravariance"
+        },
+        {
+          "order": 35,
+          "title": "Iterators and lazy sequences"
+        },
+        {
+          "order": 36,
+          "title": "Extension Methods and Extension Members in C# 14"
+        },
+        {
+          "order": 37,
+          "title": "Nullable Reference Types and null-state analysis"
+        },
+        {
+          "order": 38,
+          "title": "Attributes, Reflection and metadata"
+        },
+        {
+          "order": 39,
+          "title": "Expression Trees and Dynamic"
+        },
+        {
+          "order": 40,
+          "title": "Span, Memory and low-level memory handling"
+        },
+        {
+          "order": 41,
+          "title": "Unsafe Code, pointers and interaction with native code"
+        },
+        {
+          "order": 42,
+          "title": "Source Generators and Roslyn"
+        },
+        {
+          "order": 43,
+          "title": "New features in C# 14"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Exceptions, Resources, and LINQ",
+      "topics": [
+        {
+          "order": 44,
+          "title": "Exceptions and error handling strategies"
+        },
+        {
+          "order": 45,
+          "title": "IDisposable, IAsyncDisposable and resource management"
+        },
+        {
+          "order": 46,
+          "title": "Garbage Collection and memory reclamation"
+        },
+        {
+          "order": 47,
+          "title": "Fundamentals of LINQ and query construction"
+        },
+        {
+          "order": 48,
+          "title": "Filtering, projection, sorting and grouping"
+        },
+        {
+          "order": 49,
+          "title": "Merging, aggregation and sequence transformation"
+        },
+        {
+          "order": 50,
+          "title": "Deferred Execution and Immediate Execution"
+        },
+        {
+          "order": 51,
+          "title": "IEnumerable versus IQueryable"
+        },
+        {
+          "order": 52,
+          "title": "Performance and LINQ optimization"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Asynchrony and Multithreading",
+      "topics": [
+        {
+          "order": 53,
+          "title": "Processes, threads, concurrency and parallelism"
+        },
+        {
+          "order": 54,
+          "title": "Thread, ThreadPool and thread management"
+        },
+        {
+          "order": 55,
+          "title": "Race Conditions, Deadlocks and Thread Safety"
+        },
+        {
+          "order": 56,
+          "title": "Synchronization: lock, Monitor, Semaphore and Interlocked"
+        },
+        {
+          "order": 57,
+          "title": "Asynchrony in C#: Task, async and await"
+        },
+        {
+          "order": 58,
+          "title": "Task.WhenAll, Task.WhenAny and TaskCompletionSource"
+        },
+        {
+          "order": 59,
+          "title": "CancellationToken and operation cancellation"
+        },
+        {
+          "order": 60,
+          "title": "Exceptions and state management in asynchronous code"
+        },
+        {
+          "order": 61,
+          "title": "ValueTask and IAsyncEnumerable."
+        },
+        {
+          "order": 62,
+          "title": "Parallel, PLINQ, and Channels."
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Files, Networking, and Serialization",
+      "topics": [
+        {
+          "order": 63,
+          "title": "Working with files and the file system."
+        },
+        {
+          "order": 64,
+          "title": "Data streams and asynchronous I/O."
+        },
+        {
+          "order": 65,
+          "title": "JSON, XML, CSV, and serialization."
+        },
+        {
+          "order": 66,
+          "title": "HTTP, HTTPS, and fundamentals of network communication."
+        },
+        {
+          "order": 67,
+          "title": "HttpClient and IHttpClientFactory."
+        },
+        {
+          "order": 68,
+          "title": "Working with external REST APIs."
+        },
+        {
+          "order": 69,
+          "title": "Timeouts, request cancellation, and handling network errors."
+        },
+        {
+          "order": 70,
+          "title": "WebSockets and network connections."
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Internal Architecture of .NET",
+      "topics": [
+        {
+          "order": 71,
+          "title": "CLR architecture, IL, and JIT."
+        },
+        {
+          "order": 72,
+          "title": "Managed and unmanaged code."
+        },
+        {
+          "order": 73,
+          "title": "Stack, heap, and memory organization."
+        },
+        {
+          "order": 74,
+          "title": "Garbage collector, generations, and LOH."
+        },
+        {
+          "order": 75,
+          "title": "JIT, tiered compilation, and ReadyToRun."
+        },
+        {
+          "order": 76,
+          "title": "Assemblies, metadata, and assembly loading."
+        },
+        {
+          "order": 77,
+          "title": "Native AOT, trimming, and publishing methods."
+        },
+        {
+          "order": 78,
+          "title": ".NET application diagnostics and profiling."
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Git and GitHub",
+      "topics": [
+        {
+          "order": 79,
+          "title": "Version control and Git architecture."
+        },
+        {
+          "order": 80,
+          "title": "Repositories, commits, and change history."
+        },
+        {
+          "order": 81,
+          "title": "Branching, merge, rebase, and conflict resolution."
+        },
+        {
+          "order": 82,
+          "title": "Reset, revert, stash, cherry-pick, and restore."
+        },
+        {
+          "order": 83,
+          "title": "Remote repositories, fetch, pull, and push."
+        },
+        {
+          "order": 84,
+          "title": "SSH authentication and working with GitHub."
+        },
+        {
+          "order": 85,
+          "title": "GitHub issues, projects, and pull requests."
+        },
+        {
+          "order": 86,
+          "title": "Code review, conventional commits, and Git workflow."
+        },
+        {
+          "order": 87,
+          "title": "Semantic versioning, tags, and releases."
+        },
+        {
+          "order": 88,
+          "title": "GitHub Actions and CI/CD fundamentals."
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "SQL and PostgreSQL",
+      "topics": [
+        {
+          "order": 89,
+          "title": "Relational databases and schema design."
+        },
+        {
+          "order": 90,
+          "title": "SQL: CRUD, filtering, and sorting."
+        },
+        {
+          "order": 91,
+          "title": "JOIN, subqueries and CTE."
+        },
+        {
+          "order": 92,
+          "title": "Aggregation and data grouping."
+        },
+        {
+          "order": 93,
+          "title": "Constraints, keys and data integrity."
+        },
+        {
+          "order": 94,
+          "title": "Normalization and denormalization."
+        },
+        {
+          "order": 95,
+          "title": "Indexes and query optimization."
+        },
+        {
+          "order": 96,
+          "title": "Transactions, ACID, locks and isolation levels."
+        },
+        {
+          "order": 97,
+          "title": "PostgreSQL: architecture, data types and JSONB."
+        },
+        {
+          "order": 98,
+          "title": "PostgreSQL: indexes, EXPLAIN and optimization."
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "ADO.NET and Entity Framework Core 10",
+      "topics": [
+        {
+          "order": 99,
+          "title": "ADO.NET: connections, commands and data reading."
+        },
+        {
+          "order": 100,
+          "title": "Parameterized queries and protection from SQL injection."
+        },
+        {
+          "order": 101,
+          "title": "ORM and Entity Framework Core architecture."
+        },
+        {
+          "order": 102,
+          "title": "DbContext, DbSet and model configuration."
+        },
+        {
+          "order": 103,
+          "title": "Code First, Database First and Fluent API."
+        },
+        {
+          "order": 104,
+          "title": "Entity relationships and navigation properties."
+        },
+        {
+          "order": 105,
+          "title": "Migrations and database schema management."
+        },
+        {
+          "order": 106,
+          "title": "LINQ queries and Change Tracker."
+        },
+        {
+          "order": 107,
+          "title": "Tracking, No-Tracking and data loading strategies."
+        },
+        {
+          "order": 108,
+          "title": "Transactions and concurrency control."
+        },
+        {
+          "order": 109,
+          "title": "Global query filters, soft delete and raw SQL."
+        },
+        {
+          "order": 110,
+          "title": "EF Core optimization and new features in EF Core 10."
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "ASP.NET Core 10 and Web API",
+      "topics": [
+        {
+          "order": 111,
+          "title": "Fundamentals of web development, HTTP and REST."
+        },
+        {
+          "order": 112,
+          "title": "ASP.NET Core 10 architecture and building Web API."
+        },
+        {
+          "order": 113,
+          "title": "Program.cs, host and Kestrel."
+        },
+        {
+          "order": 114,
+          "title": "Middleware pipeline and routing."
+        },
+        {
+          "order": 115,
+          "title": "Minimal APIs and controllers."
+        },
+        {
+          "order": 116,
+          "title": "Model binding, validation and action results."
+        },
+        {
+          "order": 117,
+          "title": "Dependency injection and service lifetimes."
+        },
+        {
+          "order": 118,
+          "title": "Configuration, options pattern and environment variables."
+        },
+        {
+          "order": 119,
+          "title": "Logging and global exception handling."
+        },
+        {
+          "order": 120,
+          "title": "DTO, request and response models."
+        },
+        {
+          "order": 121,
+          "title": "REST API Design: pagination, filtering and sorting."
+        },
+        {
+          "order": 122,
+          "title": "API versioning and Swagger."
+        },
+        {
+          "order": 123,
+          "title": "CORS, rate limiting and API protection."
+        },
+        {
+          "order": 124,
+          "title": "Response caching and output caching."
+        },
+        {
+          "order": 125,
+          "title": "Background services and health checks."
+        },
+        {
+          "order": 126,
+          "title": "Working with files and external HTTP services."
+        },
+        {
+          "order": 127,
+          "title": "SignalR and WebSockets."
+        },
+        {
+          "order": 128,
+          "title": "Production configuration and ASP.NET Core 10 capabilities."
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "Software Architecture and Design",
+      "topics": [
+        {
+          "order": 129,
+          "title": "SOLID, DRY, KISS, YAGNI and Clean Code."
+        },
+        {
+          "order": 130,
+          "title": "Layered architecture and separation of concerns."
+        },
+        {
+          "order": 131,
+          "title": "Clean architecture and dependency rule."
+        },
+        {
+          "order": 132,
+          "title": "Domain-driven design and core concepts."
+        },
+        {
+          "order": 133,
+          "title": "Entities, value objects and aggregates."
+        },
+        {
+          "order": 134,
+          "title": "Repository, unit of work and specification patterns."
+        },
+        {
+          "order": 135,
+          "title": "Core GoF design patterns."
+        },
+        {
+          "order": 136,
+          "title": "CQRS and mediator pattern."
+        },
+        {
+          "order": 137,
+          "title": "Domain events and integration events."
+        },
+        {
+          "order": 138,
+          "title": "Modular monolith and microservice architecture."
+        },
+        {
+          "order": 139,
+          "title": "API contracts and architectural documentation."
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "Security and Authentication",
+      "topics": [
+        {
+          "order": 140,
+          "title": "Fundamentals of information security and OWASP."
+        },
+        {
+          "order": 141,
+          "title": "Authentication, authorization and ASP.NET Core Identity."
+        },
+        {
+          "order": 142,
+          "title": "Claims, roles and policy-based authorization."
+        },
+        {
+          "order": 143,
+          "title": "JWT, access tokens and refresh tokens."
+        },
+        {
+          "order": 144,
+          "title": "OAuth 2.0 and OpenID Connect."
+        },
+        {
+          "order": 145,
+          "title": "Password hashing, email confirmation and password recovery."
+        },
+        {
+          "order": 146,
+          "title": "MFA, passkeys and external authentication."
+        },
+        {
+          "order": 147,
+          "title": "XSS, CSRF, SQL injection and SSRF."
+        },
+        {
+          "order": 148,
+          "title": "HTTPS, TLS, encryption and digital signatures."
+        },
+        {
+          "order": 149,
+          "title": "Secrets management and configuration protection."
+        },
+        {
+          "order": 150,
+          "title": "API security and vulnerability audit."
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "Testing and Code Quality",
+      "topics": [
+        {
+          "order": 151,
+          "title": "Fundamentals of testing and Test Pyramid."
+        },
+        {
+          "order": 152,
+          "title": "Unit testing and xUnit."
+        },
+        {
+          "order": 153,
+          "title": "Assertions, fixtures and parameterized tests."
+        },
+        {
+          "order": 154,
+          "title": "Mocking, fake, stub and test doubles."
+        },
+        {
+          "order": 155,
+          "title": "Testing business logic and services."
+        },
+        {
+          "order": 156,
+          "title": "Integration testing in ASP.NET Core."
+        },
+        {
+          "order": 157,
+          "title": "WebApplicationFactory and TestServer."
+        },
+        {
+          "order": 158,
+          "title": "Database testing and Testcontainers."
+        },
+        {
+          "order": 159,
+          "title": "Code coverage and mutation testing."
+        },
+        {
+          "order": 160,
+          "title": "Performance testing and BenchmarkDotNet."
+        },
+        {
+          "order": 161,
+          "title": "Static analysis, Roslyn analyzers and SonarQube."
+        },
+        {
+          "order": 162,
+          "title": "Test automation in CI."
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Docker and Containerization",
+      "topics": [
+        {
+          "order": 163,
+          "title": "Virtualization, containers and Docker architecture."
+        },
+        {
+          "order": 164,
+          "title": "Docker Engine, images and containers."
+        },
+        {
+          "order": 165,
+          "title": "Docker CLI and container management."
+        },
+        {
+          "order": 166,
+          "title": "Dockerfile, build instructions and Build Context."
+        },
+        {
+          "order": 167,
+          "title": "Image layers, caching and multi-stage builds."
+        },
+        {
+          "order": 168,
+          "title": "Containerization of ASP.NET Core 10."
+        },
+        {
+          "order": 169,
+          "title": "Docker networks, ports and volumes."
+        },
+        {
+          "order": 170,
+          "title": "Docker Compose and multi-container applications."
+        },
+        {
+          "order": 171,
+          "title": "Running ASP.NET Core and PostgreSQL with Compose."
+        },
+        {
+          "order": 172,
+          "title": "Environment variables, healthchecks and configuration."
+        },
+        {
+          "order": 173,
+          "title": "Docker security and resource management."
+        },
+        {
+          "order": 174,
+          "title": "Image publishing and Docker in CI/CD."
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "Caching and Background Tasks",
+      "topics": [
+        {
+          "order": 175,
+          "title": "Fundamentals of caching and data storage strategies."
+        },
+        {
+          "order": 176,
+          "title": "IMemoryCache and IDistributedCache."
+        },
+        {
+          "order": 177,
+          "title": "Redis and integration with ASP.NET Core."
+        },
+        {
+          "order": 178,
+          "title": "Cache invalidation, expiration and cache stampede."
+        },
+        {
+          "order": 179,
+          "title": "Background services and worker services."
+        },
+        {
+          "order": 180,
+          "title": "Hangfire and Quartz.NET."
+        },
+        {
+          "order": 181,
+          "title": "Task Queues and Background Operations Processing."
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Monitoring and Performance",
+      "topics": [
+        {
+          "order": 182,
+          "title": "Observability: Logs, Metrics and Traces."
+        },
+        {
+          "order": 183,
+          "title": "Structured Logging and Serilog."
+        },
+        {
+          "order": 184,
+          "title": "OpenTelemetry and Distributed Tracing."
+        },
+        {
+          "order": 185,
+          "title": "Prometheus, Grafana and Monitoring."
+        },
+        {
+          "order": 186,
+          "title": "Health Checks and Production Diagnostics."
+        },
+        {
+          "order": 187,
+          "title": "CPU Profiling, Memory Profiling and GC Optimization."
+        },
+        {
+          "order": 188,
+          "title": "LINQ, Async and EF Core Optimization."
+        },
+        {
+          "order": 189,
+          "title": "dotnet-counters, dotnet-trace and dotnet-dump."
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Distributed Systems and Microservices",
+      "topics": [
+        {
+          "order": 190,
+          "title": "Distributed Systems and CAP Theorem."
+        },
+        {
+          "order": 191,
+          "title": "Eventual Consistency and Distributed Transactions."
+        },
+        {
+          "order": 192,
+          "title": "RabbitMQ, Exchanges, Queues and Routing."
+        },
+        {
+          "order": 193,
+          "title": "MassTransit and Asynchronous Service Interaction."
+        },
+        {
+          "order": 194,
+          "title": "Event-driven Architecture and Message Processing."
+        },
+        {
+          "order": 195,
+          "title": "Outbox, Inbox and Idempotency Patterns."
+        },
+        {
+          "order": 196,
+          "title": "Saga Pattern and Distributed Process Management."
+        },
+        {
+          "order": 197,
+          "title": "API Gateway, Reverse Proxy and YARP."
+        },
+        {
+          "order": 198,
+          "title": "gRPC and Protocol Buffers."
+        },
+        {
+          "order": 199,
+          "title": "Resilience Patterns: Retry, Circuit Breaker and Timeout."
+        },
+        {
+          "order": 200,
+          "title": ".NET Aspire and Service Orchestration."
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "DevOps and Professional Development",
+      "topics": [
+        {
+          "order": 201,
+          "title": "Fundamentals of DevOps and CI/CD."
+        },
+        {
+          "order": 202,
+          "title": "GitHub Actions: Workflows, Jobs, Runners and Artifacts."
+        },
+        {
+          "order": 203,
+          "title": "Automated Build, Testing and .NET Application Publishing."
+        },
+        {
+          "order": 204,
+          "title": "Docker Registry and Image Version Management."
+        },
+        {
+          "order": 205,
+          "title": "Deployment Strategies and Rollback."
+        },
+        {
+          "order": 206,
+          "title": "Infrastructure as Code and Environment Management."
+        },
+        {
+          "order": 207,
+          "title": "Software Development Lifecycle and Requirements Analysis."
+        },
+        {
+          "order": 208,
+          "title": "Agile, Scrum and Kanban."
+        },
+        {
+          "order": 209,
+          "title": "Code Review, Refactoring and Technical Debt."
+        },
+        {
+          "order": 210,
+          "title": "Technical Documentation, Licensing and Open Source."
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Capstone Projects",
+      "topics": [
+        {
+          "order": 211,
+          "title": "Console application with OOP, collections, and files."
+        },
+        {
+          "order": 212,
+          "title": "Application with PostgreSQL and ADO.NET."
+        },
+        {
+          "order": 213,
+          "title": "CRUD API with EF Core 10."
+        },
+        {
+          "order": 214,
+          "title": "REST API with JWT and role system."
+        },
+        {
+          "order": 215,
+          "title": "API on Clean Architecture with automated tests."
+        },
+        {
+          "order": 216,
+          "title": "Backend with Redis, Background Services, and external integrations."
+        },
+        {
+          "order": 217,
+          "title": "Containerized application with Docker Compose."
+        },
+        {
+          "order": 218,
+          "title": "Production API with CI/CD, monitoring, and security."
+        },
+        {
+          "order": 219,
+          "title": "Modular monolith with multiple business modules."
+        },
+        {
+          "order": 220,
+          "title": "Microservice system with RabbitMQ and API Gateway."
+        },
+        {
+          "order": 221,
+          "title": "Final commercial backend project and comprehensive technical review."
+        }
+      ]
+    }
+  ]
+}

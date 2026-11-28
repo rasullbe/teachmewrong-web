@@ -1,0 +1,1681 @@
+{
+  "id": "go-backend",
+  "name": "Go Backend dasturchisi yo‘l xaritasi",
+  "area": "Backend",
+  "programmingLanguage": "Go",
+  "contentLanguage": "ru",
+  "languageVersion": "Go 1.27",
+  "technologyStack": [
+    "Chi",
+    "PostgreSQL",
+    "pgx",
+    "sqlc"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Go asoslari va muhit",
+      "topics": [
+        {
+          "order": 1,
+          "title": "Go nima va u qayerlarda ishlatiladi"
+        },
+        {
+          "order": 2,
+          "title": "Go yaratilish tarixi va til falsafasi"
+        },
+        {
+          "order": 3,
+          "title": "Go 1.27 o‘rnatish"
+        },
+        {
+          "order": 4,
+          "title": "Go compiler va Go runtime"
+        },
+        {
+          "order": 5,
+          "title": "Dasturlash muhitini o‘rnatish va sozlash"
+        },
+        {
+          "order": 6,
+          "title": "GoLand va Visual Studio Code"
+        },
+        {
+          "order": 7,
+          "title": "Go loyihasi tuzilishi"
+        },
+        {
+          "order": 8,
+          "title": "Birinchi Go dasturi"
+        },
+        {
+          "order": 9,
+          "title": "main funksiyasi va kirish nuqtasi"
+        },
+        {
+          "order": 10,
+          "title": "Paketlar va manba kod tashkili"
+        },
+        {
+          "order": 11,
+          "title": "Izohlar va GoDoc hujjatlari"
+        },
+        {
+          "order": 12,
+          "title": "Go kod uslubi va Effective Go"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Go sintaksisi asoslari",
+      "topics": [
+        {
+          "order": 13,
+          "title": "O‘zgaruvchilar va ularni e’lon qilish"
+        },
+        {
+          "order": 14,
+          "title": "var va := kalit so‘zlari"
+        },
+        {
+          "order": 15,
+          "title": "Konstantalar va const"
+        },
+        {
+          "order": 16,
+          "title": "Primitiv ma’lumot turlari"
+        },
+        {
+          "order": 17,
+          "title": "Butun son turlari"
+        },
+        {
+          "order": 18,
+          "title": "Suzuvchi nuqta sonlari"
+        },
+        {
+          "order": 19,
+          "title": "Boolean va string"
+        },
+        {
+          "order": 20,
+          "title": "Rune va byte"
+        },
+        {
+          "order": 21,
+          "title": "Ma’lumot turlari va tur o‘zgartirish"
+        },
+        {
+          "order": 22,
+          "title": "Operatorlar va operatsiya ustuvorligi"
+        },
+        {
+          "order": 23,
+          "title": "if va else shart konstruksiyalari"
+        },
+        {
+          "order": 24,
+          "title": "switch va type switch"
+        },
+        {
+          "order": 25,
+          "title": "for tsikli"
+        },
+        {
+          "order": 26,
+          "title": "break va continue"
+        },
+        {
+          "order": 27,
+          "title": "Massivlar"
+        },
+        {
+          "order": 28,
+          "title": "Slicelar"
+        },
+        {
+          "order": 29,
+          "title": "Slice ichki tuzilishi"
+        },
+        {
+          "order": 30,
+          "title": "Map"
+        },
+        {
+          "order": 31,
+          "title": "Map ichki tuzilishi"
+        },
+        {
+          "order": 32,
+          "title": "Range"
+        },
+        {
+          "order": 33,
+          "title": "Ko‘p o‘lchamli massivlar va slicelar"
+        },
+        {
+          "order": 34,
+          "title": "Funksiyalar va qaytariladigan qiymatlar"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Funksiyalar, ko‘rsatkichlar va tuzilmalar",
+      "topics": [
+        {
+          "order": 35,
+          "title": "Funksiyalarni e’lon qilish va chaqirish"
+        },
+        {
+          "order": 36,
+          "title": "Parametrlar va argumentlar"
+        },
+        {
+          "order": 37,
+          "title": "Bir necha qaytariladigan qiymat"
+        },
+        {
+          "order": 38,
+          "title": "Variadic funksiyalar"
+        },
+        {
+          "order": 39,
+          "title": "Anonim funksiyalar"
+        },
+        {
+          "order": 40,
+          "title": "Closurelar"
+        },
+        {
+          "order": 41,
+          "title": "Defer"
+        },
+        {
+          "order": 42,
+          "title": "Panic va recover"
+        },
+        {
+          "order": 43,
+          "title": "Pointerlar"
+        },
+        {
+          "order": 44,
+          "title": "Xotira manzillari bilan ishlash"
+        },
+        {
+          "order": 45,
+          "title": "Qiymatlar va pointerlarni uzatish"
+        },
+        {
+          "order": 46,
+          "title": "Strukturalar"
+        },
+        {
+          "order": 47,
+          "title": "Strukturalarni yaratish va boshlang‘ich qiymat berish"
+        },
+        {
+          "order": 48,
+          "title": "Struktura metodlari"
+        },
+        {
+          "order": 49,
+          "title": "Value receiverlar va pointer receiverlar"
+        },
+        {
+          "order": 50,
+          "title": "Strukturalarda embedding"
+        },
+        {
+          "order": 51,
+          "title": "Struktura kompozitsiyasi"
+        },
+        {
+          "order": 52,
+          "title": "Metodlar va metod to‘plamlari (Method Sets)"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Interfeyslar va Generics",
+      "topics": [
+        {
+          "order": 53,
+          "title": "Go dagi interfacelar"
+        },
+        {
+          "order": 54,
+          "title": "Interfacelarning yashirin amalga oshirilishi"
+        },
+        {
+          "order": 55,
+          "title": "Bo‘sh interface va any"
+        },
+        {
+          "order": 56,
+          "title": "Type assertionlar"
+        },
+        {
+          "order": 57,
+          "title": "Type switch"
+        },
+        {
+          "order": 58,
+          "title": "Interface kompozitsiyasi"
+        },
+        {
+          "order": 59,
+          "title": "Kichik interfacelar printsipi"
+        },
+        {
+          "order": 60,
+          "title": "Interfacelar va Dependency Injection tushunchasi"
+        },
+        {
+          "order": 61,
+          "title": "Generics"
+        },
+        {
+          "order": 62,
+          "title": "Type parametrlari"
+        },
+        {
+          "order": 63,
+          "title": "Type cheklovlari"
+        },
+        {
+          "order": 64,
+          "title": "Comparable interfeysi"
+        },
+        {
+          "order": 65,
+          "title": "Generic funksiyalar"
+        },
+        {
+          "order": 66,
+          "title": "Generic turlar"
+        },
+        {
+          "order": 67,
+          "title": "Tur aniqlash"
+        },
+        {
+          "order": 68,
+          "title": "Interfacelar yoki genericslarni qachon qo‘llash kerak"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Xatolar va istisno holatlarni qayta ishlash",
+      "topics": [
+        {
+          "order": 69,
+          "title": "Go dagi xatolarni boshqarish modeli"
+        },
+        {
+          "order": 70,
+          "title": "error turi"
+        },
+        {
+          "order": 71,
+          "title": "Funksiyalardan xatolarni qaytarish"
+        },
+        {
+          "order": 72,
+          "title": "Xatolarni tekshirish"
+        },
+        {
+          "order": 73,
+          "title": "Maxsus xatolarni yaratish"
+        },
+        {
+          "order": 74,
+          "title": "errors.New va fmt.Errorf"
+        },
+        {
+          "order": 75,
+          "title": "Xatolarni o‘rash (Error Wrapping)"
+        },
+        {
+          "order": 76,
+          "title": "errors.Is va errors.As"
+        },
+        {
+          "order": 77,
+          "title": "Sentinel errorlar"
+        },
+        {
+          "order": 78,
+          "title": "Maxsus error turlari"
+        },
+        {
+          "order": 79,
+          "title": "Panic va Recover"
+        },
+        {
+          "order": 80,
+          "title": "Backend da xatolarni boshqarish strategiyalari"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Paketlar va standart kutubxona",
+      "topics": [
+        {
+          "order": 81,
+          "title": "Maxsus paketlar yaratish"
+        },
+        {
+          "order": 82,
+          "title": "Eksport qilingan va eksport qilinmagan identifikatorlar"
+        },
+        {
+          "order": 83,
+          "title": "Paketlarni ishga tushirish"
+        },
+        {
+          "order": 84,
+          "title": "Paketlarni import qilish"
+        },
+        {
+          "order": 85,
+          "title": "Paketlarning ichki tuzilishi"
+        },
+        {
+          "order": 86,
+          "title": "Go standart kutubxonasi"
+        },
+        {
+          "order": 87,
+          "title": "Stringlar va strings paketi bilan ishlash"
+        },
+        {
+          "order": 88,
+          "title": "Sonlar va strconv paketi bilan ishlash"
+        },
+        {
+          "order": 89,
+          "title": "Matematik amallar bilan ishlash"
+        },
+        {
+          "order": 90,
+          "title": "time paketi va sana bilan ishlash"
+        },
+        {
+          "order": 91,
+          "title": "os paketi"
+        },
+        {
+          "order": 92,
+          "title": "filepath paketi"
+        },
+        {
+          "order": 93,
+          "title": "Fayl va papkalar bilan ishlash"
+        },
+        {
+          "order": 94,
+          "title": "io paketi"
+        },
+        {
+          "order": 95,
+          "title": "Buferlash va bufio paketi"
+        },
+        {
+          "order": 96,
+          "title": "encoding/json paketi"
+        },
+        {
+          "order": 97,
+          "title": "JSON marshaling va unmarshaling"
+        },
+        {
+          "order": 98,
+          "title": "XML va CSV bilan ishlash"
+        },
+        {
+          "order": 99,
+          "title": "Regexplar"
+        },
+        {
+          "order": 100,
+          "title": "crypto paketi va kriptografiya asoslari"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Bog'liqliklarni boshqarish va Go Modules",
+      "topics": [
+        {
+          "order": 101,
+          "title": "Go modullari"
+        },
+        {
+          "order": 102,
+          "title": "go.mod fayli"
+        },
+        {
+          "order": 103,
+          "title": "go.sum fayli"
+        },
+        {
+          "order": 104,
+          "title": "Go modulini ishga tushirish"
+        },
+        {
+          "order": 105,
+          "title": "Uchinchi tomon paketlarini o‘rnatish"
+        },
+        {
+          "order": 106,
+          "title": "go get va go install"
+        },
+        {
+          "order": 107,
+          "title": "Bog‘liqlik versiyalarini boshqarish"
+        },
+        {
+          "order": 108,
+          "title": "Semantik import versiyalash"
+        },
+        {
+          "order": 109,
+          "title": "Vendoring"
+        },
+        {
+          "order": 110,
+          "title": "Private modullar"
+        },
+        {
+          "order": 111,
+          "title": "Workspaces va go.work"
+        },
+        {
+          "order": 112,
+          "title": "Maxsus Go kutubxonalarini yaratish"
+        },
+        {
+          "order": 113,
+          "title": "Go modullarini nashr qilish"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Go Runtime ichki tuzilishi",
+      "topics": [
+        {
+          "order": 114,
+          "title": "Go runtime arxitekturasi"
+        },
+        {
+          "order": 115,
+          "title": "Go dasturlarini kompilyatsiya qilish"
+        },
+        {
+          "order": 116,
+          "title": "Go compiler va kompilyatsiya bosqichlari"
+        },
+        {
+          "order": 117,
+          "title": "Go assembly va mashin kodi"
+        },
+        {
+          "order": 118,
+          "title": "Stack va heap"
+        },
+        {
+          "order": 119,
+          "title": "Escape analysis"
+        },
+        {
+          "order": 120,
+          "title": "Garbage Collection mexanizmi"
+        },
+        {
+          "order": 121,
+          "title": "Go Memory Model"
+        },
+        {
+          "order": 122,
+          "title": "Xotirani boshqarish"
+        },
+        {
+          "order": 123,
+          "title": "Xotira ajratish va optimizatsiya"
+        },
+        {
+          "order": 124,
+          "title": "Xotira profillash"
+        },
+        {
+          "order": 125,
+          "title": "Go Scheduler"
+        },
+        {
+          "order": 126,
+          "title": "Goroutine ichki tuzilishi"
+        },
+        {
+          "order": 127,
+          "title": "Runtime va tizim chaqiruvlari"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Raqobatlilik va ko‘p ipliklilik",
+      "topics": [
+        {
+          "order": 128,
+          "title": "Concurrency va parallelism"
+        },
+        {
+          "order": 129,
+          "title": "Goroutinlar"
+        },
+        {
+          "order": 130,
+          "title": "Goroutinlarni yaratish va boshqarish"
+        },
+        {
+          "order": 131,
+          "title": "Channelclar"
+        },
+        {
+          "order": 132,
+          "title": "Buffered va unbuffered channelclar"
+        },
+        {
+          "order": 133,
+          "title": "Yo‘naltirilgan channelclar"
+        },
+        {
+          "order": 134,
+          "title": "Channelclarni yopish"
+        },
+        {
+          "order": 135,
+          "title": "Select operatori"
+        },
+        {
+          "order": 136,
+          "title": "WaitGroup"
+        },
+        {
+          "order": 137,
+          "title": "Mutex va RWMutex"
+        },
+        {
+          "order": 138,
+          "title": "Atomic operatsiyalar"
+        },
+        {
+          "order": 139,
+          "title": "Race conditionlar"
+        },
+        {
+          "order": 140,
+          "title": "Deadlocklar"
+        },
+        {
+          "order": 141,
+          "title": "Context paketi"
+        },
+        {
+          "order": 142,
+          "title": "Context orqali bekor qilish"
+        },
+        {
+          "order": 143,
+          "title": "Context timeout va deadline"
+        },
+        {
+          "order": 144,
+          "title": "Worker poollar"
+        },
+        {
+          "order": 145,
+          "title": "Fan-in va Fan-out"
+        },
+        {
+          "order": 146,
+          "title": "Pipeline pattern"
+        },
+        {
+          "order": 147,
+          "title": "Errgroup"
+        },
+        {
+          "order": 148,
+          "title": "Graceful shutdown"
+        },
+        {
+          "order": 149,
+          "title": "Concurrent testlash"
+        },
+        {
+          "order": 150,
+          "title": "Concurrent dasturlashning amaliy modellari"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Testlash va dasturchi asboblari",
+      "topics": [
+        {
+          "order": 151,
+          "title": "Go dagi testlash asoslari"
+        },
+        {
+          "order": 152,
+          "title": "testing paketi"
+        },
+        {
+          "order": 153,
+          "title": "Unit testlarni yozish"
+        },
+        {
+          "order": 154,
+          "title": "Table-driven testlar"
+        },
+        {
+          "order": 155,
+          "title": "Subtestlar"
+        },
+        {
+          "order": 156,
+          "title": "Test fixturelar"
+        },
+        {
+          "order": 157,
+          "title": "Benchmark testlar"
+        },
+        {
+          "order": 158,
+          "title": "Fuzz testlash"
+        },
+        {
+          "order": 159,
+          "title": "Coverage va test coverage"
+        },
+        {
+          "order": 160,
+          "title": "Race detector"
+        },
+        {
+          "order": 161,
+          "title": "Testify"
+        },
+        {
+          "order": 162,
+          "title": "Mocking va gomock"
+        },
+        {
+          "order": 163,
+          "title": "Integratsion testlash"
+        },
+        {
+          "order": 164,
+          "title": "HTTP xizmatlarini testlash"
+        },
+        {
+          "order": 165,
+          "title": "Test helperlar"
+        },
+        {
+          "order": 166,
+          "title": "Go vet"
+        },
+        {
+          "order": 167,
+          "title": "Go fmt va go fix"
+        },
+        {
+          "order": 168,
+          "title": "Golangci-lint"
+        },
+        {
+          "order": 169,
+          "title": "Delve bilan debug qilish"
+        },
+        {
+          "order": 170,
+          "title": "pprof bilan profillash"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Git va GitHub",
+      "topics": [
+        {
+          "order": 171,
+          "title": "Versiyalarni boshqarish tizimlari asoslari"
+        },
+        {
+          "order": 172,
+          "title": "Git o‘rnatish va sozlash"
+        },
+        {
+          "order": 173,
+          "title": "Git init, clone va status"
+        },
+        {
+          "order": 174,
+          "title": "Git add va commit"
+        },
+        {
+          "order": 175,
+          "title": "Git push va pull"
+        },
+        {
+          "order": 176,
+          "title": "Branchlar va merge qilish"
+        },
+        {
+          "order": 177,
+          "title": "Merge va rebase"
+        },
+        {
+          "order": 178,
+          "title": "Konfliktlarni hal qilish"
+        },
+        {
+          "order": 179,
+          "title": "Git stash va cherry-pick"
+        },
+        {
+          "order": 180,
+          "title": ".gitignore"
+        },
+        {
+          "order": 181,
+          "title": "GitHub va masofaviy repozitoriylar"
+        },
+        {
+          "order": 182,
+          "title": "Pull requestlar va code review"
+        },
+        {
+          "order": 183,
+          "title": "GitHub Actions va CI/CD"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "SQL va PostgreSQL",
+      "topics": [
+        {
+          "order": 184,
+          "title": "Relyatsion ma’lumotlar bazalari asoslari"
+        },
+        {
+          "order": 185,
+          "title": "SQL va uning asosiy konstruksiyalari"
+        },
+        {
+          "order": 186,
+          "title": "Jadvallar va cheklovlarni yaratish"
+        },
+        {
+          "order": 187,
+          "title": "Primary va foreign keylar"
+        },
+        {
+          "order": 188,
+          "title": "SELECT, INSERT, UPDATE va DELETE"
+        },
+        {
+          "order": 189,
+          "title": "WHERE, ORDER BY va GROUP BY"
+        },
+        {
+          "order": 190,
+          "title": "JOIN va subquerylar"
+        },
+        {
+          "order": 191,
+          "title": "Aggregate funksiyalar"
+        },
+        {
+          "order": 192,
+          "title": "Indekslar va so‘rov optimizatsiyasi"
+        },
+        {
+          "order": 193,
+          "title": "Transactionlar va ACID"
+        },
+        {
+          "order": 194,
+          "title": "Ma’lumotlar bazasini normallashtirish"
+        },
+        {
+          "order": 195,
+          "title": "PostgreSQL"
+        },
+        {
+          "order": 196,
+          "title": "PostgreSQL: ma’lumot turlari va sxemalar"
+        },
+        {
+          "order": 197,
+          "title": "PostgreSQL: indekslar va EXPLAIN"
+        },
+        {
+          "order": 198,
+          "title": "PostgreSQL: qulflar va parallel kirish"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "Go da ma’lumotlar bazalari bilan ishlash",
+      "topics": [
+        {
+          "order": 199,
+          "title": "Go dagi ma’lumotlar bazasi bilan ishlash asoslari"
+        },
+        {
+          "order": 200,
+          "title": "database/sql"
+        },
+        {
+          "order": 201,
+          "title": "Ma’lumotlar bazasi ulanishlari va connection pooling"
+        },
+        {
+          "order": 202,
+          "title": "SQL so‘rovlari va prepared statementlar"
+        },
+        {
+          "order": 203,
+          "title": "Rows va Row bilan ishlash"
+        },
+        {
+          "order": 204,
+          "title": "SQL transactionlari"
+        },
+        {
+          "order": 205,
+          "title": "PostgreSQL drayveri"
+        },
+        {
+          "order": 206,
+          "title": "pgx"
+        },
+        {
+          "order": 207,
+          "title": "pgxpool"
+        },
+        {
+          "order": 208,
+          "title": "pgx orqali PostgreSQL bilan ishlash"
+        },
+        {
+          "order": 209,
+          "title": "sqlc va typed code generation"
+        },
+        {
+          "order": 210,
+          "title": "SQLc so‘rovlari va konfiguratsiyasi"
+        },
+        {
+          "order": 211,
+          "title": "Ma’lumotlarni modellashtirish"
+        },
+        {
+          "order": 212,
+          "title": "Ma’lumotlar bazasi migratsiyalari"
+        },
+        {
+          "order": 213,
+          "title": "golang-migrate"
+        },
+        {
+          "order": 214,
+          "title": "Goose"
+        },
+        {
+          "order": 215,
+          "title": "GORM"
+        },
+        {
+          "order": 216,
+          "title": "Assotsiatsiyalar va munosabatlar"
+        },
+        {
+          "order": 217,
+          "title": "Transactionlar va ma’lumotlar bazasi xatolarini boshqarish"
+        },
+        {
+          "order": 218,
+          "title": "So‘rov optimizatsiyasi va N+1 muammosi"
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "HTTP va Backend ishlab chiqish",
+      "topics": [
+        {
+          "order": 219,
+          "title": "Client-server arxitekturasi"
+        },
+        {
+          "order": 220,
+          "title": "HTTP asoslari"
+        },
+        {
+          "order": 221,
+          "title": "HTTP metodlari va status kodlari"
+        },
+        {
+          "order": 222,
+          "title": "Headerlar va cookie’lar"
+        },
+        {
+          "order": 223,
+          "title": "So‘rov va javob"
+        },
+        {
+          "order": 224,
+          "title": "REST API"
+        },
+        {
+          "order": 225,
+          "title": "RESTful arxitektura"
+        },
+        {
+          "order": 226,
+          "title": "JSON va ma’lumot almashish"
+        },
+        {
+          "order": 227,
+          "title": "API dizayni"
+        },
+        {
+          "order": 228,
+          "title": "Paginatsiya va filtrlash"
+        },
+        {
+          "order": 229,
+          "title": "Saralash va qidirish"
+        },
+        {
+          "order": 230,
+          "title": "API versiyalash"
+        },
+        {
+          "order": 231,
+          "title": "Swagger"
+        },
+        {
+          "order": 232,
+          "title": "API xatolarini boshqarish"
+        },
+        {
+          "order": 233,
+          "title": "CORS"
+        },
+        {
+          "order": 234,
+          "title": "WebSockets"
+        },
+        {
+          "order": 235,
+          "title": "Server-Sent Events"
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "Go da HTTP serverlarini yaratish",
+      "topics": [
+        {
+          "order": 236,
+          "title": "net/http paketi"
+        },
+        {
+          "order": 237,
+          "title": "HTTP server yaratish"
+        },
+        {
+          "order": 238,
+          "title": "HTTP handler va HandlerFunc"
+        },
+        {
+          "order": 239,
+          "title": "ServeMux va routing"
+        },
+        {
+          "order": 240,
+          "title": "Request va ResponseWriter"
+        },
+        {
+          "order": 241,
+          "title": "HTTP middleware"
+        },
+        {
+          "order": 242,
+          "title": "Middleware zanjirlash"
+        },
+        {
+          "order": 243,
+          "title": "HTTP headerlar bilan ishlash"
+        },
+        {
+          "order": 244,
+          "title": "Cookie’lar bilan ishlash"
+        },
+        {
+          "order": 245,
+          "title": "JSON so‘rovlarini qayta ishlash"
+        },
+        {
+          "order": 246,
+          "title": "Kiruvchi ma’lumotlarni validatsiya qilish"
+        },
+        {
+          "order": 247,
+          "title": "HTTP xatolarini boshqarish"
+        },
+        {
+          "order": 248,
+          "title": "HTTP client"
+        },
+        {
+          "order": 249,
+          "title": "HTTP server konfiguratsiyasi"
+        },
+        {
+          "order": 250,
+          "title": "Timeoutlar va so‘rov cheklovlari"
+        },
+        {
+          "order": 251,
+          "title": "HTTP serverni tinch o‘chirish"
+        },
+        {
+          "order": 252,
+          "title": "TLS va HTTPS bilan ishlash"
+        },
+        {
+          "order": 253,
+          "title": "Uchinchi tomon frameworklarisiz REST API yaratish"
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Chi va Gin",
+      "topics": [
+        {
+          "order": 254,
+          "title": "HTTP router asoslari"
+        },
+        {
+          "order": 255,
+          "title": "Chi router"
+        },
+        {
+          "order": 256,
+          "title": "Chi bilan ilova yaratish"
+        },
+        {
+          "order": 257,
+          "title": "Route guruhlari va subrouterlar"
+        },
+        {
+          "order": 258,
+          "title": "Chi dagi middleware"
+        },
+        {
+          "order": 259,
+          "title": "Request context va route parametrlari"
+        },
+        {
+          "order": 260,
+          "title": "Gin framework"
+        },
+        {
+          "order": 261,
+          "title": "Gin ilovasini yaratish"
+        },
+        {
+          "order": 262,
+          "title": "Routing va route guruhlari"
+        },
+        {
+          "order": 263,
+          "title": "Gin dagi middleware"
+        },
+        {
+          "order": 264,
+          "title": "Binding va validatsiya"
+        },
+        {
+          "order": 265,
+          "title": "Gin da JSON bilan ishlash"
+        },
+        {
+          "order": 266,
+          "title": "Gin da xatolarni boshqarish"
+        },
+        {
+          "order": 267,
+          "title": "net/http, Chi va Gin solishtirish"
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "Backend ilovalarining arxitekturasi",
+      "topics": [
+        {
+          "order": 268,
+          "title": "Dastur dizayni printsiplari"
+        },
+        {
+          "order": 269,
+          "title": "SOLID"
+        },
+        {
+          "order": 270,
+          "title": "DRY, KISS va YAGNI"
+        },
+        {
+          "order": 271,
+          "title": "Qatlamli arxitektura"
+        },
+        {
+          "order": 272,
+          "title": "Clean Architecture"
+        },
+        {
+          "order": 273,
+          "title": "Hexagonal Architecture"
+        },
+        {
+          "order": 274,
+          "title": "Domain-Driven Design"
+        },
+        {
+          "order": 275,
+          "title": "Repository pattern"
+        },
+        {
+          "order": 276,
+          "title": "Service layer"
+        },
+        {
+          "order": 277,
+          "title": "Dependency Injection tushunchasi va uning ishlash prinsipi"
+        },
+        {
+          "order": 278,
+          "title": "Composition root"
+        },
+        {
+          "order": 279,
+          "title": "Modular monolith"
+        },
+        {
+          "order": 280,
+          "title": "Microservice arxitekturasi"
+        },
+        {
+          "order": 281,
+          "title": "Event-driven arxitektura"
+        },
+        {
+          "order": 282,
+          "title": "API Gateway"
+        },
+        {
+          "order": 283,
+          "title": "Service discovery"
+        },
+        {
+          "order": 284,
+          "title": "Circuit breaker"
+        },
+        {
+          "order": 285,
+          "title": "Distributed transactionlar va Saga pattern"
+        },
+        {
+          "order": 286,
+          "title": "Backend ilovalarini masshtablash"
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Autentifikatsiya va xavfsizlik",
+      "topics": [
+        {
+          "order": 287,
+          "title": "Axborot xavfsizligi asoslari"
+        },
+        {
+          "order": 288,
+          "title": "Parolni hashlash"
+        },
+        {
+          "order": 289,
+          "title": "bcrypt va Argon2"
+        },
+        {
+          "order": 290,
+          "title": "JWT va token tuzilishi"
+        },
+        {
+          "order": 291,
+          "title": "Access va refresh tokenlar"
+        },
+        {
+          "order": 292,
+          "title": "OAuth 2.0"
+        },
+        {
+          "order": 293,
+          "title": "OpenID Connect"
+        },
+        {
+          "order": 294,
+          "title": "Rollarga asoslangan kirish nazorati"
+        },
+        {
+          "order": 295,
+          "title": "Ruxsatlar va avtorizatsiya"
+        },
+        {
+          "order": 296,
+          "title": "Sessiya asosidagi autentifikatsiya"
+        },
+        {
+          "order": 297,
+          "title": "CSRF va XSS"
+        },
+        {
+          "order": 298,
+          "title": "SQL inyeksiyasi"
+        },
+        {
+          "order": 299,
+          "title": "So‘rov tezligini cheklash"
+        },
+        {
+          "order": 300,
+          "title": "Secretlar va konfiguratsiyalarni himoya qilish"
+        },
+        {
+          "order": 301,
+          "title": "HTTPS va TLS"
+        },
+        {
+          "order": 302,
+          "title": "Xavfsiz API ishlab chiqish"
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Kesh va fon vazifalari",
+      "topics": [
+        {
+          "order": 303,
+          "title": "Caching asoslari"
+        },
+        {
+          "order": 304,
+          "title": "Redis"
+        },
+        {
+          "order": 305,
+          "title": "Redis ma’lumot tuzilmalari"
+        },
+        {
+          "order": 306,
+          "title": "Redisni Go ga ulash"
+        },
+        {
+          "order": 307,
+          "title": "So‘rov natijalarini keshlash"
+        },
+        {
+          "order": 308,
+          "title": "Cache invalidatsiyasi"
+        },
+        {
+          "order": 309,
+          "title": "Distributed cache"
+        },
+        {
+          "order": 310,
+          "title": "Message brokerlar"
+        },
+        {
+          "order": 311,
+          "title": "RabbitMQ"
+        },
+        {
+          "order": 312,
+          "title": "RabbitMQ producer va consumerlar"
+        },
+        {
+          "order": 313,
+          "title": "Asinxron xabar qayta ishlash"
+        },
+        {
+          "order": 314,
+          "title": "Retry va dead letter queue’lar"
+        },
+        {
+          "order": 315,
+          "title": "Apache Kafka"
+        },
+        {
+          "order": 316,
+          "title": "Kafka producer va consumerlar"
+        },
+        {
+          "order": 317,
+          "title": "Topiclar, partitionlar va consumer guruhlari"
+        },
+        {
+          "order": 318,
+          "title": "Background workerlar"
+        },
+        {
+          "order": 319,
+          "title": "Background vazifalar uchun worker poollar"
+        },
+        {
+          "order": 320,
+          "title": "Rejalashtirish va davriy vazifalar"
+        },
+        {
+          "order": 321,
+          "title": "Event-driven arxitektura"
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "gRPC va tarqatilgan tizimlar",
+      "topics": [
+        {
+          "order": 322,
+          "title": "RPC asoslari"
+        },
+        {
+          "order": 323,
+          "title": "gRPC"
+        },
+        {
+          "order": 324,
+          "title": "Protocol Buffers"
+        },
+        {
+          "order": 325,
+          "title": "Servis va xabarlarni aniqlash"
+        },
+        {
+          "order": 326,
+          "title": "Unary RPC"
+        },
+        {
+          "order": 327,
+          "title": "Server streaming"
+        },
+        {
+          "order": 328,
+          "title": "Client streaming"
+        },
+        {
+          "order": 329,
+          "title": "Bidirectional streaming"
+        },
+        {
+          "order": 330,
+          "title": "gRPC interceptorlar"
+        },
+        {
+          "order": 331,
+          "title": "gRPC da xatolarni boshqarish"
+        },
+        {
+          "order": 332,
+          "title": "gRPC da autentifikatsiya"
+        },
+        {
+          "order": 333,
+          "title": "gRPC va REST: solishtirish"
+        },
+        {
+          "order": 334,
+          "title": "Mikroservislar o‘rtasidagi o‘zaro aloqa"
+        },
+        {
+          "order": 335,
+          "title": "Service-to-service aloqa"
+        },
+        {
+          "order": 336,
+          "title": "Distributed tizimlar asoslari"
+        },
+        {
+          "order": 337,
+          "title": "Idempotency va takroriy so‘rovlar"
+        },
+        {
+          "order": 338,
+          "title": "Distributed tizimlarda nosozliklarni boshqarish"
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Docker va konteynerizatsiya",
+      "topics": [
+        {
+          "order": 339,
+          "title": "Virtualizatsiya va konteynerizatsiya asoslari"
+        },
+        {
+          "order": 340,
+          "title": "Docker arxitekturasi"
+        },
+        {
+          "order": 341,
+          "title": "Image va containerlar"
+        },
+        {
+          "order": 342,
+          "title": "Dockerfile"
+        },
+        {
+          "order": 343,
+          "title": "Docker Compose"
+        },
+        {
+          "order": 344,
+          "title": "Volume va tarmoqlar"
+        },
+        {
+          "order": 345,
+          "title": "Docker dagi environment o‘zgaruvchilar"
+        },
+        {
+          "order": 346,
+          "title": "Ko‘p bosqichli buildlar"
+        },
+        {
+          "order": 347,
+          "title": "Go ilovalarini konteynerizatsiya qilish"
+        },
+        {
+          "order": 348,
+          "title": "Statik va ko‘p platformali buildlar"
+        },
+        {
+          "order": 349,
+          "title": "PostgreSQL va Redisni konteynerizatsiya qilish"
+        },
+        {
+          "order": 350,
+          "title": "Konteynerlarni production da boshqarish"
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "title": "Production, DevOps va samaradorlik",
+      "topics": [
+        {
+          "order": 351,
+          "title": "Backend dasturchilar uchun Linux"
+        },
+        {
+          "order": 352,
+          "title": "Bash va buyruq satri"
+        },
+        {
+          "order": 353,
+          "title": "Go jarayonlarini boshqarish"
+        },
+        {
+          "order": 354,
+          "title": "Cross-compilation"
+        },
+        {
+          "order": 355,
+          "title": "Reverse proxy va Nginx"
+        },
+        {
+          "order": 356,
+          "title": "Deploy qilish va hosting"
+        },
+        {
+          "order": 357,
+          "title": "CI/CD quvurlari"
+        },
+        {
+          "order": 358,
+          "title": "Go uchun GitHub Actions"
+        },
+        {
+          "order": 359,
+          "title": "Ilovani monitoring qilish"
+        },
+        {
+          "order": 360,
+          "title": "Tuzilgan logging"
+        },
+        {
+          "order": 361,
+          "title": "Slog va log darajalari"
+        },
+        {
+          "order": 362,
+          "title": "Metrikalar va kuzatuvchanlik"
+        },
+        {
+          "order": 363,
+          "title": "Prometheus"
+        },
+        {
+          "order": 364,
+          "title": "Grafana"
+        },
+        {
+          "order": 365,
+          "title": "OpenTelemetry"
+        },
+        {
+          "order": 366,
+          "title": "Distributed tracing"
+        },
+        {
+          "order": 367,
+          "title": "Go ilovalarini profillash"
+        },
+        {
+          "order": 368,
+          "title": "Unumdorlikni optimizatsiya qilish"
+        },
+        {
+          "order": 369,
+          "title": "Production da graceful shutdown"
+        },
+        {
+          "order": 370,
+          "title": "Gorizontal va vertikal masshtablash"
+        }
+      ]
+    },
+    {
+      "order": 23,
+      "title": "Yakuniy loyihalar",
+      "topics": [
+        {
+          "order": 371,
+          "title": "Vazifalarni boshqarish uchun CLI ilova"
+        },
+        {
+          "order": 372,
+          "title": "Vazifalarni boshqarish uchun REST API"
+        },
+        {
+          "order": 373,
+          "title": "PostgreSQL va pgx bilan CRUD ilova"
+        },
+        {
+          "order": 374,
+          "title": "Ro‘yxatdan o‘tish va autentifikatsiya tizimi"
+        },
+        {
+          "order": 375,
+          "title": "Katalog va buyurtmalar bilan onlayn do‘kon"
+        },
+        {
+          "order": 376,
+          "title": "Redis bilan bildirishnoma tizimi"
+        },
+        {
+          "order": 377,
+          "title": "RabbitMQ bilan background vazifalarni qayta ishlash"
+        },
+        {
+          "order": 378,
+          "title": "Kafka bilan event-driven ilova"
+        },
+        {
+          "order": 379,
+          "title": "Mikroservis aloqasi uchun gRPC servisi"
+        },
+        {
+          "order": 380,
+          "title": "Docker, testlar va CI/CD bilan production-tayyor backend"
+        }
+      ]
+    }
+  ]
+}

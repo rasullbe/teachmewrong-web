@@ -1,0 +1,1681 @@
+{
+  "id": "go-backend",
+  "name": "Go Backend Developer Roadmap",
+  "area": "Backend",
+  "programmingLanguage": "Go",
+  "contentLanguage": "ru",
+  "languageVersion": "Go 1.27",
+  "technologyStack": [
+    "Chi",
+    "PostgreSQL",
+    "pgx",
+    "sqlc"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Fundamentals of Go and Environment",
+      "topics": [
+        {
+          "order": 1,
+          "title": "What is Go and where it is used"
+        },
+        {
+          "order": 2,
+          "title": "History of Go creation and language philosophy"
+        },
+        {
+          "order": 3,
+          "title": "Installing Go 1.27"
+        },
+        {
+          "order": 4,
+          "title": "Go compiler and Go runtime"
+        },
+        {
+          "order": 5,
+          "title": "Installing and configuring development environment"
+        },
+        {
+          "order": 6,
+          "title": "GoLand and Visual Studio Code"
+        },
+        {
+          "order": 7,
+          "title": "Go project structure"
+        },
+        {
+          "order": 8,
+          "title": "First Go program"
+        },
+        {
+          "order": 9,
+          "title": "main function and entry point"
+        },
+        {
+          "order": 10,
+          "title": "Packages and source code organization"
+        },
+        {
+          "order": 11,
+          "title": "Comments and GoDoc documentation"
+        },
+        {
+          "order": 12,
+          "title": "Go code style and Effective Go"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Fundamentals of Go Syntax",
+      "topics": [
+        {
+          "order": 13,
+          "title": "Variables and variable declaration"
+        },
+        {
+          "order": 14,
+          "title": "var and := keywords"
+        },
+        {
+          "order": 15,
+          "title": "Constants and const"
+        },
+        {
+          "order": 16,
+          "title": "Primitive data types"
+        },
+        {
+          "order": 17,
+          "title": "Integer types"
+        },
+        {
+          "order": 18,
+          "title": "Floating‑point numbers"
+        },
+        {
+          "order": 19,
+          "title": "Boolean and string"
+        },
+        {
+          "order": 20,
+          "title": "Rune and byte"
+        },
+        {
+          "order": 21,
+          "title": "Data types and type conversion"
+        },
+        {
+          "order": 22,
+          "title": "Operators and operation precedence"
+        },
+        {
+          "order": 23,
+          "title": "if and else conditional constructs"
+        },
+        {
+          "order": 24,
+          "title": "switch and type switch"
+        },
+        {
+          "order": 25,
+          "title": "for loop"
+        },
+        {
+          "order": 26,
+          "title": "break and continue"
+        },
+        {
+          "order": 27,
+          "title": "Arrays"
+        },
+        {
+          "order": 28,
+          "title": "Slices (Slices)"
+        },
+        {
+          "order": 29,
+          "title": "Internal structure of slice"
+        },
+        {
+          "order": 30,
+          "title": "Map"
+        },
+        {
+          "order": 31,
+          "title": "Internal structure of map"
+        },
+        {
+          "order": 32,
+          "title": "Range"
+        },
+        {
+          "order": 33,
+          "title": "Multidimensional arrays and slices"
+        },
+        {
+          "order": 34,
+          "title": "Functions and return values"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Functions, Pointers, and Structures",
+      "topics": [
+        {
+          "order": 35,
+          "title": "Function declaration and invocation"
+        },
+        {
+          "order": 36,
+          "title": "Parameters and arguments"
+        },
+        {
+          "order": 37,
+          "title": "Multiple return values"
+        },
+        {
+          "order": 38,
+          "title": "Variadic functions"
+        },
+        {
+          "order": 39,
+          "title": "Anonymous functions"
+        },
+        {
+          "order": 40,
+          "title": "Closures"
+        },
+        {
+          "order": 41,
+          "title": "Defer"
+        },
+        {
+          "order": 42,
+          "title": "Panic and recover"
+        },
+        {
+          "order": 43,
+          "title": "Pointers (Pointers)"
+        },
+        {
+          "order": 44,
+          "title": "Working with memory addresses"
+        },
+        {
+          "order": 45,
+          "title": "Passing values and pointers"
+        },
+        {
+          "order": 46,
+          "title": "Structures (Structs)"
+        },
+        {
+          "order": 47,
+          "title": "Creating and initializing structures"
+        },
+        {
+          "order": 48,
+          "title": "Structure methods"
+        },
+        {
+          "order": 49,
+          "title": "Value receivers and pointer receivers"
+        },
+        {
+          "order": 50,
+          "title": "Structure embedding (Embedding)"
+        },
+        {
+          "order": 51,
+          "title": "Structure composition"
+        },
+        {
+          "order": 52,
+          "title": "Methods and method sets (Method Sets)"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Interfaces and Generics",
+      "topics": [
+        {
+          "order": 53,
+          "title": "Interfaces in Go"
+        },
+        {
+          "order": 54,
+          "title": "Implicit interface implementation"
+        },
+        {
+          "order": 55,
+          "title": "Empty interface and any"
+        },
+        {
+          "order": 56,
+          "title": "Type assertions"
+        },
+        {
+          "order": 57,
+          "title": "Type switch"
+        },
+        {
+          "order": 58,
+          "title": "Interface composition"
+        },
+        {
+          "order": 59,
+          "title": "Principle of small interfaces"
+        },
+        {
+          "order": 60,
+          "title": "Interfaces and dependency injection"
+        },
+        {
+          "order": 61,
+          "title": "Generics"
+        },
+        {
+          "order": 62,
+          "title": "Type Parameters"
+        },
+        {
+          "order": 63,
+          "title": "Type Constraints"
+        },
+        {
+          "order": 64,
+          "title": "Comparable interface"
+        },
+        {
+          "order": 65,
+          "title": "Generic Functions"
+        },
+        {
+          "order": 66,
+          "title": "Generic Types"
+        },
+        {
+          "order": 67,
+          "title": "Type Inference"
+        },
+        {
+          "order": 68,
+          "title": "When to use interfaces and when to use generics"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Errors and Exception Handling",
+      "topics": [
+        {
+          "order": 69,
+          "title": "Error handling model in Go"
+        },
+        {
+          "order": 70,
+          "title": "Error type"
+        },
+        {
+          "order": 71,
+          "title": "Returning errors from functions"
+        },
+        {
+          "order": 72,
+          "title": "Error checking"
+        },
+        {
+          "order": 73,
+          "title": "Creating custom errors"
+        },
+        {
+          "order": 74,
+          "title": "errors.New and fmt.Errorf"
+        },
+        {
+          "order": 75,
+          "title": "Error wrapping (Error Wrapping)"
+        },
+        {
+          "order": 76,
+          "title": "errors.Is and errors.As"
+        },
+        {
+          "order": 77,
+          "title": "Sentinel Errors"
+        },
+        {
+          "order": 78,
+          "title": "Custom Error Types"
+        },
+        {
+          "order": 79,
+          "title": "Panic and Recover"
+        },
+        {
+          "order": 80,
+          "title": "Error handling strategies in backend"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Packages and Standard Library",
+      "topics": [
+        {
+          "order": 81,
+          "title": "Creating custom packages"
+        },
+        {
+          "order": 82,
+          "title": "Exported and unexported identifiers"
+        },
+        {
+          "order": 83,
+          "title": "Package Initialization"
+        },
+        {
+          "order": 84,
+          "title": "Importing packages"
+        },
+        {
+          "order": 85,
+          "title": "Internal package structure"
+        },
+        {
+          "order": 86,
+          "title": "Go standard library"
+        },
+        {
+          "order": 87,
+          "title": "Working with strings and the strings package"
+        },
+        {
+          "order": 88,
+          "title": "Working with numbers and the strconv package"
+        },
+        {
+          "order": 89,
+          "title": "Working with mathematical operations"
+        },
+        {
+          "order": 90,
+          "title": "Time package and working with dates"
+        },
+        {
+          "order": 91,
+          "title": "Os package"
+        },
+        {
+          "order": 92,
+          "title": "Filepath package"
+        },
+        {
+          "order": 93,
+          "title": "Working with files and directories"
+        },
+        {
+          "order": 94,
+          "title": "Io package"
+        },
+        {
+          "order": 95,
+          "title": "Buffering and bufio package"
+        },
+        {
+          "order": 96,
+          "title": "Encoding/json package"
+        },
+        {
+          "order": 97,
+          "title": "JSON marshaling and unmarshaling"
+        },
+        {
+          "order": 98,
+          "title": "Working with XML and CSV"
+        },
+        {
+          "order": 99,
+          "title": "Regular expressions"
+        },
+        {
+          "order": 100,
+          "title": "Crypto package and cryptography fundamentals"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Dependency Management and Go Modules",
+      "topics": [
+        {
+          "order": 101,
+          "title": "Go modules"
+        },
+        {
+          "order": 102,
+          "title": "Go.mod file"
+        },
+        {
+          "order": 103,
+          "title": "Go.sum file"
+        },
+        {
+          "order": 104,
+          "title": "Initializing a Go module"
+        },
+        {
+          "order": 105,
+          "title": "Installing third‑party packages"
+        },
+        {
+          "order": 106,
+          "title": "Go get and go install"
+        },
+        {
+          "order": 107,
+          "title": "Dependency version management"
+        },
+        {
+          "order": 108,
+          "title": "Semantic import versioning"
+        },
+        {
+          "order": 109,
+          "title": "Vendoring"
+        },
+        {
+          "order": 110,
+          "title": "Private modules"
+        },
+        {
+          "order": 111,
+          "title": "Workspaces and go.work"
+        },
+        {
+          "order": 112,
+          "title": "Creating custom Go libraries"
+        },
+        {
+          "order": 113,
+          "title": "Publishing Go modules"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Internal Architecture of the Go Runtime",
+      "topics": [
+        {
+          "order": 114,
+          "title": "Go runtime architecture"
+        },
+        {
+          "order": 115,
+          "title": "Compiling Go programs"
+        },
+        {
+          "order": 116,
+          "title": "Go compiler and compilation stages"
+        },
+        {
+          "order": 117,
+          "title": "Go assembly and machine code"
+        },
+        {
+          "order": 118,
+          "title": "Stack and heap"
+        },
+        {
+          "order": 119,
+          "title": "Escape analysis"
+        },
+        {
+          "order": 120,
+          "title": "Garbage collection"
+        },
+        {
+          "order": 121,
+          "title": "Go Memory Model"
+        },
+        {
+          "order": 122,
+          "title": "Memory Management"
+        },
+        {
+          "order": 123,
+          "title": "Memory Allocation and Optimization"
+        },
+        {
+          "order": 124,
+          "title": "Memory Profiling"
+        },
+        {
+          "order": 125,
+          "title": "Go Scheduler"
+        },
+        {
+          "order": 126,
+          "title": "Goroutine Internals"
+        },
+        {
+          "order": 127,
+          "title": "Runtime and System Calls"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Concurrency and Multithreading",
+      "topics": [
+        {
+          "order": 128,
+          "title": "Concurrency and Parallelism"
+        },
+        {
+          "order": 129,
+          "title": "Goroutines"
+        },
+        {
+          "order": 130,
+          "title": "Creating and Managing Goroutines"
+        },
+        {
+          "order": 131,
+          "title": "Channels"
+        },
+        {
+          "order": 132,
+          "title": "Buffered and Unbuffered Channels"
+        },
+        {
+          "order": 133,
+          "title": "Directional Channels"
+        },
+        {
+          "order": 134,
+          "title": "Closing Channels"
+        },
+        {
+          "order": 135,
+          "title": "Select Statement"
+        },
+        {
+          "order": 136,
+          "title": "WaitGroup"
+        },
+        {
+          "order": 137,
+          "title": "Mutex and RWMutex"
+        },
+        {
+          "order": 138,
+          "title": "Atomic Operations"
+        },
+        {
+          "order": 139,
+          "title": "Race Conditions"
+        },
+        {
+          "order": 140,
+          "title": "Deadlocks"
+        },
+        {
+          "order": 141,
+          "title": "Context Package"
+        },
+        {
+          "order": 142,
+          "title": "Context Cancellation"
+        },
+        {
+          "order": 143,
+          "title": "Context Timeout and Deadline"
+        },
+        {
+          "order": 144,
+          "title": "Worker Pools"
+        },
+        {
+          "order": 145,
+          "title": "Fan-in and Fan-out"
+        },
+        {
+          "order": 146,
+          "title": "Pipeline Pattern"
+        },
+        {
+          "order": 147,
+          "title": "Errgroup"
+        },
+        {
+          "order": 148,
+          "title": "Graceful Shutdown"
+        },
+        {
+          "order": 149,
+          "title": "Concurrent Testing"
+        },
+        {
+          "order": 150,
+          "title": "Practical Models of Concurrent Programming"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Testing and Developer Tools",
+      "topics": [
+        {
+          "order": 151,
+          "title": "Fundamentals of testing in Go"
+        },
+        {
+          "order": 152,
+          "title": "Testing package"
+        },
+        {
+          "order": 153,
+          "title": "Writing unit tests"
+        },
+        {
+          "order": 154,
+          "title": "Table-driven tests"
+        },
+        {
+          "order": 155,
+          "title": "Subtests"
+        },
+        {
+          "order": 156,
+          "title": "Test fixtures"
+        },
+        {
+          "order": 157,
+          "title": "Benchmark tests"
+        },
+        {
+          "order": 158,
+          "title": "Fuzz testing"
+        },
+        {
+          "order": 159,
+          "title": "Coverage and test coverage"
+        },
+        {
+          "order": 160,
+          "title": "Race detector"
+        },
+        {
+          "order": 161,
+          "title": "Testify"
+        },
+        {
+          "order": 162,
+          "title": "Mocking and gomock"
+        },
+        {
+          "order": 163,
+          "title": "Integration testing"
+        },
+        {
+          "order": 164,
+          "title": "Testing HTTP services"
+        },
+        {
+          "order": 165,
+          "title": "Test helpers"
+        },
+        {
+          "order": 166,
+          "title": "Go vet"
+        },
+        {
+          "order": 167,
+          "title": "Go fmt and go fix"
+        },
+        {
+          "order": 168,
+          "title": "Golangci-lint"
+        },
+        {
+          "order": 169,
+          "title": "Debugging with delve"
+        },
+        {
+          "order": 170,
+          "title": "Profiling with pprof"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Git and GitHub",
+      "topics": [
+        {
+          "order": 171,
+          "title": "Fundamentals of version control systems"
+        },
+        {
+          "order": 172,
+          "title": "Installing and configuring git"
+        },
+        {
+          "order": 173,
+          "title": "Git init, clone, and status"
+        },
+        {
+          "order": 174,
+          "title": "Git add and commit"
+        },
+        {
+          "order": 175,
+          "title": "Git push and pull"
+        },
+        {
+          "order": 176,
+          "title": "Branches and merging"
+        },
+        {
+          "order": 177,
+          "title": "Merge and rebase"
+        },
+        {
+          "order": 178,
+          "title": "Conflict resolution"
+        },
+        {
+          "order": 179,
+          "title": "Git stash and cherry-pick"
+        },
+        {
+          "order": 180,
+          "title": ".gitignore"
+        },
+        {
+          "order": 181,
+          "title": "GitHub and Remote Repositories"
+        },
+        {
+          "order": 182,
+          "title": "Pull Requests and Code Review"
+        },
+        {
+          "order": 183,
+          "title": "GitHub Actions and CI/CD"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "SQL and PostgreSQL",
+      "topics": [
+        {
+          "order": 184,
+          "title": "Fundamentals of Relational Databases"
+        },
+        {
+          "order": 185,
+          "title": "SQL and Its Core Constructs"
+        },
+        {
+          "order": 186,
+          "title": "Creating Tables and Constraints"
+        },
+        {
+          "order": 187,
+          "title": "Primary and Foreign Keys"
+        },
+        {
+          "order": 188,
+          "title": "SELECT, INSERT, UPDATE, and DELETE"
+        },
+        {
+          "order": 189,
+          "title": "WHERE, ORDER BY, and GROUP BY"
+        },
+        {
+          "order": 190,
+          "title": "JOIN and Subqueries"
+        },
+        {
+          "order": 191,
+          "title": "Aggregate Functions"
+        },
+        {
+          "order": 192,
+          "title": "Indexes and Query Optimization"
+        },
+        {
+          "order": 193,
+          "title": "Transactions and ACID"
+        },
+        {
+          "order": 194,
+          "title": "Database Normalization"
+        },
+        {
+          "order": 195,
+          "title": "PostgreSQL"
+        },
+        {
+          "order": 196,
+          "title": "PostgreSQL: Data Types and Schemas"
+        },
+        {
+          "order": 197,
+          "title": "PostgreSQL: Indexes and EXPLAIN"
+        },
+        {
+          "order": 198,
+          "title": "PostgreSQL: Locks and Concurrent Access"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "Working with Databases in Go",
+      "topics": [
+        {
+          "order": 199,
+          "title": "Fundamentals of Go Database Interaction"
+        },
+        {
+          "order": 200,
+          "title": "database/sql"
+        },
+        {
+          "order": 201,
+          "title": "Database Connections and Connection Pooling"
+        },
+        {
+          "order": 202,
+          "title": "SQL Queries and Prepared Statements"
+        },
+        {
+          "order": 203,
+          "title": "Working with Rows and Row"
+        },
+        {
+          "order": 204,
+          "title": "SQL Transactions"
+        },
+        {
+          "order": 205,
+          "title": "PostgreSQL Driver"
+        },
+        {
+          "order": 206,
+          "title": "pgx"
+        },
+        {
+          "order": 207,
+          "title": "pgxpool"
+        },
+        {
+          "order": 208,
+          "title": "Working with PostgreSQL via pgx"
+        },
+        {
+          "order": 209,
+          "title": "sqlc and Typed Code Generation"
+        },
+        {
+          "order": 210,
+          "title": "SQLc Queries and Configuration"
+        },
+        {
+          "order": 211,
+          "title": "Data modeling"
+        },
+        {
+          "order": 212,
+          "title": "Database migrations"
+        },
+        {
+          "order": 213,
+          "title": "golang-migrate"
+        },
+        {
+          "order": 214,
+          "title": "Goose"
+        },
+        {
+          "order": 215,
+          "title": "GORM"
+        },
+        {
+          "order": 216,
+          "title": "Associations and relationships"
+        },
+        {
+          "order": 217,
+          "title": "Transactions and database error handling"
+        },
+        {
+          "order": 218,
+          "title": "Query optimization and N+1 problem"
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "HTTP and Backend Development",
+      "topics": [
+        {
+          "order": 219,
+          "title": "Client-server architecture"
+        },
+        {
+          "order": 220,
+          "title": "HTTP fundamentals"
+        },
+        {
+          "order": 221,
+          "title": "HTTP methods and status codes"
+        },
+        {
+          "order": 222,
+          "title": "Headers and cookies"
+        },
+        {
+          "order": 223,
+          "title": "Request and response"
+        },
+        {
+          "order": 224,
+          "title": "REST API"
+        },
+        {
+          "order": 225,
+          "title": "RESTful Architecture"
+        },
+        {
+          "order": 226,
+          "title": "JSON and data exchange"
+        },
+        {
+          "order": 227,
+          "title": "API Design"
+        },
+        {
+          "order": 228,
+          "title": "Pagination and filtering"
+        },
+        {
+          "order": 229,
+          "title": "Sorting and searching"
+        },
+        {
+          "order": 230,
+          "title": "API Versioning"
+        },
+        {
+          "order": 231,
+          "title": "Swagger"
+        },
+        {
+          "order": 232,
+          "title": "API error handling"
+        },
+        {
+          "order": 233,
+          "title": "CORS"
+        },
+        {
+          "order": 234,
+          "title": "WebSockets"
+        },
+        {
+          "order": 235,
+          "title": "Server-Sent Events"
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "Creating HTTP Servers in Go",
+      "topics": [
+        {
+          "order": 236,
+          "title": "net/http package"
+        },
+        {
+          "order": 237,
+          "title": "Creating an HTTP server"
+        },
+        {
+          "order": 238,
+          "title": "HTTP handler and HandlerFunc"
+        },
+        {
+          "order": 239,
+          "title": "ServeMux and routing"
+        },
+        {
+          "order": 240,
+          "title": "Request and ResponseWriter"
+        },
+        {
+          "order": 241,
+          "title": "HTTP middleware"
+        },
+        {
+          "order": 242,
+          "title": "Chaining middleware"
+        },
+        {
+          "order": 243,
+          "title": "Working with HTTP headers"
+        },
+        {
+          "order": 244,
+          "title": "Working with cookies"
+        },
+        {
+          "order": 245,
+          "title": "Processing JSON requests"
+        },
+        {
+          "order": 246,
+          "title": "Validation of incoming data"
+        },
+        {
+          "order": 247,
+          "title": "Handling HTTP errors"
+        },
+        {
+          "order": 248,
+          "title": "HTTP client"
+        },
+        {
+          "order": 249,
+          "title": "HTTP server configuration"
+        },
+        {
+          "order": 250,
+          "title": "Timeouts and request limits"
+        },
+        {
+          "order": 251,
+          "title": "Graceful HTTP server shutdown"
+        },
+        {
+          "order": 252,
+          "title": "Working with TLS and HTTPS"
+        },
+        {
+          "order": 253,
+          "title": "Creating REST API without third-party frameworks"
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Chi and Gin",
+      "topics": [
+        {
+          "order": 254,
+          "title": "Fundamentals of HTTP router"
+        },
+        {
+          "order": 255,
+          "title": "Chi router"
+        },
+        {
+          "order": 256,
+          "title": "Creating an application with Chi"
+        },
+        {
+          "order": 257,
+          "title": "Route groups and subrouters"
+        },
+        {
+          "order": 258,
+          "title": "Middleware in Chi"
+        },
+        {
+          "order": 259,
+          "title": "Request context and route parameters"
+        },
+        {
+          "order": 260,
+          "title": "Gin framework"
+        },
+        {
+          "order": 261,
+          "title": "Creating a Gin application"
+        },
+        {
+          "order": 262,
+          "title": "Routing and route groups"
+        },
+        {
+          "order": 263,
+          "title": "Middleware in Gin"
+        },
+        {
+          "order": 264,
+          "title": "Binding and validation"
+        },
+        {
+          "order": 265,
+          "title": "Working with JSON in Gin"
+        },
+        {
+          "order": 266,
+          "title": "Error handling in Gin"
+        },
+        {
+          "order": 267,
+          "title": "Comparison of net/http, Chi, and Gin"
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "Backend Application Architecture",
+      "topics": [
+        {
+          "order": 268,
+          "title": "Software design principles"
+        },
+        {
+          "order": 269,
+          "title": "SOLID"
+        },
+        {
+          "order": 270,
+          "title": "DRY, KISS, and YAGNI"
+        },
+        {
+          "order": 271,
+          "title": "Layered Architecture"
+        },
+        {
+          "order": 272,
+          "title": "Clean Architecture"
+        },
+        {
+          "order": 273,
+          "title": "Hexagonal Architecture"
+        },
+        {
+          "order": 274,
+          "title": "Domain-Driven Design"
+        },
+        {
+          "order": 275,
+          "title": "Repository Pattern"
+        },
+        {
+          "order": 276,
+          "title": "Service Layer"
+        },
+        {
+          "order": 277,
+          "title": "Dependency Injection"
+        },
+        {
+          "order": 278,
+          "title": "Composition Root"
+        },
+        {
+          "order": 279,
+          "title": "Modular Monolith"
+        },
+        {
+          "order": 280,
+          "title": "Microservice Architecture"
+        },
+        {
+          "order": 281,
+          "title": "Event-Driven Architecture"
+        },
+        {
+          "order": 282,
+          "title": "API Gateway"
+        },
+        {
+          "order": 283,
+          "title": "Service Discovery"
+        },
+        {
+          "order": 284,
+          "title": "Circuit Breaker"
+        },
+        {
+          "order": 285,
+          "title": "Distributed Transactions and Saga Pattern"
+        },
+        {
+          "order": 286,
+          "title": "Scaling Backend Applications"
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Authentication and Security",
+      "topics": [
+        {
+          "order": 287,
+          "title": "Fundamentals of Information Security"
+        },
+        {
+          "order": 288,
+          "title": "Password Hashing"
+        },
+        {
+          "order": 289,
+          "title": "bcrypt and Argon2"
+        },
+        {
+          "order": 290,
+          "title": "JWT and Token Structure"
+        },
+        {
+          "order": 291,
+          "title": "Access and Refresh Tokens"
+        },
+        {
+          "order": 292,
+          "title": "OAuth 2.0"
+        },
+        {
+          "order": 293,
+          "title": "OpenID Connect"
+        },
+        {
+          "order": 294,
+          "title": "Role-Based Access Control"
+        },
+        {
+          "order": 295,
+          "title": "Permissions and Authorization"
+        },
+        {
+          "order": 296,
+          "title": "Session-based Authentication"
+        },
+        {
+          "order": 297,
+          "title": "CSRF and XSS"
+        },
+        {
+          "order": 298,
+          "title": "SQL Injection"
+        },
+        {
+          "order": 299,
+          "title": "Rate Limiting"
+        },
+        {
+          "order": 300,
+          "title": "Protection of Secrets and Configurations"
+        },
+        {
+          "order": 301,
+          "title": "HTTPS and TLS"
+        },
+        {
+          "order": 302,
+          "title": "Secure API development"
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Caching and Background Tasks",
+      "topics": [
+        {
+          "order": 303,
+          "title": "Caching fundamentals"
+        },
+        {
+          "order": 304,
+          "title": "Redis"
+        },
+        {
+          "order": 305,
+          "title": "Redis data structures"
+        },
+        {
+          "order": 306,
+          "title": "Connecting Redis to Go"
+        },
+        {
+          "order": 307,
+          "title": "Caching query results"
+        },
+        {
+          "order": 308,
+          "title": "Cache invalidation"
+        },
+        {
+          "order": 309,
+          "title": "Distributed caching"
+        },
+        {
+          "order": 310,
+          "title": "Message brokers"
+        },
+        {
+          "order": 311,
+          "title": "RabbitMQ"
+        },
+        {
+          "order": 312,
+          "title": "RabbitMQ producers and consumers"
+        },
+        {
+          "order": 313,
+          "title": "Asynchronous message processing"
+        },
+        {
+          "order": 314,
+          "title": "Retry and dead letter queues"
+        },
+        {
+          "order": 315,
+          "title": "Apache Kafka"
+        },
+        {
+          "order": 316,
+          "title": "Kafka producers and consumers"
+        },
+        {
+          "order": 317,
+          "title": "Topics, partitions and consumer groups"
+        },
+        {
+          "order": 318,
+          "title": "Background workers"
+        },
+        {
+          "order": 319,
+          "title": "Worker pools for background tasks"
+        },
+        {
+          "order": 320,
+          "title": "Scheduling and periodic tasks"
+        },
+        {
+          "order": 321,
+          "title": "Event-driven architecture"
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "gRPC and Distributed Systems",
+      "topics": [
+        {
+          "order": 322,
+          "title": "RPC fundamentals"
+        },
+        {
+          "order": 323,
+          "title": "gRPC"
+        },
+        {
+          "order": 324,
+          "title": "Protocol Buffers"
+        },
+        {
+          "order": 325,
+          "title": "Defining services and messages"
+        },
+        {
+          "order": 326,
+          "title": "Unary RPC"
+        },
+        {
+          "order": 327,
+          "title": "Server streaming"
+        },
+        {
+          "order": 328,
+          "title": "Client streaming"
+        },
+        {
+          "order": 329,
+          "title": "Bidirectional streaming"
+        },
+        {
+          "order": 330,
+          "title": "gRPC interceptors"
+        },
+        {
+          "order": 331,
+          "title": "Error handling in gRPC"
+        },
+        {
+          "order": 332,
+          "title": "Authentication in gRPC"
+        },
+        {
+          "order": 333,
+          "title": "gRPC and REST: comparison"
+        },
+        {
+          "order": 334,
+          "title": "Interaction between microservices"
+        },
+        {
+          "order": 335,
+          "title": "Service-to-service communication"
+        },
+        {
+          "order": 336,
+          "title": "Distributed systems fundamentals"
+        },
+        {
+          "order": 337,
+          "title": "Idempotency and repeated requests"
+        },
+        {
+          "order": 338,
+          "title": "Failure handling in distributed systems"
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Docker and Containerization",
+      "topics": [
+        {
+          "order": 339,
+          "title": "Fundamentals of virtualization and containerization"
+        },
+        {
+          "order": 340,
+          "title": "Docker architecture"
+        },
+        {
+          "order": 341,
+          "title": "Images and containers"
+        },
+        {
+          "order": 342,
+          "title": "Dockerfile"
+        },
+        {
+          "order": 343,
+          "title": "Docker Compose"
+        },
+        {
+          "order": 344,
+          "title": "Volumes and networks"
+        },
+        {
+          "order": 345,
+          "title": "Environment variables in Docker"
+        },
+        {
+          "order": 346,
+          "title": "Multi-stage builds"
+        },
+        {
+          "order": 347,
+          "title": "Containerization of Go applications"
+        },
+        {
+          "order": 348,
+          "title": "Static and multi-platform builds"
+        },
+        {
+          "order": 349,
+          "title": "Containerization of PostgreSQL and Redis"
+        },
+        {
+          "order": 350,
+          "title": "Container management in production"
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "title": "Production, DevOps, and Performance",
+      "topics": [
+        {
+          "order": 351,
+          "title": "Linux for backend developers"
+        },
+        {
+          "order": 352,
+          "title": "Bash and command line"
+        },
+        {
+          "order": 353,
+          "title": "Go process management"
+        },
+        {
+          "order": 354,
+          "title": "Cross compilation"
+        },
+        {
+          "order": 355,
+          "title": "Reverse proxy and Nginx"
+        },
+        {
+          "order": 356,
+          "title": "Deployment and hosting"
+        },
+        {
+          "order": 357,
+          "title": "CI/CD pipelines"
+        },
+        {
+          "order": 358,
+          "title": "GitHub Actions for Go"
+        },
+        {
+          "order": 359,
+          "title": "Application monitoring"
+        },
+        {
+          "order": 360,
+          "title": "Structured logging"
+        },
+        {
+          "order": 361,
+          "title": "Slog and logging levels"
+        },
+        {
+          "order": 362,
+          "title": "Metrics and observability"
+        },
+        {
+          "order": 363,
+          "title": "Prometheus"
+        },
+        {
+          "order": 364,
+          "title": "Grafana"
+        },
+        {
+          "order": 365,
+          "title": "OpenTelemetry"
+        },
+        {
+          "order": 366,
+          "title": "Distributed tracing"
+        },
+        {
+          "order": 367,
+          "title": "Profiling Go applications"
+        },
+        {
+          "order": 368,
+          "title": "Performance optimization"
+        },
+        {
+          "order": 369,
+          "title": "Graceful shutdown in production"
+        },
+        {
+          "order": 370,
+          "title": "Horizontal and vertical scaling"
+        }
+      ]
+    },
+    {
+      "order": 23,
+      "title": "Final Projects",
+      "topics": [
+        {
+          "order": 371,
+          "title": "CLI application for task management"
+        },
+        {
+          "order": 372,
+          "title": "REST API for task management"
+        },
+        {
+          "order": 373,
+          "title": "CRUD application with PostgreSQL and pgx"
+        },
+        {
+          "order": 374,
+          "title": "Registration and authentication system"
+        },
+        {
+          "order": 375,
+          "title": "Online store with catalog and orders"
+        },
+        {
+          "order": 376,
+          "title": "Notification system with Redis"
+        },
+        {
+          "order": 377,
+          "title": "Background task processing with RabbitMQ"
+        },
+        {
+          "order": 378,
+          "title": "Event-driven application with Kafka"
+        },
+        {
+          "order": 379,
+          "title": "gRPC service for microservice communication"
+        },
+        {
+          "order": 380,
+          "title": "Production-ready backend with Docker, tests, and CI/CD"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { ArrowUp, Bot, KeyRound, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { MarkdownContent } from '@/components/content/markdown';
 import { Button } from '@/components/ui/button';
 import { Field, Select, Textarea } from '@/components/ui/field';
 import { Badge, Panel, PanelHeader } from '@/components/ui/surfaces';
@@ -9,7 +10,7 @@ import { useI18n } from '@/i18n';
 import { apiErrorMessage } from '@/lib/api/errors';
 import { aiTeacherApi } from '@/lib/api/services';
 import { useBackendTopicId } from '@/lib/curriculum';
-import { directions, findPath, flattenTopics, resolveTopicTitle } from '@/mocks/roadmaps';
+import { directions, findPath, flattenTopics } from '@/mocks/roadmaps';
 import { useAuthStore } from '@/store/auth';
 
 interface Message {
@@ -29,12 +30,12 @@ export function TeacherPage() {
   const initialDirection = directions.find((item) => item.id === directionParam) ?? directions[0];
   const [directionId, setDirectionId] = useState(initialDirection.id);
   const direction = directions.find((item) => item.id === directionId) ?? directions[0];
-  const path = findPath(direction.pathId);
+  const path = findPath(direction.pathId, locale);
   const catalogTopics = path ? flattenTopics(path) : [];
   const initialTopic = catalogTopics.find((item) => String(item.order) === topicParam)?.order ?? catalogTopics[0]?.order ?? 1;
   const [topicOrder, setTopicOrder] = useState(initialTopic);
   const topic = catalogTopics.find((item) => item.order === topicOrder);
-  const topicTitle = path && topic ? resolveTopicTitle(path, topic, locale).title : t('teacher.title');
+  const topicTitle = topic?.title ?? t('teacher.title');
   const backend = useBackendTopicId(direction.id, topicOrder);
 
   const [messages, setMessages] = useState<Message[]>([
@@ -44,6 +45,8 @@ export function TeacherPage() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
+  const pendingRef = useRef(false);
+  const messageIdRef = useRef(0);
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -63,7 +66,7 @@ export function TeacherPage() {
 
   const ask = async (text: string) => {
     const query = text.trim();
-    if (!query || pending) return;
+    if (!query || pendingRef.current) return;
     if (!canUseAi) {
       setError(t('api.state.aiRequired'));
       return;
@@ -72,16 +75,20 @@ export function TeacherPage() {
       setError(backend.error ? apiErrorMessage(backend.error, t) : t('ai.exercise.noExercise'));
       return;
     }
+    pendingRef.current = true;
     setError('');
-    setMessages((current) => [...current, { id: Date.now(), role: 'user', text: query }]);
+    messageIdRef.current += 1;
+    setMessages((current) => [...current, { id: messageIdRef.current, role: 'user', text: query }]);
     setInput('');
     setPending(true);
     try {
       const reply = await aiTeacherApi.explain(backend.topicId, query);
-      setMessages((current) => [...current, { id: Date.now() + 1, role: 'assistant', text: reply }]);
+      messageIdRef.current += 1;
+      setMessages((current) => [...current, { id: messageIdRef.current, role: 'assistant', text: reply }]);
     } catch (apiError) {
       setError(apiErrorMessage(apiError, t));
     } finally {
+      pendingRef.current = false;
       setPending(false);
     }
   };
@@ -124,7 +131,7 @@ export function TeacherPage() {
                   : 'max-w-[92%] border-l-2 border-navy bg-paper p-4'}
               >
                 <p className="tmw-eyebrow mb-2">{message.role === 'user' ? t('teacher.you') : t('teacher.assistant')}</p>
-                <MessageBody text={message.text} />
+                <MarkdownContent content={message.text} className="max-w-none" />
               </article>
             ))}
             {pending ? (
@@ -162,7 +169,7 @@ export function TeacherPage() {
                   value={directionId}
                   onChange={(event) => {
                     const next = directions.find((item) => item.id === event.target.value);
-                    const nextPath = next ? findPath(next.pathId) : undefined;
+                    const nextPath = next ? findPath(next.pathId, locale) : undefined;
                     updateContext(event.target.value, nextPath ? flattenTopics(nextPath)[0]?.order ?? 1 : 1);
                   }}
                 >
@@ -173,7 +180,7 @@ export function TeacherPage() {
                 <Select id="teacher-topic" value={topicOrder} onChange={(event) => updateContext(directionId, Number(event.target.value))}>
                   {catalogTopics.map((item) => (
                     <option key={item.order} value={item.order}>
-                      {path ? resolveTopicTitle(path, item, locale).title : item.title}
+                      {item.title}
                     </option>
                   ))}
                 </Select>
@@ -200,19 +207,6 @@ export function TeacherPage() {
           </Panel>
         </aside>
       </div>
-    </div>
-  );
-}
-
-function MessageBody({ text }: { text: string }) {
-  const parts = text.split(/```/);
-  return (
-    <div className="space-y-3 text-sm leading-relaxed text-ink">
-      {parts.map((part, index) => index % 2 === 1 ? (
-        <pre key={index} className="tmw-code-block overflow-x-auto border-l-2 border-navy bg-navy-soft/60 p-3"><code>{part.replace(/^\w+\n/, '')}</code></pre>
-      ) : (
-        <p key={index} className="whitespace-pre-line">{part.trim()}</p>
-      ))}
     </div>
   );
 }

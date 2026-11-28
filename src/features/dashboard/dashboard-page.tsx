@@ -115,7 +115,7 @@ export function DashboardPage() {
         actions={<Badge tone="navy">{t('api.state.live')}</Badge>}
       />
 
-      <section className="tmw-panel grid gap-0 border border-line bg-paper lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.85fr)]">
+      <section className="tmw-panel tmw-stagger grid gap-0 border border-line bg-paper lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.85fr)]">
         <div className="p-6 md:p-8">
           <p className="tmw-eyebrow">{t('dash.overview.title')}</p>
           <div className="mt-4 flex flex-wrap items-center gap-2">

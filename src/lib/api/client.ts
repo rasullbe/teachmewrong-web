@@ -1,3 +1,4 @@
+import { getActiveLocale } from '@/i18n/active-locale';
 import type { ApiEnvelope, ApiErrorBody, ApiFieldError } from '@/types/api';
 import { getToken } from './token';
 
@@ -84,6 +85,7 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   const { body, auth = true, rawBody, timeoutMs = 8000, headers: optionHeaders, ...rest } = options;
   const headers = new Headers(optionHeaders);
   headers.set('Accept', 'application/json');
+  if (!headers.has('Accept-Language')) headers.set('Accept-Language', getActiveLocale());
 
   const hasBody = rawBody !== undefined || body !== undefined;
   if (hasBody && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');

@@ -14,7 +14,7 @@ import { apiErrorMessage } from '@/lib/api/errors';
 import { codeExecutionApi } from '@/lib/api/services';
 import { cn } from '@/lib/utils';
 import { starterCode } from '@/mocks/lessonContent';
-import { findDirection, findPath, flattenTopics, resolveTopicTitle } from '@/mocks/roadmaps';
+import { findDirection, findPath, flattenTopics } from '@/mocks/roadmaps';
 import { useLearningStore } from '@/store/learning';
 import { CodeExecutionStatus, type CodeExecutionResultDto } from '@/types/api';
 
@@ -56,7 +56,7 @@ export function IdePage() {
   const { directionId = '', order = '' } = useParams();
   const { t, locale } = useI18n();
   const direction = findDirection(directionId);
-  const path = direction ? findPath(direction.pathId) : undefined;
+  const path = direction ? findPath(direction.pathId, locale) : undefined;
   const orderNumber = Number(order);
   const topic = path ? flattenTopics(path).find((item) => item.order === orderNumber) : undefined;
   const language = direction?.monacoLanguage ?? 'csharp';
@@ -134,7 +134,7 @@ export function IdePage() {
     );
   }
 
-  const topicTitle = resolveTopicTitle(path, topic, locale).title;
+  const topicTitle = topic.title;
   const languageInfo = languagesQuery.data?.find((item) => item.Name.toLowerCase() === language);
   const runnerAvailable = languageInfo?.Available ?? false;
 

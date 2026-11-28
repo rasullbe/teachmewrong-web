@@ -1,0 +1,1817 @@
+{
+  "id": "java-backend",
+  "name": "Java Backend dasturchisi yo‘l xaritasi",
+  "area": "Backend",
+  "programmingLanguage": "Java",
+  "contentLanguage": "ru",
+  "languageVersion": "Java 25",
+  "technologyStack": [
+    "Spring Boot 4.2",
+    "PostgreSQL"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Java asoslari va muhit",
+      "topics": [
+        {
+          "order": 1,
+          "title": "Java nima va u qayerlarda ishlatiladi"
+        },
+        {
+          "order": 2,
+          "title": "Java tarixi va platformaning rivojlanishi"
+        },
+        {
+          "order": 3,
+          "title": "JDK 25 ni o‘rnatish"
+        },
+        {
+          "order": 4,
+          "title": "JDK, JRE va JVM"
+        },
+        {
+          "order": 5,
+          "title": "OpenJDK va JDK tarqatmalari"
+        },
+        {
+          "order": 6,
+          "title": "Java dasturlarini kompilyatsiya qilish va ishga tushirish"
+        },
+        {
+          "order": 7,
+          "title": "Java loyihasining tuzilmasi"
+        },
+        {
+          "order": 8,
+          "title": "Main metodi va ilovaning kirish nuqtasi"
+        },
+        {
+          "order": 9,
+          "title": "Paketlar va manba kodni tashkil qilish"
+        },
+        {
+          "order": 10,
+          "title": "Izohlar va JavaDoc hujjatlari"
+        },
+        {
+          "order": 11,
+          "title": "Nomlash konvensiyalari"
+        },
+        {
+          "order": 12,
+          "title": "IntelliJ IDEA va IDE sozlash"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Java sintaksisi asoslari",
+      "topics": [
+        {
+          "order": 13,
+          "title": "O‘zgaruvchilar va konstantalar"
+        },
+        {
+          "order": 14,
+          "title": "Primitive ma’lumot turlari"
+        },
+        {
+          "order": 15,
+          "title": "Reference ma’lumot turlari"
+        },
+        {
+          "order": 16,
+          "title": "Lokal o‘zgaruvchilar va ko‘lam"
+        },
+        {
+          "order": 17,
+          "title": "Tur konversiyasi"
+        },
+        {
+          "order": 18,
+          "title": "Operatorlar va amallar ustunligi"
+        },
+        {
+          "order": 19,
+          "title": "Arifmetik operatorlar"
+        },
+        {
+          "order": 20,
+          "title": "Taqqoslash operatorlari"
+        },
+        {
+          "order": 21,
+          "title": "Mantiqiy operatorlar"
+        },
+        {
+          "order": 22,
+          "title": "if va else shartli konstruksiyalari"
+        },
+        {
+          "order": 23,
+          "title": "switch va switch ifodalari"
+        },
+        {
+          "order": 24,
+          "title": "for va while tsikllari"
+        },
+        {
+          "order": 25,
+          "title": "do-while"
+        },
+        {
+          "order": 26,
+          "title": "break va continue"
+        },
+        {
+          "order": 27,
+          "title": "Massivlar"
+        },
+        {
+          "order": 28,
+          "title": "Ko‘p o‘lchamli massivlar"
+        },
+        {
+          "order": 29,
+          "title": "String va satrlar bilan ishlash"
+        },
+        {
+          "order": 30,
+          "title": "StringBuilder va StringBuffer"
+        },
+        {
+          "order": 31,
+          "title": "String formatlash"
+        },
+        {
+          "order": 32,
+          "title": "Wrapper classlar va boxing/unboxing"
+        },
+        {
+          "order": 33,
+          "title": "Enum"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Obyektga yo‘naltirilgan dasturlash",
+      "topics": [
+        {
+          "order": 34,
+          "title": "OOP asoslari"
+        },
+        {
+          "order": 35,
+          "title": "Classlar va obyektlar"
+        },
+        {
+          "order": 36,
+          "title": "Maydonlar va metodlar"
+        },
+        {
+          "order": 37,
+          "title": "Konstruktorlar"
+        },
+        {
+          "order": 38,
+          "title": "Konstruktorlarni overloading qilish"
+        },
+        {
+          "order": 39,
+          "title": "this va super"
+        },
+        {
+          "order": 40,
+          "title": "Kirish modifikatorlari"
+        },
+        {
+          "order": 41,
+          "title": "Inkapsulyatsiya"
+        },
+        {
+          "order": 42,
+          "title": "Meros olish"
+        },
+        {
+          "order": 43,
+          "title": "Polimorfizm"
+        },
+        {
+          "order": 44,
+          "title": "Abstraksiya"
+        },
+        {
+          "order": 45,
+          "title": "Abstract classlar"
+        },
+        {
+          "order": 46,
+          "title": "Interfacelar"
+        },
+        {
+          "order": 47,
+          "title": "Bir nechta interfacelarni amalga oshirish"
+        },
+        {
+          "order": 48,
+          "title": "Metodlarni override va overload qilish"
+        },
+        {
+          "order": 49,
+          "title": "Static maydonlar va metodlar"
+        },
+        {
+          "order": 50,
+          "title": "final va undan foydalanish"
+        },
+        {
+          "order": 51,
+          "title": "Nested va inner classlar"
+        },
+        {
+          "order": 52,
+          "title": "Anonymous classlar"
+        },
+        {
+          "order": 53,
+          "title": "Recordlar"
+        },
+        {
+          "order": 54,
+          "title": "Sealed classlar"
+        },
+        {
+          "order": 55,
+          "title": "Kompozitsiya va agregatsiya"
+        },
+        {
+          "order": 56,
+          "title": "OOP loyihalash prinsiplari"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Kolleksiyalar va Generics",
+      "topics": [
+        {
+          "order": 57,
+          "title": "Java Collections Framework"
+        },
+        {
+          "order": 58,
+          "title": "Collection va Iterable"
+        },
+        {
+          "order": 59,
+          "title": "List va ArrayList"
+        },
+        {
+          "order": 60,
+          "title": "LinkedList"
+        },
+        {
+          "order": 61,
+          "title": "Set va HashSet"
+        },
+        {
+          "order": 62,
+          "title": "LinkedHashSet va TreeSet"
+        },
+        {
+          "order": 63,
+          "title": "Queue va Deque"
+        },
+        {
+          "order": 64,
+          "title": "PriorityQueue"
+        },
+        {
+          "order": 65,
+          "title": "Map va HashMap"
+        },
+        {
+          "order": 66,
+          "title": "LinkedHashMap va TreeMap"
+        },
+        {
+          "order": 67,
+          "title": "HashMap: ichki tuzilma"
+        },
+        {
+          "order": 68,
+          "title": "equals() va hashCode()"
+        },
+        {
+          "order": 69,
+          "title": "Comparable va Comparator"
+        },
+        {
+          "order": 70,
+          "title": "Iteratorlar bilan ishlash"
+        },
+        {
+          "order": 71,
+          "title": "Generics"
+        },
+        {
+          "order": 72,
+          "title": "Generic classlar va metodlar"
+        },
+        {
+          "order": 73,
+          "title": "Chegaralangan type parametrlari"
+        },
+        {
+          "order": 74,
+          "title": "Wildcardlar"
+        },
+        {
+          "order": 75,
+          "title": "PECS va generic varians"
+        },
+        {
+          "order": 76,
+          "title": "Immutable collectionlar"
+        },
+        {
+          "order": 77,
+          "title": "Ma’lumot tuzilmalarini tanlash va amallar murakkabligini tahlil qilish"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Istisnolar va xatoliklarni qayta ishlash",
+      "topics": [
+        {
+          "order": 78,
+          "title": "Java exception ierarxiyasi"
+        },
+        {
+          "order": 79,
+          "title": "Checked va Unchecked exceptionlar"
+        },
+        {
+          "order": 80,
+          "title": "try va catch"
+        },
+        {
+          "order": 81,
+          "title": "finally"
+        },
+        {
+          "order": 82,
+          "title": "try-with-resources"
+        },
+        {
+          "order": 83,
+          "title": "O‘z exceptionlarni yaratish"
+        },
+        {
+          "order": 84,
+          "title": "throw va throws"
+        },
+        {
+          "order": 85,
+          "title": "Bir nechta exceptionlarni boshqarish"
+        },
+        {
+          "order": 86,
+          "title": "Exception sabablari va exception zanjiri"
+        },
+        {
+          "order": 87,
+          "title": "Xatolarni to‘g‘ri boshqarish strategiyasi"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Funksional dasturlash va Stream API",
+      "topics": [
+        {
+          "order": 88,
+          "title": "Funktsional dasturlash asoslari"
+        },
+        {
+          "order": 89,
+          "title": "Functional interfacelar"
+        },
+        {
+          "order": 90,
+          "title": "Lambda ifodalari"
+        },
+        {
+          "order": 91,
+          "title": "Metod havolalari"
+        },
+        {
+          "order": 92,
+          "title": "Predicate, Function va Consumer"
+        },
+        {
+          "order": 93,
+          "title": "Supplier va boshqa functional interfacelar"
+        },
+        {
+          "order": 94,
+          "title": "Optional"
+        },
+        {
+          "order": 95,
+          "title": "Stream API"
+        },
+        {
+          "order": 96,
+          "title": "Stream yaratish va qayta ishlash"
+        },
+        {
+          "order": 97,
+          "title": "Oraliq va yakuniy amallar"
+        },
+        {
+          "order": 98,
+          "title": "map, filter va flatMap"
+        },
+        {
+          "order": 99,
+          "title": "reduce va collect"
+        },
+        {
+          "order": 100,
+          "title": "Collectorlar"
+        },
+        {
+          "order": 101,
+          "title": "Ma’lumotlarni guruhlash va bo‘lish"
+        },
+        {
+          "order": 102,
+          "title": "Parallel streamlar"
+        },
+        {
+          "order": 103,
+          "title": "Funktsional uslubdan foydalanish prinsiplari"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Java ning ilg‘or imkoniyatlari",
+      "topics": [
+        {
+          "order": 104,
+          "title": "Reflection API"
+        },
+        {
+          "order": 105,
+          "title": "Annotationlar"
+        },
+        {
+          "order": 106,
+          "title": "O‘z annotationlarni yaratish"
+        },
+        {
+          "order": 107,
+          "title": "Annotation qayta ishlash"
+        },
+        {
+          "order": 108,
+          "title": "ClassLoader"
+        },
+        {
+          "order": 109,
+          "title": "Java Modules tizimi"
+        },
+        {
+          "order": 110,
+          "title": "Recordlar va pattern matching"
+        },
+        {
+          "order": 111,
+          "title": "switch uchun pattern matching"
+        },
+        {
+          "order": 112,
+          "title": "Text blocklar"
+        },
+        {
+          "order": 113,
+          "title": "var va lokal o‘zgaruvchi turi aniqlash"
+        },
+        {
+          "order": 114,
+          "title": "Date va Time API"
+        },
+        {
+          "order": 115,
+          "title": "Regex ifodalari"
+        },
+        {
+          "order": 116,
+          "title": "Locale va formatlash bilan ishlash"
+        },
+        {
+          "order": 117,
+          "title": "BigDecimal va aniq arifmetika"
+        },
+        {
+          "order": 118,
+          "title": "Ilovalarni xalqarolashtirish"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "JVM va Java ichki tuzilishi",
+      "topics": [
+        {
+          "order": 119,
+          "title": "JVM arxitekturasi"
+        },
+        {
+          "order": 120,
+          "title": "Bytecode va class fayllari"
+        },
+        {
+          "order": 121,
+          "title": "Class yuklash"
+        },
+        {
+          "order": 122,
+          "title": "Linklash va initsializatsiya"
+        },
+        {
+          "order": 123,
+          "title": "Stack va Heap xotirasi"
+        },
+        {
+          "order": 124,
+          "title": "Metaspace"
+        },
+        {
+          "order": 125,
+          "title": "Garbage Collection mexanizmi"
+        },
+        {
+          "order": 126,
+          "title": "Garbage Collection algoritmlari"
+        },
+        {
+          "order": 127,
+          "title": "G1, ZGC va boshqa garbage collectorlar"
+        },
+        {
+          "order": 128,
+          "title": "JVM xotira modeli"
+        },
+        {
+          "order": 129,
+          "title": "JIT kompilyatsiyasi"
+        },
+        {
+          "order": 130,
+          "title": "Escape analysis"
+        },
+        {
+          "order": 131,
+          "title": "JDK Flight Recorder"
+        },
+        {
+          "order": 132,
+          "title": "Java Mission Control"
+        },
+        {
+          "order": 133,
+          "title": "JVM profiling"
+        },
+        {
+          "order": 134,
+          "title": "Xotira va samaradorlik muammolarini tashxislash"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Ko‘p ipliklilik va konkurentlik",
+      "topics": [
+        {
+          "order": 135,
+          "title": "Jarayonlar va threadlar"
+        },
+        {
+          "order": 136,
+          "title": "Thread yaratish"
+        },
+        {
+          "order": 137,
+          "title": "Thread va Runnable"
+        },
+        {
+          "order": 138,
+          "title": "Thread hayotiy tsikli"
+        },
+        {
+          "order": 139,
+          "title": "Sinxronizatsiya"
+        },
+        {
+          "order": 140,
+          "title": "Monitorlar va locklar"
+        },
+        {
+          "order": 141,
+          "title": "volatile"
+        },
+        {
+          "order": 142,
+          "title": "Atomic o‘zgaruvchilar"
+        },
+        {
+          "order": 143,
+          "title": "Race conditionlar"
+        },
+        {
+          "order": 144,
+          "title": "Deadlocklar va starvation"
+        },
+        {
+          "order": 145,
+          "title": "ExecutorService"
+        },
+        {
+          "order": 146,
+          "title": "Thread poollari"
+        },
+        {
+          "order": 147,
+          "title": "Callable va Future"
+        },
+        {
+          "order": 148,
+          "title": "CompletableFuture"
+        },
+        {
+          "order": 149,
+          "title": "Concurrent collectionlar"
+        },
+        {
+          "order": 150,
+          "title": "Fork/Join Framework"
+        },
+        {
+          "order": 151,
+          "title": "Java xotira modeli"
+        },
+        {
+          "order": 152,
+          "title": "Virtual threadlar"
+        },
+        {
+          "order": 153,
+          "title": "Structured concurrency"
+        },
+        {
+          "order": 154,
+          "title": "Parallel dasturlashning amaliy modellari"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Fayllar, tarmoq va ma’lumotlar bilan ishlash",
+      "topics": [
+        {
+          "order": 155,
+          "title": "Java I/O"
+        },
+        {
+          "order": 156,
+          "title": "Byte va character streamlar"
+        },
+        {
+          "order": 157,
+          "title": "Buffered streamlar"
+        },
+        {
+          "order": 158,
+          "title": "NIO va NIO.2"
+        },
+        {
+          "order": 159,
+          "title": "Path va Files"
+        },
+        {
+          "order": 160,
+          "title": "Kataloglar va fayllar bilan ishlash"
+        },
+        {
+          "order": 161,
+          "title": "Obyektlarni serializatsiya qilish"
+        },
+        {
+          "order": 162,
+          "title": "JSON va Jackson"
+        },
+        {
+          "order": 163,
+          "title": "XML va hujjatlarni qayta ishlash"
+        },
+        {
+          "order": 164,
+          "title": "CSV bilan ishlash"
+        },
+        {
+          "order": 165,
+          "title": "HTTP Client API"
+        },
+        {
+          "order": 166,
+          "title": "HTTP so‘rovlari bilan ishlash"
+        },
+        {
+          "order": 167,
+          "title": "TCP va UDP"
+        },
+        {
+          "order": 168,
+          "title": "Socket dasturlash"
+        },
+        {
+          "order": 169,
+          "title": "Tarmoq ulanishlari bilan ishlash"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Loyihalarni yig‘ish va bog‘liqliklarni boshqarish",
+      "topics": [
+        {
+          "order": 170,
+          "title": "Java loyihasini yig‘ish tizimi"
+        },
+        {
+          "order": 171,
+          "title": "Maven"
+        },
+        {
+          "order": 172,
+          "title": "pom.xml"
+        },
+        {
+          "order": 173,
+          "title": "Maven hayotiy tsikli"
+        },
+        {
+          "order": 174,
+          "title": "Dependencylar va ularni boshqarish"
+        },
+        {
+          "order": 175,
+          "title": "Maven pluginlari"
+        },
+        {
+          "order": 176,
+          "title": "Ko‘p modulli Maven loyihalari"
+        },
+        {
+          "order": 177,
+          "title": "Gradle"
+        },
+        {
+          "order": 178,
+          "title": "build.gradle va build.gradle.kts"
+        },
+        {
+          "order": 179,
+          "title": "Gradle tasklari va pluginlari"
+        },
+        {
+          "order": 180,
+          "title": "Dependency resolution"
+        },
+        {
+          "order": 181,
+          "title": "Maven va Gradle: taqqoslash"
+        },
+        {
+          "order": 182,
+          "title": "Semantic versioning va kutubxona versiyalarini boshqarish"
+        },
+        {
+          "order": 183,
+          "title": "O‘z Java kutubxonalarini yaratish"
+        },
+        {
+          "order": 184,
+          "title": "Kutubxonalarni Maven repozitoriyasiga chiqarish"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Git va GitHub",
+      "topics": [
+        {
+          "order": 185,
+          "title": "Versiyalarni boshqarish tizimlari asoslari"
+        },
+        {
+          "order": 186,
+          "title": "Gitni o‘rnatish va sozlash"
+        },
+        {
+          "order": 187,
+          "title": "Git init, clone va status"
+        },
+        {
+          "order": 188,
+          "title": "Git add va commit"
+        },
+        {
+          "order": 189,
+          "title": "Git push va pull"
+        },
+        {
+          "order": 190,
+          "title": "Branchlar va merge qilish"
+        },
+        {
+          "order": 191,
+          "title": "Merge va rebase"
+        },
+        {
+          "order": 192,
+          "title": "Konfliktlarni hal qilish"
+        },
+        {
+          "order": 193,
+          "title": "Git stash va cherry-pick"
+        },
+        {
+          "order": 194,
+          "title": ".gitignore"
+        },
+        {
+          "order": 195,
+          "title": "GitHub va masofaviy repozitoriylar"
+        },
+        {
+          "order": 196,
+          "title": "Pull requestlar va code review"
+        },
+        {
+          "order": 197,
+          "title": "GitHub Actions va CI/CD"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "SQL va PostgreSQL",
+      "topics": [
+        {
+          "order": 198,
+          "title": "Relatsion ma’lumotlar bazalari asoslari"
+        },
+        {
+          "order": 199,
+          "title": "SQL va uning asosiy konstruksiyalari"
+        },
+        {
+          "order": 200,
+          "title": "Jadvallar va cheklovlar yaratish"
+        },
+        {
+          "order": 201,
+          "title": "Primary key va foreign key"
+        },
+        {
+          "order": 202,
+          "title": "SELECT, INSERT, UPDATE va DELETE"
+        },
+        {
+          "order": 203,
+          "title": "WHERE, ORDER BY va GROUP BY"
+        },
+        {
+          "order": 204,
+          "title": "JOIN va subquerylar"
+        },
+        {
+          "order": 205,
+          "title": "Agregat funksiyalari"
+        },
+        {
+          "order": 206,
+          "title": "Indekslar va so‘rovlarni optimallashtirish"
+        },
+        {
+          "order": 207,
+          "title": "Transactionlar va ACID"
+        },
+        {
+          "order": 208,
+          "title": "Ma’lumotlar bazasini normallashtirish"
+        },
+        {
+          "order": 209,
+          "title": "PostgreSQL"
+        },
+        {
+          "order": 210,
+          "title": "PostgreSQL: ma’lumot turlari va sxemalar"
+        },
+        {
+          "order": 211,
+          "title": "PostgreSQL: indekslar va EXPLAIN"
+        },
+        {
+          "order": 212,
+          "title": "PostgreSQL: locklar va parallel kirish"
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "JDBC, Hibernate va Spring Data JPA",
+      "topics": [
+        {
+          "order": 213,
+          "title": "Java bilan ma’lumotlar bazasi o‘zaro aloqasi asoslari"
+        },
+        {
+          "order": 214,
+          "title": "JDBC"
+        },
+        {
+          "order": 215,
+          "title": "Connection va PreparedStatement"
+        },
+        {
+          "order": 216,
+          "title": "ResultSet"
+        },
+        {
+          "order": 217,
+          "title": "JDBC transactionlari"
+        },
+        {
+          "order": 218,
+          "title": "Connection pooling"
+        },
+        {
+          "order": 219,
+          "title": "HikariCP"
+        },
+        {
+          "order": 220,
+          "title": "ORM asoslari"
+        },
+        {
+          "order": 221,
+          "title": "JPA va Jakarta Persistence"
+        },
+        {
+          "order": 222,
+          "title": "Hibernate ORM"
+        },
+        {
+          "order": 223,
+          "title": "Entity va mapping"
+        },
+        {
+          "order": 224,
+          "title": "Entity hayotiy tsikli"
+        },
+        {
+          "order": 225,
+          "title": "Munozabatlar va entity bog‘lanishlari"
+        },
+        {
+          "order": 226,
+          "title": "Fetch turlari va yuklash strategiyalari"
+        },
+        {
+          "order": 227,
+          "title": "JPQL va HQL"
+        },
+        {
+          "order": 228,
+          "title": "Criteria API"
+        },
+        {
+          "order": 229,
+          "title": "Persistence context"
+        },
+        {
+          "order": 230,
+          "title": "EntityManager"
+        },
+        {
+          "order": 231,
+          "title": "Birinchi va ikkinchi darajali kesh"
+        },
+        {
+          "order": 232,
+          "title": "Spring Data JPA"
+        },
+        {
+          "order": 233,
+          "title": "Repository interfacelari"
+        },
+        {
+          "order": 234,
+          "title": "Derived query metodlari"
+        },
+        {
+          "order": 235,
+          "title": "Pagination va saralash"
+        },
+        {
+          "order": 236,
+          "title": "Ma’lumotlar bazasi migratsiyalari"
+        },
+        {
+          "order": 237,
+          "title": "Flyway va Liquibase"
+        },
+        {
+          "order": 238,
+          "title": "N+1 muammosi va so‘rovlarni optimallashtirish"
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "HTTP va Backend ishlab chiqish",
+      "topics": [
+        {
+          "order": 239,
+          "title": "Client-server arxitekturasi"
+        },
+        {
+          "order": 240,
+          "title": "HTTP asoslari"
+        },
+        {
+          "order": 241,
+          "title": "HTTP metodlari va status kodlari"
+        },
+        {
+          "order": 242,
+          "title": "Headerlar va cookielar"
+        },
+        {
+          "order": 243,
+          "title": "Request va response"
+        },
+        {
+          "order": 244,
+          "title": "REST API"
+        },
+        {
+          "order": 245,
+          "title": "RESTful arxitektura"
+        },
+        {
+          "order": 246,
+          "title": "JSON va ma’lumot almashish"
+        },
+        {
+          "order": 247,
+          "title": "API loyihalash"
+        },
+        {
+          "order": 248,
+          "title": "Pagination va filtratsiya"
+        },
+        {
+          "order": 249,
+          "title": "Saralash va qidirish"
+        },
+        {
+          "order": 250,
+          "title": "API versiyalash"
+        },
+        {
+          "order": 251,
+          "title": "Swagger"
+        },
+        {
+          "order": 252,
+          "title": "API xatolarini boshqarish"
+        },
+        {
+          "order": 253,
+          "title": "CORS"
+        },
+        {
+          "order": 254,
+          "title": "WebSockets"
+        },
+        {
+          "order": 255,
+          "title": "Server-Sent Events"
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Spring Framework va Spring Boot",
+      "topics": [
+        {
+          "order": 256,
+          "title": "Spring ekotizimi"
+        },
+        {
+          "order": 257,
+          "title": "Spring Framework va uning arxitekturasi"
+        },
+        {
+          "order": 258,
+          "title": "IoC Container"
+        },
+        {
+          "order": 259,
+          "title": "Dependency Injection tushunchasi va uning ishlash prinsipi"
+        },
+        {
+          "order": 260,
+          "title": "Beanlar va bean hayotiy tsikli"
+        },
+        {
+          "order": 261,
+          "title": "ApplicationContext"
+        },
+        {
+          "order": 262,
+          "title": "Konfiguratsiya va Java asosidagi konfiguratsiya"
+        },
+        {
+          "order": 263,
+          "title": "Component scanning"
+        },
+        {
+          "order": 264,
+          "title": "Stereotype annotationlar"
+        },
+        {
+          "order": 265,
+          "title": "Bean scopelari"
+        },
+        {
+          "order": 266,
+          "title": "Spring Boot va uning arxitekturasi"
+        },
+        {
+          "order": 267,
+          "title": "Spring Boot ilovasini yaratish"
+        },
+        {
+          "order": 268,
+          "title": "Spring Initializr"
+        },
+        {
+          "order": 269,
+          "title": "Spring Boot starterlari"
+        },
+        {
+          "order": 270,
+          "title": "Auto configuration"
+        },
+        {
+          "order": 271,
+          "title": "application.properties va application.yml"
+        },
+        {
+          "order": 272,
+          "title": "Profillar va Environment"
+        },
+        {
+          "order": 273,
+          "title": "Configuration properties"
+        },
+        {
+          "order": 274,
+          "title": "Spring Boot Actuator"
+        },
+        {
+          "order": 275,
+          "title": "Logging va ilova hodisalari"
+        },
+        {
+          "order": 276,
+          "title": "Spring Boot 4: modulli tuzilma va yangi imkoniyatlar"
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "Spring Boot asosida REST API ishlab chiqish",
+      "topics": [
+        {
+          "order": 277,
+          "title": "Spring MVC"
+        },
+        {
+          "order": 278,
+          "title": "DispatcherServlet"
+        },
+        {
+          "order": 279,
+          "title": "Controllerlar va REST controllerlar"
+        },
+        {
+          "order": 280,
+          "title": "Request mapping"
+        },
+        {
+          "order": 281,
+          "title": "Path o‘zgaruvchilari va request parametrlari"
+        },
+        {
+          "order": 282,
+          "title": "Request body va response body"
+        },
+        {
+          "order": 283,
+          "title": "DTO va ma’lumotni o‘zgartirish"
+        },
+        {
+          "order": 284,
+          "title": "Validatsiya va Jakarta Bean Validation"
+        },
+        {
+          "order": 285,
+          "title": "Exceptionlarni boshqarish"
+        },
+        {
+          "order": 286,
+          "title": "Controller advice"
+        },
+        {
+          "order": 287,
+          "title": "Filterlar va interceptorlar"
+        },
+        {
+          "order": 288,
+          "title": "Springda middleware yondashuvi"
+        },
+        {
+          "order": 289,
+          "title": "Ilova qatlamlarida Dependency Injection qo‘llash"
+        },
+        {
+          "order": 290,
+          "title": "Service qatlami"
+        },
+        {
+          "order": 291,
+          "title": "Fayllarni boshqarish va yuklash"
+        },
+        {
+          "order": 292,
+          "title": "Pagination va saralash"
+        },
+        {
+          "order": 293,
+          "title": "Swagger integratsiyasi"
+        },
+        {
+          "order": 294,
+          "title": "REST client va HTTP interface"
+        },
+        {
+          "order": 295,
+          "title": "WebSocket integratsiyasi"
+        },
+        {
+          "order": 296,
+          "title": "Server-Sent Events"
+        },
+        {
+          "order": 297,
+          "title": "To‘liq funksiyali REST API yaratish"
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Xavfsizlik va autentifikatsiya",
+      "topics": [
+        {
+          "order": 298,
+          "title": "Axborot xavfsizligi asoslari"
+        },
+        {
+          "order": 299,
+          "title": "Spring Security"
+        },
+        {
+          "order": 300,
+          "title": "Security filter zanjiri"
+        },
+        {
+          "order": 301,
+          "title": "Authentication va Authorization"
+        },
+        {
+          "order": 302,
+          "title": "Parollarni kodlash"
+        },
+        {
+          "order": 303,
+          "title": "BCrypt va Argon2"
+        },
+        {
+          "order": 304,
+          "title": "JWT va token tuzilmasi"
+        },
+        {
+          "order": 305,
+          "title": "Access va refresh tokenlar"
+        },
+        {
+          "order": 306,
+          "title": "OAuth 2.0"
+        },
+        {
+          "order": 307,
+          "title": "OpenID Connect"
+        },
+        {
+          "order": 308,
+          "title": "Rollarga asoslangan kirish nazorati"
+        },
+        {
+          "order": 309,
+          "title": "Ruxsatlar va metod xavfsizligi"
+        },
+        {
+          "order": 310,
+          "title": "Session asosidagi autentifikatsiya"
+        },
+        {
+          "order": 311,
+          "title": "CSRF va XSS"
+        },
+        {
+          "order": 312,
+          "title": "SQL inyeksiyasi"
+        },
+        {
+          "order": 313,
+          "title": "CORS va xavfsizlik headerlari"
+        },
+        {
+          "order": 314,
+          "title": "So‘rov tezligini cheklash"
+        },
+        {
+          "order": 315,
+          "title": "Maxfiy ma’lumotlar va konfiguratsiyani himoya qilish"
+        },
+        {
+          "order": 316,
+          "title": "HTTPS va TLS"
+        },
+        {
+          "order": 317,
+          "title": "Xavfsiz API ishlab chiqish"
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Testlash va kod sifati",
+      "topics": [
+        {
+          "order": 318,
+          "title": "Software testing asoslari"
+        },
+        {
+          "order": 319,
+          "title": "Unit testlash"
+        },
+        {
+          "order": 320,
+          "title": "Integration testlash"
+        },
+        {
+          "order": 321,
+          "title": "End-to-end testlash"
+        },
+        {
+          "order": 322,
+          "title": "JUnit 6"
+        },
+        {
+          "order": 323,
+          "title": "Assertionlar va test hayotiy tsikli"
+        },
+        {
+          "order": 324,
+          "title": "Parametrlashtirilgan testlar"
+        },
+        {
+          "order": 325,
+          "title": "Mockito"
+        },
+        {
+          "order": 326,
+          "title": "Mocking va stubbing"
+        },
+        {
+          "order": 327,
+          "title": "Spring Boot Test"
+        },
+        {
+          "order": 328,
+          "title": "MockMvc"
+        },
+        {
+          "order": 329,
+          "title": "WebTestClient"
+        },
+        {
+          "order": 330,
+          "title": "Testcontainers"
+        },
+        {
+          "order": 331,
+          "title": "PostgreSQL testlash"
+        },
+        {
+          "order": 332,
+          "title": "REST API testlash"
+        },
+        {
+          "order": 333,
+          "title": "Test qoplami"
+        },
+        {
+          "order": 334,
+          "title": "JaCoCo"
+        },
+        {
+          "order": 335,
+          "title": "Checkstyle va SpotBugs"
+        },
+        {
+          "order": 336,
+          "title": "SonarQube va statik tahlil"
+        },
+        {
+          "order": 337,
+          "title": "Kod sifati va code review"
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "Kesh, navbatlar va fon vazifalari",
+      "topics": [
+        {
+          "order": 338,
+          "title": "Caching asoslari"
+        },
+        {
+          "order": 339,
+          "title": "Spring Cache"
+        },
+        {
+          "order": 340,
+          "title": "Redis"
+        },
+        {
+          "order": 341,
+          "title": "Redis ma’lumot tuzilmalari"
+        },
+        {
+          "order": 342,
+          "title": "So‘rov natijalarini keshga olish"
+        },
+        {
+          "order": 343,
+          "title": "Cache invalidatsiyasi"
+        },
+        {
+          "order": 344,
+          "title": "Distributed cache"
+        },
+        {
+          "order": 345,
+          "title": "Message brokerlar"
+        },
+        {
+          "order": 346,
+          "title": "RabbitMQ"
+        },
+        {
+          "order": 347,
+          "title": "Spring AMQP"
+        },
+        {
+          "order": 348,
+          "title": "Apache Kafka"
+        },
+        {
+          "order": 349,
+          "title": "Kafka producerlari va consumerlari"
+        },
+        {
+          "order": 350,
+          "title": "Topiclar, partitionlar va consumer guruhlari"
+        },
+        {
+          "order": 351,
+          "title": "Apache Kafka uchun Spring"
+        },
+        {
+          "order": 352,
+          "title": "Asinxron xabar qayta ishlash"
+        },
+        {
+          "order": 353,
+          "title": "Retry va dead letter navbatlari"
+        },
+        {
+          "order": 354,
+          "title": "Fon vazifalari va rejalashtirish"
+        },
+        {
+          "order": 355,
+          "title": "Event-driven arxitektura"
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Docker va konteynerizatsiya",
+      "topics": [
+        {
+          "order": 356,
+          "title": "Virtualizatsiya va konteynerizatsiya asoslari"
+        },
+        {
+          "order": 357,
+          "title": "Docker arxitekturasi"
+        },
+        {
+          "order": 358,
+          "title": "Imagelar va containerlar"
+        },
+        {
+          "order": 359,
+          "title": "Dockerfile"
+        },
+        {
+          "order": 360,
+          "title": "Docker Compose"
+        },
+        {
+          "order": 361,
+          "title": "Volumelar va tarmoqlar"
+        },
+        {
+          "order": 362,
+          "title": "Dockerdagi environment o‘zgaruvchilari"
+        },
+        {
+          "order": 363,
+          "title": "Ko‘p bosqichli buildlar"
+        },
+        {
+          "order": 364,
+          "title": "Java ilovalarini konteynerizatsiya qilish"
+        },
+        {
+          "order": 365,
+          "title": "Spring Bootni konteynerizatsiya qilish"
+        },
+        {
+          "order": 366,
+          "title": "PostgreSQL va Redisni konteynerizatsiya qilish"
+        },
+        {
+          "order": 367,
+          "title": "Productionda containerlarni boshqarish"
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "title": "Arxitektura va loyihalash",
+      "topics": [
+        {
+          "order": 368,
+          "title": "Software design prinsiplari"
+        },
+        {
+          "order": 369,
+          "title": "SOLID"
+        },
+        {
+          "order": 370,
+          "title": "DRY, KISS va YAGNI"
+        },
+        {
+          "order": 371,
+          "title": "Qatlamli arxitektura"
+        },
+        {
+          "order": 372,
+          "title": "Clean Architecture"
+        },
+        {
+          "order": 373,
+          "title": "Domain-Driven Design"
+        },
+        {
+          "order": 374,
+          "title": "Repository pattern"
+        },
+        {
+          "order": 375,
+          "title": "Unit of Work"
+        },
+        {
+          "order": 376,
+          "title": "Dependency Injection tushunchasi va uning ishlash prinsipi"
+        },
+        {
+          "order": 377,
+          "title": "Service qatlami"
+        },
+        {
+          "order": 378,
+          "title": "Modular monolith"
+        },
+        {
+          "order": 379,
+          "title": "Microservice arxitekturasi"
+        },
+        {
+          "order": 380,
+          "title": "Event-driven arxitektura"
+        },
+        {
+          "order": 381,
+          "title": "API Gateway"
+        },
+        {
+          "order": 382,
+          "title": "Service discovery"
+        },
+        {
+          "order": 383,
+          "title": "Circuit breaker"
+        },
+        {
+          "order": 384,
+          "title": "Distributed transactionlar va Saga pattern"
+        },
+        {
+          "order": 385,
+          "title": "Backend ilovalarini masshtablash"
+        }
+      ]
+    },
+    {
+      "order": 23,
+      "title": "Production, DevOps va samaradorlik",
+      "topics": [
+        {
+          "order": 386,
+          "title": "Backend dasturchilari uchun Linux"
+        },
+        {
+          "order": 387,
+          "title": "Bash va buyruq satri"
+        },
+        {
+          "order": 388,
+          "title": "Java jarayonlarini boshqarish"
+        },
+        {
+          "order": 389,
+          "title": "JVM ish vaqti konfiguratsiyasi"
+        },
+        {
+          "order": 390,
+          "title": "Reverse proxy va Nginx"
+        },
+        {
+          "order": 391,
+          "title": "Deployment va hosting"
+        },
+        {
+          "order": 392,
+          "title": "CI/CD pipelinelari"
+        },
+        {
+          "order": 393,
+          "title": "Java uchun GitHub Actions"
+        },
+        {
+          "order": 394,
+          "title": "Ilovani monitoring qilish"
+        },
+        {
+          "order": 395,
+          "title": "Structured logging"
+        },
+        {
+          "order": 396,
+          "title": "Metrica va observability"
+        },
+        {
+          "order": 397,
+          "title": "Micrometer"
+        },
+        {
+          "order": 398,
+          "title": "OpenTelemetry"
+        },
+        {
+          "order": 399,
+          "title": "Productionda Spring Boot Actuator"
+        },
+        {
+          "order": 400,
+          "title": "Java ilovasini profiling qilish"
+        },
+        {
+          "order": 401,
+          "title": "JVM samaradorligini optimallashtirish"
+        },
+        {
+          "order": 402,
+          "title": "Graceful shutdown"
+        },
+        {
+          "order": 403,
+          "title": "Gorizontal va vertikal masshtablash"
+        }
+      ]
+    },
+    {
+      "order": 24,
+      "title": "Yakuniy loyihalar",
+      "topics": [
+        {
+          "order": 404,
+          "title": "Konsolli vazifalarni boshqarish tizimi"
+        },
+        {
+          "order": 405,
+          "title": "PostgreSQL bilan CRUD REST API"
+        },
+        {
+          "order": 406,
+          "title": "Ro‘yxatdan o‘tish va autentifikatsiya tizimi"
+        },
+        {
+          "order": 407,
+          "title": "Katalog va buyurtmalar bilan onlayn do‘kon"
+        },
+        {
+          "order": 408,
+          "title": "Foydalanuvchi va rollarni boshqarish tizimi"
+        },
+        {
+          "order": 409,
+          "title": "Redis bilan bildirishnoma tizimi"
+        },
+        {
+          "order": 410,
+          "title": "RabbitMQ bilan fon vazifalarini qayta ishlash"
+        },
+        {
+          "order": 411,
+          "title": "Kafka bilan event-driven ilova"
+        },
+        {
+          "order": 412,
+          "title": "Spring Boot asosida modulli backend"
+        },
+        {
+          "order": 413,
+          "title": "Docker, testlar va CI/CD bilan productionga tayyor backend"
+        }
+      ]
+    }
+  ]
+}

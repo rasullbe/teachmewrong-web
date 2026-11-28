@@ -4,15 +4,18 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { getActiveLocale } from './active-locale';
 import { apiCopy } from './api';
 import { appCopy } from './app';
 import { authCopy } from './auth';
 import { commonCopy } from './common';
 import { publicCopy } from './public';
-import { DEFAULT_LOCALE, locales, type Locale, type Localized } from './types';
+import { DEFAULT_LOCALE, type Locale, type Localized } from './types';
 
 export { localeLabels, locales, technicalTitle, type Locale, type Localized, type TechnicalTitle } from './types';
 
@@ -28,16 +31,6 @@ export type TranslationKey = keyof typeof copy;
 type Variables = Record<string, string | number>;
 
 const STORAGE_KEY = 'tmw.locale';
-
-function readStoredLocale(): Locale {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored && locales.includes(stored as Locale)) return stored as Locale;
-  } catch {
-    // Storage can be disabled. Fall back to the default locale.
-  }
-  return DEFAULT_LOCALE;
-}
 
 function interpolate(text: string, variables?: Variables): string {
   if (!variables) return text;
@@ -69,7 +62,9 @@ interface I18nValue {
 const I18nContext = createContext<I18nValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(readStoredLocale);
+  const [locale, setLocaleState] = useState<Locale>(getActiveLocale);
+  const queryClient = useQueryClient();
+  const firstRender = useRef(true);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -78,7 +73,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage failures; language still works for this session.
     }
-  }, [locale]);
+
+    // Server data carries locale-specific labels and AI output. Refresh active
+    // queries on an explicit language switch; progress stays tied to topic ids.
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    queryClient.invalidateQueries();
+  }, [locale, queryClient]);
 
   const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
 

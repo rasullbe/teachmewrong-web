@@ -1,11 +1,9 @@
 import {
   Award,
   BookOpenText,
-  Bot,
   ChevronLeft,
   ChevronRight,
   FolderKanban,
-  GraduationCap,
   LayoutDashboard,
   Lightbulb,
   Menu,
@@ -49,8 +47,6 @@ const navGroups: Array<{ title: TranslationKey; items: NavItem[] }> = [
     items: [
       { to: '/app', label: 'nav.dashboard', icon: LayoutDashboard, end: true },
       { to: '/app/paths', label: 'nav.paths', icon: BookOpenText },
-      { to: '/app/teacher', label: 'nav.teacher', icon: Bot },
-      { to: '/app/examiner', label: 'nav.examiner', icon: GraduationCap },
       { to: '/app/projects', label: 'nav.projects', icon: FolderKanban },
     ],
   },
@@ -250,9 +246,6 @@ export function AppShell() {
                 <p className="px-2.5 py-2 text-caption leading-relaxed text-muted">{t('shell.tips.note')}</p>
                 <DropdownMenuItem asChild>
                   <Link to="/app/paths">{t('nav.paths')}</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/app/teacher">{t('nav.teacher')}</Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

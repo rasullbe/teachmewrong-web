@@ -1,0 +1,1817 @@
+{
+  "id": "java-backend",
+  "name": "Java Backend Developer Roadmap",
+  "area": "Backend",
+  "programmingLanguage": "Java",
+  "contentLanguage": "ru",
+  "languageVersion": "Java 25",
+  "technologyStack": [
+    "Spring Boot 4.2",
+    "PostgreSQL"
+  ],
+  "version": 1,
+  "contentPolicy": [
+    "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
+    "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
+    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
+  ],
+  "modules": [
+    {
+      "order": 1,
+      "title": "Java Fundamentals and Environment",
+      "topics": [
+        {
+          "order": 1,
+          "title": "What is Java and where it is used"
+        },
+        {
+          "order": 2,
+          "title": "History of Java and platform development"
+        },
+        {
+          "order": 3,
+          "title": "Installing JDK 25"
+        },
+        {
+          "order": 4,
+          "title": "JDK, JRE, and JVM"
+        },
+        {
+          "order": 5,
+          "title": "OpenJDK and JDK distributions"
+        },
+        {
+          "order": 6,
+          "title": "Compiling and running Java programs"
+        },
+        {
+          "order": 7,
+          "title": "Structure of a Java project"
+        },
+        {
+          "order": 8,
+          "title": "Main method and application entry point"
+        },
+        {
+          "order": 9,
+          "title": "Packages and source code organization"
+        },
+        {
+          "order": 10,
+          "title": "Comments and JavaDoc documentation"
+        },
+        {
+          "order": 11,
+          "title": "Naming conventions"
+        },
+        {
+          "order": 12,
+          "title": "IntelliJ IDEA and IDE setup"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Java Syntax Fundamentals",
+      "topics": [
+        {
+          "order": 13,
+          "title": "Variables and constants"
+        },
+        {
+          "order": 14,
+          "title": "Primitive data types"
+        },
+        {
+          "order": 15,
+          "title": "Reference data types"
+        },
+        {
+          "order": 16,
+          "title": "Local variables and scope"
+        },
+        {
+          "order": 17,
+          "title": "Type conversion"
+        },
+        {
+          "order": 18,
+          "title": "Operators and operation precedence"
+        },
+        {
+          "order": 19,
+          "title": "Arithmetic operators"
+        },
+        {
+          "order": 20,
+          "title": "Comparison operators"
+        },
+        {
+          "order": 21,
+          "title": "Logical operators"
+        },
+        {
+          "order": 22,
+          "title": "If and else conditional constructs"
+        },
+        {
+          "order": 23,
+          "title": "Switch and switch expressions"
+        },
+        {
+          "order": 24,
+          "title": "For and while loops"
+        },
+        {
+          "order": 25,
+          "title": "Do-while"
+        },
+        {
+          "order": 26,
+          "title": "Break and continue"
+        },
+        {
+          "order": 27,
+          "title": "Arrays"
+        },
+        {
+          "order": 28,
+          "title": "Multidimensional arrays"
+        },
+        {
+          "order": 29,
+          "title": "String and string handling"
+        },
+        {
+          "order": 30,
+          "title": "StringBuilder and StringBuffer"
+        },
+        {
+          "order": 31,
+          "title": "String formatting"
+        },
+        {
+          "order": 32,
+          "title": "Wrapper classes and boxing/unboxing"
+        },
+        {
+          "order": 33,
+          "title": "Enum"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Object-Oriented Programming",
+      "topics": [
+        {
+          "order": 34,
+          "title": "Fundamentals of OOP"
+        },
+        {
+          "order": 35,
+          "title": "Classes and objects"
+        },
+        {
+          "order": 36,
+          "title": "Fields and methods"
+        },
+        {
+          "order": 37,
+          "title": "Constructors"
+        },
+        {
+          "order": 38,
+          "title": "Constructor overloading"
+        },
+        {
+          "order": 39,
+          "title": "this and super"
+        },
+        {
+          "order": 40,
+          "title": "Access modifiers"
+        },
+        {
+          "order": 41,
+          "title": "Encapsulation"
+        },
+        {
+          "order": 42,
+          "title": "Inheritance"
+        },
+        {
+          "order": 43,
+          "title": "Polymorphism"
+        },
+        {
+          "order": 44,
+          "title": "Abstraction"
+        },
+        {
+          "order": 45,
+          "title": "Abstract classes"
+        },
+        {
+          "order": 46,
+          "title": "Interfaces"
+        },
+        {
+          "order": 47,
+          "title": "Implementation of multiple interfaces"
+        },
+        {
+          "order": 48,
+          "title": "Method overriding and overloading"
+        },
+        {
+          "order": 49,
+          "title": "Static fields and methods"
+        },
+        {
+          "order": 50,
+          "title": "final and its usage"
+        },
+        {
+          "order": 51,
+          "title": "Nested and inner classes"
+        },
+        {
+          "order": 52,
+          "title": "Anonymous classes"
+        },
+        {
+          "order": 53,
+          "title": "Records"
+        },
+        {
+          "order": 54,
+          "title": "Sealed classes"
+        },
+        {
+          "order": 55,
+          "title": "Composition and aggregation"
+        },
+        {
+          "order": 56,
+          "title": "OOP design principles"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Collections and Generics",
+      "topics": [
+        {
+          "order": 57,
+          "title": "Java Collections Framework"
+        },
+        {
+          "order": 58,
+          "title": "Collection and Iterable"
+        },
+        {
+          "order": 59,
+          "title": "List and ArrayList"
+        },
+        {
+          "order": 60,
+          "title": "LinkedList"
+        },
+        {
+          "order": 61,
+          "title": "Set and HashSet"
+        },
+        {
+          "order": 62,
+          "title": "LinkedHashSet and TreeSet"
+        },
+        {
+          "order": 63,
+          "title": "Queue and Deque"
+        },
+        {
+          "order": 64,
+          "title": "PriorityQueue"
+        },
+        {
+          "order": 65,
+          "title": "Map and HashMap"
+        },
+        {
+          "order": 66,
+          "title": "LinkedHashMap and TreeMap"
+        },
+        {
+          "order": 67,
+          "title": "HashMap: internal structure"
+        },
+        {
+          "order": 68,
+          "title": "equals() and hashCode()"
+        },
+        {
+          "order": 69,
+          "title": "Comparable and Comparator"
+        },
+        {
+          "order": 70,
+          "title": "Iterators and Iterator"
+        },
+        {
+          "order": 71,
+          "title": "Generics"
+        },
+        {
+          "order": 72,
+          "title": "Generic Classes and Methods"
+        },
+        {
+          "order": 73,
+          "title": "Bounded Type Parameters"
+        },
+        {
+          "order": 74,
+          "title": "Wildcards"
+        },
+        {
+          "order": 75,
+          "title": "PECS and Generic Variance"
+        },
+        {
+          "order": 76,
+          "title": "Immutable Collections"
+        },
+        {
+          "order": 77,
+          "title": "Choosing data structures and analyzing operation complexity"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Exceptions and Error Handling",
+      "topics": [
+        {
+          "order": 78,
+          "title": "Java exception hierarchy"
+        },
+        {
+          "order": 79,
+          "title": "Checked and Unchecked Exceptions"
+        },
+        {
+          "order": 80,
+          "title": "try and catch"
+        },
+        {
+          "order": 81,
+          "title": "finally"
+        },
+        {
+          "order": 82,
+          "title": "try-with-resources"
+        },
+        {
+          "order": 83,
+          "title": "Creating custom exceptions"
+        },
+        {
+          "order": 84,
+          "title": "throw and throws"
+        },
+        {
+          "order": 85,
+          "title": "Multiple exception handling"
+        },
+        {
+          "order": 86,
+          "title": "Causes of exceptions and Exception Chaining"
+        },
+        {
+          "order": 87,
+          "title": "Proper error handling strategy"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Functional Programming and Stream API",
+      "topics": [
+        {
+          "order": 88,
+          "title": "Fundamentals of functional programming"
+        },
+        {
+          "order": 89,
+          "title": "Functional Interfaces"
+        },
+        {
+          "order": 90,
+          "title": "Lambda Expressions"
+        },
+        {
+          "order": 91,
+          "title": "Method References"
+        },
+        {
+          "order": 92,
+          "title": "Predicate, Function and Consumer"
+        },
+        {
+          "order": 93,
+          "title": "Supplier and other functional interfaces"
+        },
+        {
+          "order": 94,
+          "title": "Optional"
+        },
+        {
+          "order": 95,
+          "title": "Stream API"
+        },
+        {
+          "order": 96,
+          "title": "Creating and processing Stream"
+        },
+        {
+          "order": 97,
+          "title": "Intermediate and terminal operations"
+        },
+        {
+          "order": 98,
+          "title": "map, filter and flatMap"
+        },
+        {
+          "order": 99,
+          "title": "reduce and collect"
+        },
+        {
+          "order": 100,
+          "title": "Collectors"
+        },
+        {
+          "order": 101,
+          "title": "Grouping and partitioning data"
+        },
+        {
+          "order": 102,
+          "title": "Parallel Streams"
+        },
+        {
+          "order": 103,
+          "title": "Principles of using functional style"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Advanced Java Features",
+      "topics": [
+        {
+          "order": 104,
+          "title": "Reflection API"
+        },
+        {
+          "order": 105,
+          "title": "Annotations"
+        },
+        {
+          "order": 106,
+          "title": "Creating custom annotations"
+        },
+        {
+          "order": 107,
+          "title": "Annotation Processing"
+        },
+        {
+          "order": 108,
+          "title": "ClassLoader"
+        },
+        {
+          "order": 109,
+          "title": "Java Modules System"
+        },
+        {
+          "order": 110,
+          "title": "Records and pattern matching"
+        },
+        {
+          "order": 111,
+          "title": "Pattern matching for switch"
+        },
+        {
+          "order": 112,
+          "title": "Text Blocks"
+        },
+        {
+          "order": 113,
+          "title": "Var and local variable type inference"
+        },
+        {
+          "order": 114,
+          "title": "Date and Time API"
+        },
+        {
+          "order": 115,
+          "title": "Regular Expressions"
+        },
+        {
+          "order": 116,
+          "title": "Working with locales and formatting"
+        },
+        {
+          "order": 117,
+          "title": "BigDecimal and precise arithmetic"
+        },
+        {
+          "order": 118,
+          "title": "International support of applications"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "JVM and Java Internals",
+      "topics": [
+        {
+          "order": 119,
+          "title": "JVM architecture"
+        },
+        {
+          "order": 120,
+          "title": "Bytecode and class files"
+        },
+        {
+          "order": 121,
+          "title": "Class Loading"
+        },
+        {
+          "order": 122,
+          "title": "Linking and Initialization"
+        },
+        {
+          "order": 123,
+          "title": "Stack and Heap Memory"
+        },
+        {
+          "order": 124,
+          "title": "Metaspace"
+        },
+        {
+          "order": 125,
+          "title": "Garbage Collection"
+        },
+        {
+          "order": 126,
+          "title": "Garbage Collection Algorithms"
+        },
+        {
+          "order": 127,
+          "title": "G1, ZGC and Other Garbage Collectors"
+        },
+        {
+          "order": 128,
+          "title": "JVM Memory Model"
+        },
+        {
+          "order": 129,
+          "title": "JIT Compilation"
+        },
+        {
+          "order": 130,
+          "title": "Escape Analysis"
+        },
+        {
+          "order": 131,
+          "title": "JDK Flight Recorder"
+        },
+        {
+          "order": 132,
+          "title": "Java Mission Control"
+        },
+        {
+          "order": 133,
+          "title": "JVM Profiling"
+        },
+        {
+          "order": 134,
+          "title": "Memory and Performance Problem Diagnosis"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Multithreading and Concurrency",
+      "topics": [
+        {
+          "order": 135,
+          "title": "Processes and Threads"
+        },
+        {
+          "order": 136,
+          "title": "Thread Creation"
+        },
+        {
+          "order": 137,
+          "title": "Thread and Runnable"
+        },
+        {
+          "order": 138,
+          "title": "Thread Lifecycle"
+        },
+        {
+          "order": 139,
+          "title": "Synchronization"
+        },
+        {
+          "order": 140,
+          "title": "Monitors and Locks"
+        },
+        {
+          "order": 141,
+          "title": "volatile"
+        },
+        {
+          "order": 142,
+          "title": "Atomic Variables"
+        },
+        {
+          "order": 143,
+          "title": "Race Conditions"
+        },
+        {
+          "order": 144,
+          "title": "Deadlocks and Starvation"
+        },
+        {
+          "order": 145,
+          "title": "ExecutorService"
+        },
+        {
+          "order": 146,
+          "title": "Thread Pools"
+        },
+        {
+          "order": 147,
+          "title": "Callable and Future"
+        },
+        {
+          "order": 148,
+          "title": "CompletableFuture"
+        },
+        {
+          "order": 149,
+          "title": "Concurrent Collections"
+        },
+        {
+          "order": 150,
+          "title": "Fork/Join Framework"
+        },
+        {
+          "order": 151,
+          "title": "Java Memory Model"
+        },
+        {
+          "order": 152,
+          "title": "Virtual Threads"
+        },
+        {
+          "order": 153,
+          "title": "Structured Concurrency"
+        },
+        {
+          "order": 154,
+          "title": "Practical models of concurrent programming"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "title": "File, Network, and Data Operations",
+      "topics": [
+        {
+          "order": 155,
+          "title": "Java I/O"
+        },
+        {
+          "order": 156,
+          "title": "Byte and Character Streams"
+        },
+        {
+          "order": 157,
+          "title": "Buffered Streams"
+        },
+        {
+          "order": 158,
+          "title": "NIO and NIO.2"
+        },
+        {
+          "order": 159,
+          "title": "Path and Files"
+        },
+        {
+          "order": 160,
+          "title": "Working with directories and files"
+        },
+        {
+          "order": 161,
+          "title": "Object serialization"
+        },
+        {
+          "order": 162,
+          "title": "JSON and Jackson"
+        },
+        {
+          "order": 163,
+          "title": "XML and document processing"
+        },
+        {
+          "order": 164,
+          "title": "Working with CSV"
+        },
+        {
+          "order": 165,
+          "title": "HTTP Client API"
+        },
+        {
+          "order": 166,
+          "title": "Working with HTTP requests"
+        },
+        {
+          "order": 167,
+          "title": "TCP and UDP"
+        },
+        {
+          "order": 168,
+          "title": "Socket Programming"
+        },
+        {
+          "order": 169,
+          "title": "Working with network connections"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Project Build and Dependency Management",
+      "topics": [
+        {
+          "order": 170,
+          "title": "Java project build system"
+        },
+        {
+          "order": 171,
+          "title": "Maven"
+        },
+        {
+          "order": 172,
+          "title": "pom.xml"
+        },
+        {
+          "order": 173,
+          "title": "Maven Lifecycle"
+        },
+        {
+          "order": 174,
+          "title": "Dependencies and Dependency Management"
+        },
+        {
+          "order": 175,
+          "title": "Maven Plugins"
+        },
+        {
+          "order": 176,
+          "title": "Multi-module Maven Projects"
+        },
+        {
+          "order": 177,
+          "title": "Gradle"
+        },
+        {
+          "order": 178,
+          "title": "build.gradle and build.gradle.kts"
+        },
+        {
+          "order": 179,
+          "title": "Gradle tasks and plugins"
+        },
+        {
+          "order": 180,
+          "title": "Dependency Resolution"
+        },
+        {
+          "order": 181,
+          "title": "Maven and Gradle: Comparison"
+        },
+        {
+          "order": 182,
+          "title": "Semantic versioning and library version management"
+        },
+        {
+          "order": 183,
+          "title": "Creating custom Java libraries"
+        },
+        {
+          "order": 184,
+          "title": "Publishing libraries to Maven repository"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Git and GitHub",
+      "topics": [
+        {
+          "order": 185,
+          "title": "Fundamentals of version control systems"
+        },
+        {
+          "order": 186,
+          "title": "Installing and configuring Git"
+        },
+        {
+          "order": 187,
+          "title": "Git init, clone, and status"
+        },
+        {
+          "order": 188,
+          "title": "Git add and commit"
+        },
+        {
+          "order": 189,
+          "title": "Git push and pull"
+        },
+        {
+          "order": 190,
+          "title": "Branches and merging"
+        },
+        {
+          "order": 191,
+          "title": "Merge and rebase"
+        },
+        {
+          "order": 192,
+          "title": "Conflict resolution"
+        },
+        {
+          "order": 193,
+          "title": "Git stash and cherry-pick"
+        },
+        {
+          "order": 194,
+          "title": ".gitignore"
+        },
+        {
+          "order": 195,
+          "title": "GitHub and remote repositories"
+        },
+        {
+          "order": 196,
+          "title": "Pull requests and code review"
+        },
+        {
+          "order": 197,
+          "title": "GitHub Actions and CI/CD"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "title": "SQL and PostgreSQL",
+      "topics": [
+        {
+          "order": 198,
+          "title": "Fundamentals of relational databases"
+        },
+        {
+          "order": 199,
+          "title": "SQL and its core constructs"
+        },
+        {
+          "order": 200,
+          "title": "Creating tables and constraints"
+        },
+        {
+          "order": 201,
+          "title": "Primary and foreign keys"
+        },
+        {
+          "order": 202,
+          "title": "SELECT, INSERT, UPDATE, and DELETE"
+        },
+        {
+          "order": 203,
+          "title": "WHERE, ORDER BY, and GROUP BY"
+        },
+        {
+          "order": 204,
+          "title": "JOIN and subqueries"
+        },
+        {
+          "order": 205,
+          "title": "Aggregate functions"
+        },
+        {
+          "order": 206,
+          "title": "Indexes and query optimization"
+        },
+        {
+          "order": 207,
+          "title": "Transactions and ACID"
+        },
+        {
+          "order": 208,
+          "title": "Database normalization"
+        },
+        {
+          "order": 209,
+          "title": "PostgreSQL"
+        },
+        {
+          "order": 210,
+          "title": "PostgreSQL: Data types and schemas"
+        },
+        {
+          "order": 211,
+          "title": "PostgreSQL: Indexes and EXPLAIN"
+        },
+        {
+          "order": 212,
+          "title": "PostgreSQL: Locks and Concurrent Access"
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "title": "JDBC, Hibernate, and Spring Data JPA",
+      "topics": [
+        {
+          "order": 213,
+          "title": "Fundamentals of Java Interaction with Databases"
+        },
+        {
+          "order": 214,
+          "title": "JDBC"
+        },
+        {
+          "order": 215,
+          "title": "Connection and PreparedStatement"
+        },
+        {
+          "order": 216,
+          "title": "ResultSet"
+        },
+        {
+          "order": 217,
+          "title": "JDBC Transactions"
+        },
+        {
+          "order": 218,
+          "title": "Connection Pooling"
+        },
+        {
+          "order": 219,
+          "title": "HikariCP"
+        },
+        {
+          "order": 220,
+          "title": "Fundamentals of ORM"
+        },
+        {
+          "order": 221,
+          "title": "JPA and Jakarta Persistence"
+        },
+        {
+          "order": 222,
+          "title": "Hibernate ORM"
+        },
+        {
+          "order": 223,
+          "title": "Entity and Mapping"
+        },
+        {
+          "order": 224,
+          "title": "Entity Lifecycle"
+        },
+        {
+          "order": 225,
+          "title": "Relationships and Entity Associations"
+        },
+        {
+          "order": 226,
+          "title": "Fetch Types and Loading Strategies"
+        },
+        {
+          "order": 227,
+          "title": "JPQL and HQL"
+        },
+        {
+          "order": 228,
+          "title": "Criteria API"
+        },
+        {
+          "order": 229,
+          "title": "Persistence Context"
+        },
+        {
+          "order": 230,
+          "title": "EntityManager"
+        },
+        {
+          "order": 231,
+          "title": "First- and Second-Level Cache"
+        },
+        {
+          "order": 232,
+          "title": "Spring Data JPA"
+        },
+        {
+          "order": 233,
+          "title": "Repository Interfaces"
+        },
+        {
+          "order": 234,
+          "title": "Derived Query Methods"
+        },
+        {
+          "order": 235,
+          "title": "Pagination and Sorting"
+        },
+        {
+          "order": 236,
+          "title": "Database Migrations"
+        },
+        {
+          "order": 237,
+          "title": "Flyway and Liquibase"
+        },
+        {
+          "order": 238,
+          "title": "N+1 Problem and Query Optimization"
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "title": "HTTP and Backend Development",
+      "topics": [
+        {
+          "order": 239,
+          "title": "Client-Server Architecture"
+        },
+        {
+          "order": 240,
+          "title": "Fundamentals of HTTP"
+        },
+        {
+          "order": 241,
+          "title": "Http methods and status codes"
+        },
+        {
+          "order": 242,
+          "title": "Headers and cookies"
+        },
+        {
+          "order": 243,
+          "title": "Request and response"
+        },
+        {
+          "order": 244,
+          "title": "REST API"
+        },
+        {
+          "order": 245,
+          "title": "RESTful Architecture"
+        },
+        {
+          "order": 246,
+          "title": "JSON and data exchange"
+        },
+        {
+          "order": 247,
+          "title": "API Design"
+        },
+        {
+          "order": 248,
+          "title": "Pagination and filtering"
+        },
+        {
+          "order": 249,
+          "title": "Sorting and searching"
+        },
+        {
+          "order": 250,
+          "title": "API Versioning"
+        },
+        {
+          "order": 251,
+          "title": "Swagger"
+        },
+        {
+          "order": 252,
+          "title": "API error handling"
+        },
+        {
+          "order": 253,
+          "title": "CORS"
+        },
+        {
+          "order": 254,
+          "title": "WebSockets"
+        },
+        {
+          "order": 255,
+          "title": "Server-Sent Events"
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "title": "Spring Framework and Spring Boot",
+      "topics": [
+        {
+          "order": 256,
+          "title": "Spring ecosystem"
+        },
+        {
+          "order": 257,
+          "title": "Spring Framework and its architecture"
+        },
+        {
+          "order": 258,
+          "title": "IoC Container"
+        },
+        {
+          "order": 259,
+          "title": "Dependency Injection"
+        },
+        {
+          "order": 260,
+          "title": "Beans and bean lifecycle"
+        },
+        {
+          "order": 261,
+          "title": "ApplicationContext"
+        },
+        {
+          "order": 262,
+          "title": "Configuration and Java-based configuration"
+        },
+        {
+          "order": 263,
+          "title": "Component Scanning"
+        },
+        {
+          "order": 264,
+          "title": "Stereotype Annotations"
+        },
+        {
+          "order": 265,
+          "title": "Bean Scopes"
+        },
+        {
+          "order": 266,
+          "title": "Spring Boot and its architecture"
+        },
+        {
+          "order": 267,
+          "title": "Creating a Spring Boot application"
+        },
+        {
+          "order": 268,
+          "title": "Spring Initializr"
+        },
+        {
+          "order": 269,
+          "title": "Spring Boot Starters"
+        },
+        {
+          "order": 270,
+          "title": "Auto Configuration"
+        },
+        {
+          "order": 271,
+          "title": "application.properties and application.yml"
+        },
+        {
+          "order": 272,
+          "title": "Profiles and Environment"
+        },
+        {
+          "order": 273,
+          "title": "Configuration Properties"
+        },
+        {
+          "order": 274,
+          "title": "Spring Boot Actuator"
+        },
+        {
+          "order": 275,
+          "title": "Logging and Application Events"
+        },
+        {
+          "order": 276,
+          "title": "Spring Boot 4: Modular Structure and New Features"
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "title": "REST API Development with Spring Boot",
+      "topics": [
+        {
+          "order": 277,
+          "title": "Spring MVC"
+        },
+        {
+          "order": 278,
+          "title": "DispatcherServlet"
+        },
+        {
+          "order": 279,
+          "title": "Controllers and REST Controllers"
+        },
+        {
+          "order": 280,
+          "title": "Request Mapping"
+        },
+        {
+          "order": 281,
+          "title": "Path Variables and Request Parameters"
+        },
+        {
+          "order": 282,
+          "title": "Request Body and Response Body"
+        },
+        {
+          "order": 283,
+          "title": "DTO and Data Transformation"
+        },
+        {
+          "order": 284,
+          "title": "Validation and Jakarta Bean Validation"
+        },
+        {
+          "order": 285,
+          "title": "Exception Handling"
+        },
+        {
+          "order": 286,
+          "title": "Controller Advice"
+        },
+        {
+          "order": 287,
+          "title": "Filters and Interceptors"
+        },
+        {
+          "order": 288,
+          "title": "Middleware Approach in Spring"
+        },
+        {
+          "order": 289,
+          "title": "Dependency Injection in Application Layers"
+        },
+        {
+          "order": 290,
+          "title": "Service Layer"
+        },
+        {
+          "order": 291,
+          "title": "File Handling and Uploads"
+        },
+        {
+          "order": 292,
+          "title": "Pagination and Sorting"
+        },
+        {
+          "order": 293,
+          "title": "Swagger Integration"
+        },
+        {
+          "order": 294,
+          "title": "REST Client and HTTP Interface"
+        },
+        {
+          "order": 295,
+          "title": "WebSocket Integration"
+        },
+        {
+          "order": 296,
+          "title": "Server-Sent Events"
+        },
+        {
+          "order": 297,
+          "title": "Building a Full‑Featured REST API"
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "title": "Security and Authentication",
+      "topics": [
+        {
+          "order": 298,
+          "title": "Fundamentals of Information Security"
+        },
+        {
+          "order": 299,
+          "title": "Spring Security"
+        },
+        {
+          "order": 300,
+          "title": "Security Filter Chain"
+        },
+        {
+          "order": 301,
+          "title": "Authentication and Authorization"
+        },
+        {
+          "order": 302,
+          "title": "Password Encoding"
+        },
+        {
+          "order": 303,
+          "title": "BCrypt and Argon2"
+        },
+        {
+          "order": 304,
+          "title": "JWT and Token Structure"
+        },
+        {
+          "order": 305,
+          "title": "Access and Refresh Tokens"
+        },
+        {
+          "order": 306,
+          "title": "OAuth 2.0"
+        },
+        {
+          "order": 307,
+          "title": "OpenID Connect"
+        },
+        {
+          "order": 308,
+          "title": "Role-Based Access Control"
+        },
+        {
+          "order": 309,
+          "title": "Permissions and Method Security"
+        },
+        {
+          "order": 310,
+          "title": "Session-based Authentication"
+        },
+        {
+          "order": 311,
+          "title": "CSRF and XSS"
+        },
+        {
+          "order": 312,
+          "title": "SQL Injection"
+        },
+        {
+          "order": 313,
+          "title": "CORS and Security Headers"
+        },
+        {
+          "order": 314,
+          "title": "Rate Limiting"
+        },
+        {
+          "order": 315,
+          "title": "Secret and Configuration Protection"
+        },
+        {
+          "order": 316,
+          "title": "HTTPS and TLS"
+        },
+        {
+          "order": 317,
+          "title": "Secure API Development"
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "title": "Testing and Code Quality",
+      "topics": [
+        {
+          "order": 318,
+          "title": "Fundamentals of Software Testing"
+        },
+        {
+          "order": 319,
+          "title": "Unit Testing"
+        },
+        {
+          "order": 320,
+          "title": "Integration Testing"
+        },
+        {
+          "order": 321,
+          "title": "End-to-End Testing"
+        },
+        {
+          "order": 322,
+          "title": "JUnit 6"
+        },
+        {
+          "order": 323,
+          "title": "Assertions and Test Lifecycle"
+        },
+        {
+          "order": 324,
+          "title": "Parameterized Tests"
+        },
+        {
+          "order": 325,
+          "title": "Mockito"
+        },
+        {
+          "order": 326,
+          "title": "Mocking and Stubbing"
+        },
+        {
+          "order": 327,
+          "title": "Spring Boot Test"
+        },
+        {
+          "order": 328,
+          "title": "MockMvc"
+        },
+        {
+          "order": 329,
+          "title": "WebTestClient"
+        },
+        {
+          "order": 330,
+          "title": "Testcontainers"
+        },
+        {
+          "order": 331,
+          "title": "PostgreSQL testing"
+        },
+        {
+          "order": 332,
+          "title": "REST API testing"
+        },
+        {
+          "order": 333,
+          "title": "Test coverage"
+        },
+        {
+          "order": 334,
+          "title": "JaCoCo"
+        },
+        {
+          "order": 335,
+          "title": "Checkstyle and SpotBugs"
+        },
+        {
+          "order": 336,
+          "title": "SonarQube and static analysis"
+        },
+        {
+          "order": 337,
+          "title": "Code quality and code review"
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "title": "Caching, Queues, and Background Tasks",
+      "topics": [
+        {
+          "order": 338,
+          "title": "Caching fundamentals"
+        },
+        {
+          "order": 339,
+          "title": "Spring Cache"
+        },
+        {
+          "order": 340,
+          "title": "Redis"
+        },
+        {
+          "order": 341,
+          "title": "Redis data structures"
+        },
+        {
+          "order": 342,
+          "title": "Query result caching"
+        },
+        {
+          "order": 343,
+          "title": "Cache invalidation"
+        },
+        {
+          "order": 344,
+          "title": "Distributed caching"
+        },
+        {
+          "order": 345,
+          "title": "Message brokers"
+        },
+        {
+          "order": 346,
+          "title": "RabbitMQ"
+        },
+        {
+          "order": 347,
+          "title": "Spring AMQP"
+        },
+        {
+          "order": 348,
+          "title": "Apache Kafka"
+        },
+        {
+          "order": 349,
+          "title": "Kafka producers and consumers"
+        },
+        {
+          "order": 350,
+          "title": "Topics, partitions and consumer groups"
+        },
+        {
+          "order": 351,
+          "title": "Spring for Apache Kafka"
+        },
+        {
+          "order": 352,
+          "title": "Asynchronous message processing"
+        },
+        {
+          "order": 353,
+          "title": "Retry and dead letter queues"
+        },
+        {
+          "order": 354,
+          "title": "Background tasks and scheduling"
+        },
+        {
+          "order": 355,
+          "title": "Event-driven architecture"
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "title": "Docker and Containerization",
+      "topics": [
+        {
+          "order": 356,
+          "title": "Virtualization and containerization fundamentals"
+        },
+        {
+          "order": 357,
+          "title": "Docker architecture"
+        },
+        {
+          "order": 358,
+          "title": "Images and containers"
+        },
+        {
+          "order": 359,
+          "title": "Dockerfile"
+        },
+        {
+          "order": 360,
+          "title": "Docker Compose"
+        },
+        {
+          "order": 361,
+          "title": "Volumes and Networks"
+        },
+        {
+          "order": 362,
+          "title": "Environment Variables in Docker"
+        },
+        {
+          "order": 363,
+          "title": "Multi-stage Builds"
+        },
+        {
+          "order": 364,
+          "title": "Containerization of Java Applications"
+        },
+        {
+          "order": 365,
+          "title": "Containerization of Spring Boot"
+        },
+        {
+          "order": 366,
+          "title": "Containerization of PostgreSQL and Redis"
+        },
+        {
+          "order": 367,
+          "title": "Container Management in Production"
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "title": "Architecture and Design",
+      "topics": [
+        {
+          "order": 368,
+          "title": "Software Design Principles"
+        },
+        {
+          "order": 369,
+          "title": "SOLID"
+        },
+        {
+          "order": 370,
+          "title": "DRY, KISS, and YAGNI"
+        },
+        {
+          "order": 371,
+          "title": "Layered Architecture"
+        },
+        {
+          "order": 372,
+          "title": "Clean Architecture"
+        },
+        {
+          "order": 373,
+          "title": "Domain-Driven Design"
+        },
+        {
+          "order": 374,
+          "title": "Repository Pattern"
+        },
+        {
+          "order": 375,
+          "title": "Unit of Work"
+        },
+        {
+          "order": 376,
+          "title": "Dependency Injection"
+        },
+        {
+          "order": 377,
+          "title": "Service Layer"
+        },
+        {
+          "order": 378,
+          "title": "Modular Monolith"
+        },
+        {
+          "order": 379,
+          "title": "Microservice Architecture"
+        },
+        {
+          "order": 380,
+          "title": "Event-Driven Architecture"
+        },
+        {
+          "order": 381,
+          "title": "API Gateway"
+        },
+        {
+          "order": 382,
+          "title": "Service Discovery"
+        },
+        {
+          "order": 383,
+          "title": "Circuit Breaker"
+        },
+        {
+          "order": 384,
+          "title": "Distributed Transactions and Saga Pattern"
+        },
+        {
+          "order": 385,
+          "title": "Scaling Backend Applications"
+        }
+      ]
+    },
+    {
+      "order": 23,
+      "title": "Production, DevOps, and Performance",
+      "topics": [
+        {
+          "order": 386,
+          "title": "Linux for Backend Developers"
+        },
+        {
+          "order": 387,
+          "title": "Bash and Command Line"
+        },
+        {
+          "order": 388,
+          "title": "Java Process Management"
+        },
+        {
+          "order": 389,
+          "title": "JVM Runtime Configuration"
+        },
+        {
+          "order": 390,
+          "title": "Reverse Proxy and Nginx"
+        },
+        {
+          "order": 391,
+          "title": "Deployment and Hosting"
+        },
+        {
+          "order": 392,
+          "title": "CI/CD Pipelines"
+        },
+        {
+          "order": 393,
+          "title": "GitHub Actions for Java"
+        },
+        {
+          "order": 394,
+          "title": "Application Monitoring"
+        },
+        {
+          "order": 395,
+          "title": "Structured Logging"
+        },
+        {
+          "order": 396,
+          "title": "Metrics and Observability"
+        },
+        {
+          "order": 397,
+          "title": "Micrometer"
+        },
+        {
+          "order": 398,
+          "title": "OpenTelemetry"
+        },
+        {
+          "order": 399,
+          "title": "Spring Boot Actuator in Production"
+        },
+        {
+          "order": 400,
+          "title": "Java Application Profiling"
+        },
+        {
+          "order": 401,
+          "title": "JVM Performance Optimization"
+        },
+        {
+          "order": 402,
+          "title": "Graceful Shutdown"
+        },
+        {
+          "order": 403,
+          "title": "Horizontal and Vertical Scaling"
+        }
+      ]
+    },
+    {
+      "order": 24,
+      "title": "Capstone Projects",
+      "topics": [
+        {
+          "order": 404,
+          "title": "Console Task Management System"
+        },
+        {
+          "order": 405,
+          "title": "CRUD REST API with PostgreSQL"
+        },
+        {
+          "order": 406,
+          "title": "Registration and Authentication System"
+        },
+        {
+          "order": 407,
+          "title": "Online Store with Catalog and Orders"
+        },
+        {
+          "order": 408,
+          "title": "User and Role Management System"
+        },
+        {
+          "order": 409,
+          "title": "Notification System with Redis"
+        },
+        {
+          "order": 410,
+          "title": "Background Task Processing with RabbitMQ"
+        },
+        {
+          "order": 411,
+          "title": "Event-Driven Application with Kafka"
+        },
+        {
+          "order": 412,
+          "title": "Modular Backend on Spring Boot"
+        },
+        {
+          "order": 413,
+          "title": "Production-Ready Backend with Docker, Tests, and CI/CD"
+        }
+      ]
+    }
+  ]
+}
