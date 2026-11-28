@@ -19,7 +19,7 @@ export function PageHeading({
       <div className="max-w-2xl">
         {eyebrow ? <p className="tmw-eyebrow mb-2">{eyebrow}</p> : null}
         <h1 className="text-3xl font-bold tracking-tight text-navy md:text-4xl">{title}</h1>
-        {description ? <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{description}</p> : null}
+        {description ? <p className="mt-3 text-subhead leading-relaxed text-muted md:text-base">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </header>
@@ -41,7 +41,7 @@ export function SectionHeading({
     <div className={cn('max-w-2xl', className)}>
       {eyebrow ? <p className="tmw-eyebrow mb-3">{eyebrow}</p> : null}
       <h2 className="text-2xl font-bold tracking-tight text-navy md:text-3xl">{title}</h2>
-      {description ? <p className="mt-3 text-[15px] leading-relaxed text-muted md:text-base">{description}</p> : null}
+      {description ? <p className="mt-3 text-subhead leading-relaxed text-muted md:text-base">{description}</p> : null}
     </div>
   );
 }

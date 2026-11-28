@@ -26,7 +26,7 @@ export function Providers({ children }: { children: ReactNode }) {
               classNames: {
                 toast: '!rounded-tight !border-line-strong !bg-paper !text-ink',
                 title: '!text-sm !font-semibold',
-                description: '!text-[13px] !text-muted',
+                description: '!text-caption !text-muted',
               },
             }}
           />

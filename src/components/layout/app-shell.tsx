@@ -98,7 +98,7 @@ function NavList({ collapsed, onNavigate, showAdmin }: { collapsed: boolean; onN
                       cn(
                         'flex items-center gap-3 rounded-tight px-3 py-2.5 text-sm font-semibold transition-colors',
                         collapsed ? 'justify-center' : '',
-                        isActive ? 'bg-navy text-cream' : 'text-muted hover:bg-navy-soft hover:text-navy',
+                        isActive ? 'bg-navy text-on-navy' : 'text-muted hover:bg-navy-soft hover:text-navy',
                       )
                     }
                   >
@@ -245,9 +245,9 @@ export function AppShell() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-72">
-                <div className="px-2.5 py-2 text-[13px] font-bold text-navy">{t('shell.tips.title')}</div>
+                <div className="px-2.5 py-2 text-caption font-bold text-navy">{t('shell.tips.title')}</div>
                 <DropdownMenuSeparator />
-                <p className="px-2.5 py-2 text-[13px] leading-relaxed text-muted">{t('shell.tips.note')}</p>
+                <p className="px-2.5 py-2 text-caption leading-relaxed text-muted">{t('shell.tips.note')}</p>
                 <DropdownMenuItem asChild>
                   <Link to="/app/paths">{t('nav.paths')}</Link>
                 </DropdownMenuItem>
@@ -262,16 +262,16 @@ export function AppShell() {
                   type="button"
                   aria-label={t('shell.accountMenu')}
                   title={t('shell.accountMenu')}
-                  className="flex items-center gap-2 rounded-tight border border-line bg-paper px-2 py-1.5 text-[13px] font-bold text-navy hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                  className="flex items-center gap-2 rounded-tight border border-line bg-paper px-2 py-1.5 text-caption font-bold text-navy hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-tight bg-navy text-[13px] text-cream">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-tight bg-navy text-caption text-on-navy">
                     {user ? initials(user.firstName, user.lastName) : t('common.initialsFallback')}
                   </span>
                   <span className="hidden max-w-28 truncate sm:inline">{user?.firstName ?? t('common.anonymous')}</span>
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <div className="px-2.5 py-2 text-[13px] text-muted">{user?.email}</div>
+                <div className="px-2.5 py-2 text-caption text-muted">{user?.email}</div>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild><Link to="/app/profile">{t('nav.profile')}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/app/settings">{t('nav.settings')}</Link></DropdownMenuItem>

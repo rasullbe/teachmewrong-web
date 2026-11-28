@@ -104,6 +104,7 @@ export function DashboardPage() {
   const me = boardIndex >= 0 ? board[boardIndex] : undefined;
   const rank = boardIndex >= 0 ? boardIndex + 1 : null;
   const moduleCount = track?.Modules?.length ?? 0;
+  const moduleTitle = track?.Modules?.[0]?.Title ?? path.Modules[0]?.Title ?? path.Name;
 
   return (
     <div className="space-y-8">
@@ -114,117 +115,134 @@ export function DashboardPage() {
         actions={<Badge tone="navy">{t('api.state.live')}</Badge>}
       />
 
-      <section className="grid gap-0 border border-line bg-paper lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.9fr)]">
+      <section className="tmw-panel grid gap-0 border border-line bg-paper lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.85fr)]">
         <div className="p-6 md:p-8">
           <p className="tmw-eyebrow">{t('dash.overview.title')}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             <Badge tone="navy">{path.ProgrammingLanguage}</Badge>
-            <span className="text-[13px] text-subtle">· {path.LanguageVersion}</span>
+            <span className="text-caption font-semibold text-muted">· {path.LanguageVersion}</span>
           </div>
           <h2 className="mt-5 max-w-2xl text-xl font-bold leading-snug tracking-tight text-navy md:text-2xl">
             {nextTopic?.Title ?? path.Name}
           </h2>
-          <p className="mt-2 text-[13px] text-muted">
-            {t('dash.currentModule')}: {track?.Modules?.[0]?.Title ?? path.Modules[0]?.Title ?? path.Name}
+          <p className="mt-2 text-caption leading-relaxed text-muted">
+            {t('dash.currentModule')}: {moduleTitle}
           </p>
-          <div className="mt-7 max-w-xl">
-            <div className="flex items-center justify-between text-[13px] font-semibold">
+          <div className="mt-6 max-w-xl">
+            <div className="flex items-center justify-between gap-4 text-caption font-bold">
               <span>{t('dash.overallProgress')}</span>
               <span className="tabular-nums text-navy">{percent}%</span>
             </div>
-            <ProgressBar value={percent} label={t('dash.overallProgress')} className="mt-2" />
+            <ProgressBar value={percent} label={t('dash.overallProgress')} className="mt-2 h-2" />
           </div>
-          {nextTopic ? (
-            <Button asChild className="mt-7">
-              <Link to={`/app/learn/${path.Id}/${nextTopic.Order}`}>
-                {t('dash.continue')} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          ) : null}
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {nextTopic ? (
+              <Button asChild className="font-bold">
+                <Link to={`/app/learn/${path.Id}/${nextTopic.Order}`}>
+                  {t('dash.continue')} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            ) : null}
+            <span className="text-caption font-semibold text-muted">
+              {t('dash.topicsCompleted')}: {topicsDone} / {totalTopics}
+            </span>
+          </div>
         </div>
-        <div className="border-t border-line bg-navy p-6 text-cream lg:border-l lg:border-t-0 md:p-8">
+        <div className="border-t border-line bg-navy p-6 text-on-navy lg:border-l lg:border-t-0 md:p-8">
           <div className="flex items-center justify-between">
-            <p className="tmw-eyebrow text-cream/85">{t('dash.gamification.title')}</p>
-            <Trophy className="h-4 w-4 text-cream/80" />
+            <p className="tmw-eyebrow text-on-navy-muted">{t('dash.gamification.title')}</p>
+            <Trophy className="h-4 w-4 text-on-navy-muted" aria-hidden="true" />
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-6">
+          <div className="mt-6 grid grid-cols-2 gap-5">
             <Stat
+              tone="inverse"
               label={t('gamif.xp')}
               value={me ? formatNumber(me.TotalExperience, locale) : t('common.none')}
               hint={t('gamif.xpNote')}
             />
-            <Stat label={t('gamif.topicsDone')} value={formatNumber(topicsDone, locale)} hint={`${percent}%`} />
+            <Stat
+              tone="inverse"
+              label={t('dash.rank')}
+              value={rank === null ? t('common.none') : `#${rank}`}
+              hint={`${t('dash.topicsCompleted')}: ${topicsDone} / ${totalTopics}`}
+            />
           </div>
-          <div className="mt-7 border-t border-cream/20 pt-5">
-            <div className="flex items-center justify-between text-[13px]">
-              <span className="text-cream/80">{t('dash.rank')}</span>
-              <Link to="/app/leaderboard" className="font-bold text-cream underline underline-offset-4">
-                {rank === null ? t('common.none') : `#${rank}`}
-              </Link>
-            </div>
-            <p className="mt-3 text-[13px] leading-relaxed text-cream/80">{t('gamif.xpNote')}</p>
+          <div className="mt-7 border-t border-on-navy/20 pt-5">
+            <p className="text-caption leading-relaxed text-on-navy-muted">{t('gamif.xpNote')}</p>
+            <Link
+              to="/app/leaderboard"
+              className="mt-3 inline-flex items-center gap-2 text-caption font-bold text-on-navy underline underline-offset-4"
+            >
+              {t('gamif.leaderboard')} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Panel className="lg:col-span-2">
-          <PanelHeader title={t('dash.progress.title')} action={<Link to="/app/paths" className="text-[13px] font-bold text-navy">{t('common.viewAll')}</Link>} />
+      <Panel>
+        <PanelHeader
+          title={t('dash.progress.title')}
+          action={<Link to="/app/paths" className="text-caption font-bold text-navy">{t('common.viewAll')}</Link>}
+        />
+        {nextTopic ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-navy-soft/40 px-5 py-4">
+            <div className="min-w-0">
+              <p className="tmw-eyebrow">{t('dash.upcoming')}</p>
+              <p className="mt-1 truncate text-sm font-bold text-navy">{nextTopic.Title}</p>
+            </div>
+            <Link
+              to={`/app/learn/${path.Id}/${nextTopic.Order}`}
+              className="inline-flex items-center gap-2 text-caption font-bold text-navy underline underline-offset-4"
+            >
+              {t('paths.openTopic')} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        ) : null}
+        {!track ? (
+          <div className="p-5">
+            <EmptyState compact title={t('api.state.unavailable')} message={t('state.empty.message')} />
+          </div>
+        ) : (track.Modules ?? []).length > 0 ? (
           <div className="divide-y divide-line">
-            {!track ? (
-              <EmptyState title={t('api.state.unavailable')} message={t('state.empty.message')} />
-            ) : (track.Modules ?? []).length > 0 ? (
-              (track.Modules ?? []).map((item) => {
-                const items = item.Topics ?? [];
-                const done = items.filter((topic) => masteredIds.has(topic.TopicId)).length;
-                const itemPercent = items.length === 0 ? 0 : Math.round((done / items.length) * 100);
-                return (
-                  <div key={item.CourseModuleId} className="grid gap-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_120px] sm:items-center">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink">{item.Title}</p>
-                      <p className="mt-1 text-[13px] text-muted">{items.length} {t('common.topics')}</p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <ProgressBar value={itemPercent} label={item.Title} className="flex-1" tone={itemPercent === 100 ? 'success' : 'navy'} />
-                      <span className="w-9 text-right text-[13px] font-bold tabular-nums text-navy">{itemPercent}%</span>
-                    </div>
+            {(track.Modules ?? []).map((item) => {
+              const items = item.Topics ?? [];
+              const done = items.filter((topic) => masteredIds.has(topic.TopicId)).length;
+              const itemPercent = items.length === 0 ? 0 : Math.round((done / items.length) * 100);
+              return (
+                <div key={item.CourseModuleId} className="grid gap-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(180px,220px)] sm:items-center">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-ink">{item.Title}</p>
+                    <p className="mt-1 text-caption text-muted">{items.length} {t('common.topics')}</p>
                   </div>
-                );
-              })
-            ) : (
-              <EmptyState title={t('paths.emptyPath')} message={t('state.empty.message')} />
-            )}
+                  <div className="flex items-center gap-3">
+                    <ProgressBar value={itemPercent} label={item.Title} className="flex-1" tone={itemPercent === 100 ? 'success' : 'navy'} />
+                    <span className="w-9 text-right text-caption font-bold tabular-nums text-navy">{itemPercent}%</span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-          <div className="flex items-center justify-between border-t border-line px-5 py-4 text-[13px] text-muted">
-            <span>{t('dash.modulesCompleted')}: {modulesCompleted} / {moduleCount}</span>
-            <span>{t('dash.topicsCompleted')}: {topicsDone} / {totalTopics}</span>
+        ) : (
+          <div className="p-5">
+            <EmptyState compact title={t('paths.emptyPath')} message={t('state.empty.message')} />
           </div>
-        </Panel>
-
-        <Panel>
-          <PanelHeader title={t('dash.recommendations.title')} />
-          <div className="space-y-4 p-5">
-            <p className="text-sm leading-relaxed text-ink">{nextTopic?.Title ?? t('state.empty.message')}</p>
-            {nextTopic ? (
-              <Link
-                to={`/app/learn/${path.Id}/${nextTopic.Order}`}
-                className="inline-flex items-center gap-2 text-[13px] font-bold text-navy underline underline-offset-4"
-              >
-                {t('paths.openTopic')} <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            ) : null}
-          </div>
-        </Panel>
-      </div>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4 text-caption text-muted">
+          <span>{t('dash.modulesCompleted')}: {modulesCompleted} / {moduleCount}</span>
+          <span>{t('dash.topicsCompleted')}: {topicsDone} / {totalTopics}</span>
+        </div>
+      </Panel>
 
       <Panel>
-        <PanelHeader title={t('gamif.leaderboard')} action={<Link to="/app/leaderboard" className="text-[13px] font-bold text-navy">{t('common.viewAll')}</Link>} />
+        <PanelHeader title={t('gamif.leaderboard')} action={<Link to="/app/leaderboard" className="text-caption font-bold text-navy">{t('common.viewAll')}</Link>} />
         {board.length === 0 ? (
-          <EmptyState title={t('gamif.leaderboard')} message={t('state.empty.message')} />
+          <div className="p-5">
+            <EmptyState compact title={t('gamif.leaderboard')} message={t('state.empty.message')} />
+          </div>
         ) : (
           <ul className="divide-y divide-line">
             {board.slice(0, 5).map((entry, index) => (
-              <li key={entry.UserId} className="flex items-center gap-3 px-5 py-3 text-[13px]">
+              <li key={entry.UserId} className="flex items-center gap-3 px-5 py-3 text-caption">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-tight bg-navy-soft font-bold tabular-nums text-navy">
                   {index + 1}
                 </span>

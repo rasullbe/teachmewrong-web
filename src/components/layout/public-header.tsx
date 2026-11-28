@@ -29,7 +29,7 @@ export function PublicHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-[13px] font-semibold text-muted transition-colors hover:text-navy"
+              className="text-caption font-semibold text-muted transition-colors hover:text-navy"
             >
               {t(item.label)}
             </a>
@@ -41,7 +41,7 @@ export function PublicHeader() {
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link to="/auth/sign-in">{t('nav.signIn')}</Link>
           </Button>
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="hidden sm:inline-flex">
             <Link to="/auth/sign-up">{t('nav.startLearning')}</Link>
           </Button>
           <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -64,6 +64,9 @@ export function PublicHeader() {
                 ))}
                 <Link to="/auth/sign-in" onClick={() => setMobileOpen(false)} className="py-3 text-sm font-semibold text-ink">
                   {t('nav.signIn')}
+                </Link>
+                <Link to="/auth/sign-up" onClick={() => setMobileOpen(false)} className="py-3 text-sm font-bold text-navy">
+                  {t('nav.startLearning')}
                 </Link>
               </nav>
             </DialogContent>

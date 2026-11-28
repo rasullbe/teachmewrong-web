@@ -1,13 +1,14 @@
 import { AlertTriangle, Inbox, LoaderCircle, RotateCw } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useI18n } from '@/i18n';
+import { cn } from '@/lib/utils';
 import { Button } from './button';
 import { Panel } from './surfaces';
 
 export function LoadingState({ label }: { label?: ReactNode }) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center justify-center gap-3 px-6 py-16 text-sm text-muted" role="status">
+    <div className="flex items-center justify-center gap-3 px-6 py-10 text-sm text-muted" role="status">
       <LoaderCircle className="h-4 w-4 animate-spin text-navy" aria-hidden="true" />
       {label ?? t('common.loading')}
     </div>
@@ -37,14 +38,16 @@ export function EmptyState({
   title,
   message,
   action,
+  compact = false,
 }: {
   title?: ReactNode;
   message?: ReactNode;
   action?: ReactNode;
+  compact?: boolean;
 }) {
   const { t } = useI18n();
   return (
-    <Panel className="flex flex-col items-start gap-3 p-8">
+    <Panel className={cn('flex flex-col items-start gap-3', compact ? 'p-5' : 'p-8')}>
       <Inbox className="h-5 w-5 text-muted" aria-hidden="true" />
       <div>
         <h3 className="text-sm font-bold">{title ?? t('state.empty.title')}</h3>

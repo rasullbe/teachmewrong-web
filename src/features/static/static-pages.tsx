@@ -44,8 +44,8 @@ export function DocsPage() {
           <PanelHeader title={t('docs.api')} action={<ServerCog className="h-4 w-4 text-navy" />} />
           <div className="space-y-4 p-5 text-sm leading-relaxed text-muted">
             <p>{t('docs.apiBody')}</p>
-            <pre className="tmw-code-block overflow-x-auto border-l-2 border-navy bg-navy-soft/60 p-3 text-[13px] text-navy"><code>{swaggerUrl}</code></pre>
-            <p className="text-[13px] font-medium text-muted">{t('docs.apiNote')}</p>
+            <pre className="tmw-code-block overflow-x-auto border-l-2 border-navy bg-navy-soft/60 p-3 text-caption text-navy"><code>{swaggerUrl}</code></pre>
+            <p className="text-caption font-medium text-muted">{t('docs.apiNote')}</p>
           </div>
         </Panel>
         <Panel>
@@ -77,7 +77,7 @@ export function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
         <h1 className="tmw-display mt-4 text-4xl text-navy md:text-5xl">{title}</h1>
         <Panel className="mt-10 p-6">
           <p className="text-sm leading-relaxed text-muted">{body}</p>
-          <p className="mt-5 border-l-2 border-warning bg-warning-soft/40 px-3 py-2 text-[13px] leading-relaxed text-warning">
+          <p className="mt-5 border-l-2 border-warning bg-warning-soft/40 px-3 py-2 text-caption leading-relaxed text-warning">
             {t('legal.placeholder')}
           </p>
         </Panel>

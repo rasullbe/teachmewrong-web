@@ -8,15 +8,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-navy text-cream shadow-sm hover:bg-navy-deep hover:shadow-md',
-        secondary: 'bg-navy-soft text-navy hover:bg-[color-mix(in_srgb,var(--tmw-navy-soft)_78%,var(--tmw-navy))] hover:text-white',
+        primary: 'bg-navy font-bold text-on-navy shadow-sm hover:bg-navy-deep hover:text-on-navy hover:shadow-md',
+        secondary: 'bg-navy-soft text-navy hover:bg-[color-mix(in_srgb,var(--tmw-navy-soft)_82%,var(--tmw-navy))] hover:text-navy',
         outline: 'border border-line-strong bg-surface/60 text-navy hover:border-navy/40 hover:bg-navy-soft/70',
         ghost: 'bg-transparent text-ink hover:bg-navy-soft/80 hover:text-navy',
         danger: 'bg-danger text-white shadow-sm hover:bg-[color-mix(in_srgb,var(--tmw-danger)_85%,black)] hover:shadow-md',
         link: 'bg-transparent p-0 text-navy underline decoration-navy/40 underline-offset-4 hover:decoration-navy',
       },
       size: {
-        sm: 'h-8 px-3 text-[13px]',
+        sm: 'h-8 px-3 text-caption',
         md: 'h-10 px-4 text-sm',
         lg: 'h-12 px-5 text-sm',
         icon: 'h-10 w-10',

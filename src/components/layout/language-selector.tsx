@@ -17,7 +17,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
         <Button
           variant="ghost"
           size={compact ? 'sm' : 'md'}
-          className="px-2 text-[13px] font-bold uppercase tracking-wider"
+          className="px-2 text-caption font-bold uppercase tracking-wider"
           aria-label={t('common.language')}
         >
           <Languages className="h-4 w-4" aria-hidden="true" />

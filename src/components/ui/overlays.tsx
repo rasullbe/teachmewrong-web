@@ -148,7 +148,7 @@ export function TooltipContent({ children }: { children: ReactNode }) {
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         sideOffset={6}
-        className="z-50 rounded-tight bg-navy px-2.5 py-1.5 text-[13px] text-cream shadow-md"
+        className="z-50 rounded-tight bg-navy px-2.5 py-1.5 text-caption text-on-navy shadow-md"
       >
         {children}
         <TooltipPrimitive.Arrow className="fill-navy" />

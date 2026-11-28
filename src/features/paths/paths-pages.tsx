@@ -90,26 +90,26 @@ export function PathsPage() {
           if (!path) return null;
           const topics = countTopics(path);
           return (
-            <Link key={direction.id} to={`/app/paths/${direction.id}`} className="tmw-lift group border border-line bg-paper p-5 hover:bg-white">
+            <Link key={direction.id} to={`/app/paths/${direction.id}`} className="tmw-lift group border border-line bg-paper p-5 hover:bg-surface">
               <div className="flex items-start justify-between gap-4">
                 <span className="h-8 w-1" style={{ background: direction.accent }} aria-hidden="true" />
-                <span className="text-[13px] font-bold tabular-nums text-subtle">{path.languageVersion}</span>
+                <span className="text-caption font-bold tabular-nums text-subtle">{path.languageVersion}</span>
               </div>
               <h2 className="mt-4 text-base font-bold text-navy">{t(direction.translationKey)}</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{t(direction.descriptionKey)}</p>
-              <div className="mt-6 flex items-center justify-between text-[13px] font-semibold text-muted">
+              <p className="mt-2 text-caption leading-relaxed text-muted">{t(direction.descriptionKey)}</p>
+              <div className="mt-6 flex items-center justify-between text-caption font-semibold text-muted">
                 <span>{path.modules.length} {t('common.modules')}</span>
                 <span>{topics} {t('common.topics')}</span>
               </div>
               <ProgressBar value={pathProgressCounts(path, completedStages).topicsDone} max={topics} className="mt-2" />
-              <span className="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-navy transition-transform group-hover:translate-x-0.5">
+              <span className="mt-5 inline-flex items-center gap-2 text-caption font-bold text-navy transition-transform group-hover:translate-x-0.5">
                 {t('paths.roadmap')} <ChevronRight className="h-3.5 w-3.5" />
               </span>
             </Link>
           );
         })}
       </div>
-      <p className="max-w-3xl text-[13px] leading-relaxed text-subtle">{t('paths.sourceNote')}</p>
+      <p className="max-w-3xl text-caption leading-relaxed text-subtle">{t('paths.sourceNote')}</p>
     </div>
   );
 }
@@ -171,7 +171,7 @@ export function PathDetailPage() {
             <p className="tmw-eyebrow">{t('dash.overallProgress')}</p>
             <div className="mt-3 flex items-end gap-3">
               <span className="text-3xl font-bold tracking-tight text-navy">{progress}%</span>
-              <span className="pb-1 text-[13px] text-muted">{counts.topicsDone} / {topicCount} {t('common.topics')}</span>
+              <span className="pb-1 text-caption text-muted">{counts.topicsDone} / {topicCount} {t('common.topics')}</span>
             </div>
             <ProgressBar value={progress} className="mt-4 max-w-2xl" label={t('dash.overallProgress')} />
           </div>
@@ -184,7 +184,7 @@ export function PathDetailPage() {
       <div>
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="text-lg font-bold tracking-tight text-navy">{t('paths.roadmap')}</h2>
-          <span className="text-[13px] text-muted">{path.modules.length} {t('common.modules')}</span>
+          <span className="text-caption text-muted">{path.modules.length} {t('common.modules')}</span>
         </div>
         <div className="space-y-5">
           {path.modules.map((module) => {
@@ -194,15 +194,15 @@ export function PathDetailPage() {
               <Panel key={module.order}>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-tight bg-navy-soft text-[13px] font-bold text-navy">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-tight bg-navy-soft text-caption font-bold text-navy">
                       {String(module.order).padStart(2, '0')}
                     </span>
                     <div>
                       <h3 className="break-words text-sm font-bold text-navy" title={moduleTitle.title}>{moduleTitle.title}</h3>
-                      {moduleTitle.isSourceLanguage ? <p className="text-[13px] text-subtle">{path.contentLanguage.toUpperCase()} · {t('paths.sourceTitle')}</p> : null}
+                      {moduleTitle.isSourceLanguage ? <p className="text-caption text-subtle">{path.contentLanguage.toUpperCase()} · {t('paths.sourceTitle')}</p> : null}
                     </div>
                   </div>
-                  <span className="text-[13px] text-muted">{completedCount} / {module.topics.length} {t('common.topics')}</span>
+                  <span className="text-caption text-muted">{completedCount} / {module.topics.length} {t('common.topics')}</span>
                 </div>
                 <ol className="relative divide-y divide-line">
                   {module.topics.map((topic, index) => {
@@ -216,7 +216,7 @@ export function PathDetailPage() {
                           current ? 'bg-navy-soft/45' : '',
                         )}
                       >
-                        <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-paper text-[13px] font-bold tabular-nums text-navy">
+                        <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-paper text-caption font-bold tabular-nums text-navy">
                           {done ? <Check className="h-4 w-4 text-success" /> : topic.order}
                           {index < module.topics.length - 1 ? (
                             <span className="absolute -bottom-5 left-1/2 h-5 w-px -translate-x-1/2 bg-line" aria-hidden="true" />
@@ -224,13 +224,13 @@ export function PathDetailPage() {
                         </span>
                         <div className="min-w-0">
                           <p className="break-words text-sm font-semibold text-ink" title={resolved.title}>{resolved.title}</p>
-                          <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-caption text-muted">
                             <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" />45 {t('common.minutes')}</span>
                             {current ? <Badge tone="navy">{t('paths.current')}</Badge> : null}
                             {resolved.isSourceLanguage ? <span className="text-subtle">{path.contentLanguage.toUpperCase()} · {t('paths.sourceTitle')}</span> : null}
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-navy">
+                        <span className="inline-flex items-center gap-1.5 text-caption font-bold text-navy">
                           <PlayCircle className="h-4 w-4" /> {done ? t('common.retry') : t('paths.openTopic')}
                         </span>
                       </div>
@@ -250,7 +250,7 @@ export function PathDetailPage() {
           })}
         </div>
       </div>
-      <p className="max-w-3xl text-[13px] leading-relaxed text-subtle">{t('paths.sourceNote')}</p>
+      <p className="max-w-3xl text-caption leading-relaxed text-subtle">{t('paths.sourceNote')}</p>
     </div>
   );
 }

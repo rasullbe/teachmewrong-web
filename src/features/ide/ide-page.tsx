@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/overla
 import { useI18n, type TranslationKey } from '@/i18n';
 import { apiErrorMessage } from '@/lib/api/errors';
 import { codeExecutionApi } from '@/lib/api/services';
+import { cn } from '@/lib/utils';
 import { starterCode } from '@/mocks/lessonContent';
 import { findDirection, findPath, flattenTopics, resolveTopicTitle } from '@/mocks/roadmaps';
 import { useLearningStore } from '@/store/learning';
@@ -185,7 +186,7 @@ export function IdePage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
           <div className="flex items-center gap-2">
             <Code2 className="h-4 w-4 text-navy" />
-            <span className="text-[13px] font-bold text-navy">{fileName(language)}</span>
+            <span className="text-caption font-bold text-navy">{fileName(language)}</span>
             <Badge tone="navy">{direction.version}</Badge>
             {languageInfo && !runnerAvailable ? (
               <Badge tone="warning">{languageInfo.UnavailableReason ?? t('api.state.unavailable')}</Badge>
@@ -193,13 +194,13 @@ export function IdePage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {result ? (
-              <span className="text-[12px] text-muted">
+              <span className="text-caption text-muted">
                 {t('ide.runner')}: {result.Runner || '-'} · {t('ide.duration')}: {result.DurationMs} ms
               </span>
             ) : null}
             {confirmReset ? (
               <div className="flex flex-wrap items-center gap-2 border border-line px-2 py-1">
-                <span className="text-[13px] font-bold text-navy">{t('ide.reset')}</span>
+                <span className="text-caption font-bold text-navy">{t('ide.reset')}</span>
                 <Button variant="secondary" size="sm" onClick={resetCode}>{t('common.confirm')}</Button>
                 <Button variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>{t('common.cancel')}</Button>
               </div>
@@ -222,7 +223,7 @@ export function IdePage() {
             </Button>
           </div>
         </div>
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 border-b border-line lg:border-b-0 lg:border-r">
             <Suspense fallback={<LoadingState />}>
               <MonacoEditor value={code} language={language} onChange={setCode} />
@@ -243,31 +244,31 @@ export function IdePage() {
                     value={stdin}
                     onChange={(event) => setStdin(event.target.value)}
                     placeholder={t('ide.stdinPlaceholder')}
-                    className="tmw-code-block font-mono text-[12px]"
+                    className="tmw-code-block font-mono text-caption"
                   />
                 </Field>
-                <div className="tmw-code-block min-h-48 rounded-tight bg-navy-deep p-3 text-cream">
+                <div className={cn('tmw-code-block rounded-tight bg-navy-deep p-3 text-on-navy', result && 'min-h-32')}>
                   {result ? (
                     result.Stdout ? (
-                      <pre className="whitespace-pre-wrap break-words font-mono text-[12px]">{result.Stdout}</pre>
+                      <pre className="whitespace-pre-wrap break-words font-mono text-caption">{result.Stdout}</pre>
                     ) : (
-                      <p className="text-cream/70">{t('ide.noOutput')}</p>
+                      <p className="text-on-navy-muted">{t('ide.noOutput')}</p>
                     )
                   ) : (
-                    <p className="text-cream/70">{t('ide.noOutput')}</p>
+                    <p className="text-on-navy-muted">{t('ide.noOutput')}</p>
                   )}
                 </div>
               </TabsContent>
               <TabsContent value="problems" className="p-4">
                 {problems.length === 0 ? (
-                  <div className="flex items-start gap-2 border-l-2 border-success bg-success-soft/40 p-3 text-[13px] leading-relaxed text-muted">
+                  <div className="flex items-start gap-2 border-l-2 border-success bg-success-soft/40 p-3 text-caption leading-relaxed text-muted">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-success" />
                     <span>{t('ide.noProblems')}</span>
                   </div>
                 ) : (
                   <div className="space-y-2">
                     {problems.map((problem, index) => (
-                      <pre key={index} className="tmw-code-block whitespace-pre-wrap break-words rounded-tight bg-danger-soft/40 p-3 font-mono text-[12px] text-danger">
+                      <pre key={index} className="tmw-code-block whitespace-pre-wrap break-words rounded-tight bg-danger-soft/40 p-3 font-mono text-caption text-danger">
                         {problem}
                       </pre>
                     ))}
@@ -275,7 +276,7 @@ export function IdePage() {
                 )}
               </TabsContent>
               <TabsContent value="tests" className="space-y-3 p-4">
-                <p className="text-[13px] leading-relaxed text-muted">{t('ide.testsNote')}</p>
+                <p className="text-caption leading-relaxed text-muted">{t('ide.testsNote')}</p>
                 <Field label={t('ide.expectedOutput')} htmlFor="expected-output">
                   <Textarea
                     id="expected-output"
@@ -285,7 +286,7 @@ export function IdePage() {
                       setExpectedOutput(event.target.value);
                       setTestResult(null);
                     }}
-                    className="tmw-code-block font-mono text-[12px]"
+                    className="tmw-code-block font-mono text-caption"
                   />
                 </Field>
                 <Button
@@ -297,7 +298,7 @@ export function IdePage() {
                   {t('ide.checkOutput')}
                 </Button>
                 {testResult ? (
-                  <p className={`text-[13px] font-bold ${testResult === 'passed' ? 'text-success' : 'text-danger'}`}>
+                  <p className={`text-caption font-bold ${testResult === 'passed' ? 'text-success' : 'text-danger'}`}>
                     {t(testResult === 'passed' ? 'ide.testPassed' : 'ide.testFailed')}
                   </p>
                 ) : null}

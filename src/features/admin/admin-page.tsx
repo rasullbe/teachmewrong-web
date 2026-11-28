@@ -183,7 +183,7 @@ export function AdminPage() {
         description={t('admin.subtitle')}
         actions={<Badge tone="navy">{t('api.state.live')}</Badge>}
       />
-      <p className="flex items-start gap-3 border-l-2 border-line bg-paper px-4 py-3 text-[13px] leading-relaxed text-muted">
+      <p className="flex items-start gap-3 border-l-2 border-line bg-paper px-4 py-3 text-caption leading-relaxed text-muted">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy" />
         {t('admin.publishNote')}
       </p>
@@ -208,21 +208,21 @@ export function AdminPage() {
                 <PanelHeader title={t('admin.submitted')} />
                 <div className="p-5">
                   <p className="text-2xl font-bold text-navy">{formatNumber(analytics.TotalProjectsSubmitted, locale)}</p>
-                  <p className="mt-2 text-[13px] text-muted">{analytics.ProjectPassRatePercentage}% · {t('status.approved')}</p>
+                  <p className="mt-2 text-caption text-muted">{analytics.ProjectPassRatePercentage}% · {t('status.approved')}</p>
                 </div>
               </Panel>
               <Panel>
                 <PanelHeader title={t('admin.aiOperations')} />
                 <div className="p-5">
                   <p className="text-2xl font-bold text-navy">{formatNumber(analytics.TotalAiOperations, locale)}</p>
-                  <p className="mt-2 text-[13px] text-muted">{t('admin.avgScore')}: {analytics.AverageExerciseScore}</p>
+                  <p className="mt-2 text-caption text-muted">{t('admin.avgScore')}: {analytics.AverageExerciseScore}</p>
                 </div>
               </Panel>
             </div>
           </TabsContent>
 
           <TabsContent value="users" className="space-y-4 p-5">
-            <p className="flex items-start gap-3 border-l-2 border-line bg-paper px-4 py-3 text-[13px] leading-relaxed text-muted">
+            <p className="flex items-start gap-3 border-l-2 border-line bg-paper px-4 py-3 text-caption leading-relaxed text-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy" />
               {t('admin.usersNote')}
             </p>
@@ -230,8 +230,8 @@ export function AdminPage() {
               <EmptyState title={t('admin.users')} message={t('state.empty.message')} />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-[13px]">
-                  <thead className="border-b border-line text-[13px] uppercase tracking-wide text-subtle">
+                <table className="w-full min-w-[640px] text-left text-caption">
+                  <thead className="border-b border-line text-caption uppercase tracking-wide text-subtle">
                     <tr>
                       <th className="py-3 font-bold">{t('profile.displayName')}</th>
                       <th className="py-3 font-bold">{t('profile.email')}</th>
@@ -268,8 +268,8 @@ export function AdminPage() {
           </TabsContent>
 
           <TabsContent value="tracks" className="space-y-4 overflow-x-auto p-5">
-            <table className="w-full min-w-[760px] text-left text-[13px]">
-              <thead className="border-b border-line text-[13px] uppercase tracking-wide text-subtle">
+            <table className="w-full min-w-[760px] text-left text-caption">
+              <thead className="border-b border-line text-caption uppercase tracking-wide text-subtle">
                 <tr>
                   <th className="py-3 font-bold">{t('admin.tracks')}</th>
                   <th className="py-3 font-bold">{t('common.language')}</th>
@@ -314,11 +314,11 @@ export function AdminPage() {
                 })}
               </tbody>
             </table>
-            <p className="text-[13px] leading-relaxed text-muted">{t('admin.readOnly')}</p>
+            <p className="text-caption leading-relaxed text-muted">{t('admin.readOnly')}</p>
           </TabsContent>
 
           <TabsContent value="analytics" className="space-y-6 p-5">
-            <div className="h-72 border border-line bg-paper p-4">
+            <div className="h-64 border border-line bg-paper p-4">
               <p className="tmw-eyebrow mb-4">{t('admin.analytics')}</p>
               <ResponsiveContainer width="100%" height="90%">
                 <BarChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: -20 }}>
@@ -331,8 +331,8 @@ export function AdminPage() {
               </ResponsiveContainer>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] text-left text-[13px]">
-                <thead className="border-b border-line text-[13px] uppercase tracking-wide text-subtle">
+              <table className="w-full min-w-[520px] text-left text-caption">
+                <thead className="border-b border-line text-caption uppercase tracking-wide text-subtle">
                   <tr>
                     <th className="py-3 font-bold">{t('admin.tracks')}</th>
                     <th className="py-3 text-right font-bold">{t('gamif.learner')}</th>
@@ -380,9 +380,9 @@ export function AdminPage() {
                         {t('admin.promptVersion')} {prompt.Version}
                       </Badge>
                     </div>
-                    <p className="mt-3 text-[13px] leading-relaxed text-muted">{prompt.Instructions}</p>
+                    <p className="mt-3 text-caption leading-relaxed text-muted">{prompt.Instructions}</p>
                     {prompt.ChangeSummary ? (
-                      <p className="mt-2 text-[13px] text-subtle">{prompt.ChangeSummary}</p>
+                      <p className="mt-2 text-caption text-subtle">{prompt.ChangeSummary}</p>
                     ) : null}
                   </div>
                 ))}
@@ -409,7 +409,7 @@ export function AdminPage() {
               <Field label={t('admin.instructions')} htmlFor="prompt-instructions">
                 <Textarea id="prompt-instructions" value={instructions} onChange={(event) => setInstructions(event.target.value)} />
               </Field>
-              <label className="flex items-center justify-between gap-3 text-[13px] font-semibold text-ink">
+              <label className="flex items-center justify-between gap-3 text-caption font-semibold text-ink">
                 {t('admin.promptActive')}
                 <Switch checked={makeActive} onCheckedChange={setMakeActive} aria-label={t('admin.promptActive')} />
               </label>
@@ -426,8 +426,8 @@ export function AdminPage() {
               <EmptyState title={t('admin.audit')} message={t('admin.auditEmpty')} />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left text-[13px]">
-                  <thead className="border-b border-line text-[13px] uppercase tracking-wide text-subtle">
+                <table className="w-full min-w-[520px] text-left text-caption">
+                  <thead className="border-b border-line text-caption uppercase tracking-wide text-subtle">
                     <tr>
                       <th className="py-3 font-bold">{t('admin.action')}</th>
                       <th className="py-3 font-bold">{t('admin.entity')}</th>
@@ -450,7 +450,7 @@ export function AdminPage() {
         </Tabs>
       </Panel>
 
-      <p className="flex items-center gap-2 text-[13px] text-muted">
+      <p className="flex items-center gap-2 text-caption text-muted">
         <Database className="h-4 w-4 text-navy" />
         {t('admin.readOnly')}
       </p>

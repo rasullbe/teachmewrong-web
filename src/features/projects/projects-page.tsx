@@ -157,15 +157,15 @@ export function ProjectsPage() {
             <Link
               key={project.LearningProjectId}
               to={`/app/projects/${project.LearningProjectId}`}
-              className="group flex flex-col border border-line bg-paper p-5 transition-colors hover:border-line-strong hover:bg-white"
+              className="group flex flex-col border border-line bg-paper p-5 transition-colors hover:border-line-strong hover:bg-surface"
             >
               <div className="flex items-center justify-between gap-3">
                 <Badge tone="navy">{t(direction.translationKey)}</Badge>
-                <span className="text-[13px] font-bold text-subtle">{String(project.Order).padStart(2, '0')}</span>
+                <span className="text-caption font-bold text-subtle">{String(project.Order).padStart(2, '0')}</span>
               </div>
               <h2 className="mt-5 text-base font-bold text-navy">{project.Title}</h2>
-              <p className="mt-2 line-clamp-3 flex-1 text-[13px] leading-relaxed text-muted">{project.Specification}</p>
-              <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-[13px] text-muted">
+              <p className="mt-2 line-clamp-3 flex-1 text-caption leading-relaxed text-muted">{project.Specification}</p>
+              <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-caption text-muted">
                 <span>{project.Requirements?.length ?? 0} {t('projects.requirements')}</span>
                 <span className="inline-flex items-center gap-1.5 font-bold text-navy transition-transform group-hover:translate-x-0.5">
                   {t('common.details')}<ArrowRight className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export function ProjectDetailPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+      <div className="flex flex-wrap items-center gap-2 text-caption text-muted">
         <Link to="/app/projects" className="hover:text-navy">{t('projects.title')}</Link>
         <span aria-hidden="true">/</span>
         <span className="text-ink">{project.Title}</span>
@@ -304,7 +304,7 @@ export function ProjectDetailPage() {
                       placeholder={t('projects.repoUrl')}
                     />
                   </Field>
-                  {submitError ? <p className="text-[13px] font-semibold text-danger" role="alert">{submitError}</p> : null}
+                  {submitError ? <p className="text-caption font-semibold text-danger" role="alert">{submitError}</p> : null}
                   <div className="flex items-center justify-end gap-2">
                     <Button variant="ghost" size="sm" type="button" onClick={() => setOpen(false)}>{t('common.cancel')}</Button>
                     <Button size="sm" type="submit" disabled={!validUrl || submitMutation.isPending}>
@@ -318,7 +318,7 @@ export function ProjectDetailPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
         <div className="space-y-6">
           {(project.Requirements ?? []).length > 0 ? (
             <Panel>
@@ -326,10 +326,10 @@ export function ProjectDetailPage() {
               <ul className="divide-y divide-line">
                 {(project.Requirements ?? []).map((requirement) => (
                   <li key={requirement.ProjectRequirementId} className="space-y-1 px-5 py-4">
-                    <p className="flex items-start gap-2 text-[13px] font-bold text-ink">
+                    <p className="flex items-start gap-2 text-caption font-bold text-ink">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy" />{requirement.Title}
                     </p>
-                    <p className="ml-5 text-[13px] leading-relaxed text-muted">{requirement.Description}</p>
+                    <p className="ml-5 text-caption leading-relaxed text-muted">{requirement.Description}</p>
                   </li>
                 ))}
               </ul>
@@ -337,11 +337,11 @@ export function ProjectDetailPage() {
           ) : null}
           <Panel>
             <PanelHeader title={t('projects.constraints')} />
-            <p className="whitespace-pre-line p-5 text-[13px] leading-relaxed text-ink">{project.Constraints}</p>
+            <p className="whitespace-pre-line p-5 text-caption leading-relaxed text-ink">{project.Constraints}</p>
           </Panel>
           <Panel>
             <PanelHeader title={t('projects.acceptance')} />
-            <p className="whitespace-pre-line p-5 text-[13px] leading-relaxed text-muted">{project.ExpectedOutcome}</p>
+            <p className="whitespace-pre-line p-5 text-caption leading-relaxed text-muted">{project.ExpectedOutcome}</p>
           </Panel>
         </div>
 
@@ -375,19 +375,19 @@ export function ProjectDetailPage() {
                     {latest ? (
                       <>
                         {latest.RepositoryUrl ? (
-                          <p className="break-all text-[13px] text-muted">{latest.RepositoryUrl}</p>
+                          <p className="break-all text-caption text-muted">{latest.RepositoryUrl}</p>
                         ) : null}
-                        <p className="text-[13px] text-subtle">
+                        <p className="text-caption text-subtle">
                           {new Date(latest.SubmittedAt).toLocaleString(locale)}
                         </p>
                         {pendingReview ? (
-                          <p className="border-l-2 border-warning bg-warning-soft/40 p-3 text-[13px] leading-relaxed text-muted">
+                          <p className="border-l-2 border-warning bg-warning-soft/40 p-3 text-caption leading-relaxed text-muted">
                             {t('projects.pendingReview')}
                           </p>
                         ) : null}
                       </>
                     ) : (
-                      <p className="text-[13px] leading-relaxed text-muted">{t('state.empty.message')}</p>
+                      <p className="text-caption leading-relaxed text-muted">{t('state.empty.message')}</p>
                     )}
                   </>
                 ) : null}
@@ -400,8 +400,8 @@ export function ProjectDetailPage() {
                 <Badge tone={localDraft ? 'warning' : 'neutral'}>
                   {localDraft ? t('common.completed') : t('common.notStarted')}
                 </Badge>
-                {localDraft ? <p className="break-all text-[13px] text-muted">{localDraft}</p> : null}
-                <p className="text-[13px] leading-relaxed text-subtle">{t('projects.draftSaved')}</p>
+                {localDraft ? <p className="break-all text-caption text-muted">{localDraft}</p> : null}
+                <p className="text-caption leading-relaxed text-subtle">{t('projects.draftSaved')}</p>
               </div>
             </Panel>
           )}
@@ -411,7 +411,7 @@ export function ProjectDetailPage() {
               <PanelHeader title={t('projects.review')} />
               <ul className="divide-y divide-line">
                 {submissions.map((submission) => (
-                  <li key={submission.ProjectSubmissionId} className="space-y-1 px-5 py-3 text-[13px]">
+                  <li key={submission.ProjectSubmissionId} className="space-y-1 px-5 py-3 text-caption">
                     <p className="font-bold text-navy">#{submission.SubmissionNumber}</p>
                     <p className="text-muted">{t(submissionStatusLabel(submission.Status))}</p>
                     <p className="text-subtle">{new Date(submission.SubmittedAt).toLocaleString(locale)}</p>
@@ -423,7 +423,7 @@ export function ProjectDetailPage() {
 
           <Panel>
             <PanelHeader title={t('projects.portfolio')} />
-            <p className="p-5 text-[13px] leading-relaxed text-muted">
+            <p className="p-5 text-caption leading-relaxed text-muted">
               {t(canSubmit ? 'projects.pendingReview' : 'api.state.signInRequired')}
             </p>
           </Panel>

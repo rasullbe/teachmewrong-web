@@ -17,7 +17,7 @@ export function PanelHeader({
 }) {
   return (
     <div className={cn('flex items-center justify-between gap-4 border-b border-line px-5 py-4', className)}>
-      <h2 className="text-[15px] font-bold tracking-tight text-navy">{title}</h2>
+      <h2 className="text-subhead font-bold tracking-tight text-navy">{title}</h2>
       {action}
     </div>
   );
@@ -45,7 +45,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-tight border px-2.5 py-1 text-[13px] font-bold leading-5',
+        'inline-flex items-center gap-1 rounded-tight border px-2.5 py-1 text-caption font-bold leading-5',
         badgeTones[tone],
         className,
       )}
@@ -84,12 +84,38 @@ export function ProgressBar({
   );
 }
 
-export function Stat({ label, value, hint }: { label: ReactNode; value: ReactNode; hint?: ReactNode }) {
+type StatTone = 'default' | 'inverse';
+
+const statTones: Record<StatTone, { label: string; value: string; hint: string }> = {
+  default: {
+    label: '',
+    value: 'text-navy',
+    hint: 'text-muted',
+  },
+  inverse: {
+    label: 'text-on-navy-muted',
+    value: 'text-on-navy',
+    hint: 'text-on-navy-muted',
+  },
+};
+
+export function Stat({
+  label,
+  value,
+  hint,
+  tone = 'default',
+}: {
+  label: ReactNode;
+  value: ReactNode;
+  hint?: ReactNode;
+  tone?: StatTone;
+}) {
+  const colors = statTones[tone];
   return (
     <div className="min-w-0">
-      <p className="tmw-eyebrow">{label}</p>
-      <p className="mt-1 text-xl font-bold tracking-tight text-navy">{value}</p>
-      {hint ? <p className="mt-0.5 text-[13px] text-muted">{hint}</p> : null}
+      <p className={cn('tmw-eyebrow', colors.label)}>{label}</p>
+      <p className={cn('mt-1 text-xl font-bold tracking-tight', colors.value)}>{value}</p>
+      {hint ? <p className={cn('mt-0.5 text-caption leading-snug', colors.hint)}>{hint}</p> : null}
     </div>
   );
 }

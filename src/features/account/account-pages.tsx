@@ -133,15 +133,15 @@ export function ProfilePage() {
         <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
           <div className="space-y-6">
             <Panel className="p-6 text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-panel bg-navy text-lg font-bold text-cream">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-panel bg-navy text-lg font-bold text-on-navy">
                 {initials(firstName, lastName)}
               </span>
               <h2 className="mt-4 text-base font-bold text-navy">{firstName} {lastName}</h2>
-              <p className="mt-1 text-[13px] text-muted">{email}</p>
+              <p className="mt-1 text-caption text-muted">{email}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 <Badge tone="navy">{role}</Badge>
               </div>
-              <div className="mt-5 border-t border-line pt-4 text-left text-[13px] text-muted">
+              <div className="mt-5 border-t border-line pt-4 text-left text-caption text-muted">
                 <p>
                   {t('profile.joined')}: {new Date(profileQuery.data.profile.CreatedAt).toLocaleDateString(locale)}
                 </p>
@@ -156,7 +156,7 @@ export function ProfilePage() {
                   { key: 'ShowEmailToFriends' as const, label: t('profile.showEmailToFriends') },
                   { key: 'AllowFriendRequests' as const, label: t('profile.allowFriendRequests') },
                 ].map((item) => (
-                  <label key={item.key} className="flex items-center justify-between gap-3 text-[13px] font-semibold text-ink">
+                  <label key={item.key} className="flex items-center justify-between gap-3 text-caption font-semibold text-ink">
                     {item.label}
                     <Switch
                       checked={settings[item.key]}
@@ -165,7 +165,7 @@ export function ProfilePage() {
                     />
                   </label>
                 ))}
-                <p className="text-[13px] leading-relaxed text-subtle">{t('profile.privacyHint')}</p>
+                <p className="text-caption leading-relaxed text-subtle">{t('profile.privacyHint')}</p>
               </div>
             </Panel>
           </div>
@@ -201,7 +201,7 @@ export function ProfilePage() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => toggleDirection(direction.id)}
-                        className={`flex items-center justify-between border px-3 py-3 text-left text-[13px] font-semibold transition-colors ${active ? 'border-navy bg-navy-soft/60 text-navy' : 'border-line text-muted hover:border-line-strong hover:bg-paper'}`}
+                        className={`flex items-center justify-between border px-3 py-3 text-left text-caption font-semibold transition-colors ${active ? 'border-navy bg-navy-soft/60 text-navy' : 'border-line text-muted hover:border-line-strong hover:bg-paper'}`}
                       >
                         {t(direction.translationKey)}
                         {active ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : null}
@@ -210,7 +210,7 @@ export function ProfilePage() {
                   })}
                 </div>
               </div>
-              {saveError ? <p className="text-[13px] font-semibold text-danger" role="alert">{saveError}</p> : null}
+              {saveError ? <p className="text-caption font-semibold text-danger" role="alert">{saveError}</p> : null}
               <div className="flex justify-end border-t border-line pt-5">
                 <Button onClick={() => void save()} disabled={saving || !firstName.trim() || !lastName.trim() || !email.trim()}>
                   {saving ? t('common.loading') : t('common.saveChanges')}
@@ -304,16 +304,16 @@ export function SettingsPage() {
           <PanelHeader title={t('settings.appearance')} />
           <div className="space-y-5 p-5 sm:p-6">
             <div>
-              <p className="text-[13px] font-bold text-navy">{t('common.language')}</p>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted">{t('settings.languageBody')}</p>
+              <p className="text-caption font-bold text-navy">{t('common.language')}</p>
+              <p className="mt-1 text-caption leading-relaxed text-muted">{t('settings.languageBody')}</p>
               <div className="mt-3"><LanguageSelector /></div>
             </div>
             <div className="border-t border-line pt-5">
-              <label className="flex items-center justify-between gap-3 text-[13px] font-bold text-navy">
+              <label className="flex items-center justify-between gap-3 text-caption font-bold text-navy">
                 {t('settings.sidebar')}
                 <Switch checked={sidebarCollapsed} onCheckedChange={toggleSidebar} aria-label={t('settings.sidebar')} />
               </label>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">{t('settings.sidebarBody')}</p>
+              <p className="mt-2 text-caption leading-relaxed text-muted">{t('settings.sidebarBody')}</p>
             </div>
           </div>
         </Panel>
@@ -340,13 +340,13 @@ export function SettingsPage() {
             </div>
           ) : (
             <div className="space-y-4 p-5 sm:p-6">
-              <p className="text-[13px] leading-relaxed text-muted">{t('settings.notificationsBody')}</p>
+              <p className="text-caption leading-relaxed text-muted">{t('settings.notificationsBody')}</p>
               {[
                 { key: 'EmailNotificationsEnabled' as const, label: t('settings.emailNotifications') },
                 { key: 'AchievementNotificationsEnabled' as const, label: t('settings.achievementNotifications') },
                 { key: 'FriendRequestNotificationsEnabled' as const, label: t('settings.friendRequestNotifications') },
               ].map((item) => (
-                <label key={item.key} className="flex items-center justify-between gap-3 text-[13px] font-semibold text-ink">
+                <label key={item.key} className="flex items-center justify-between gap-3 text-caption font-semibold text-ink">
                   {item.label}
                   <Switch
                     checked={settingsQuery.data[item.key]}
@@ -363,7 +363,7 @@ export function SettingsPage() {
         <Panel>
           <PanelHeader title={t('settings.localData')} />
           <div className="space-y-5 p-5 sm:p-6">
-            <p className="text-[13px] leading-relaxed text-muted">{t('settings.localDataBody')}</p>
+            <p className="text-caption leading-relaxed text-muted">{t('settings.localDataBody')}</p>
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="danger" size="sm">{t('settings.clearProgress')}</Button>
@@ -407,10 +407,10 @@ export function SettingsPage() {
               <PasswordInput id="password-confirm" value={confirmPassword} autoComplete="new-password" onChange={(event) => setConfirmPassword(event.target.value)} />
             </Field>
             {passwordError ? (
-              <p className="text-[13px] font-semibold text-danger sm:col-span-3" role="alert">{passwordError}</p>
+              <p className="text-caption font-semibold text-danger sm:col-span-3" role="alert">{passwordError}</p>
             ) : null}
             <div className="flex items-center justify-between gap-3 sm:col-span-3">
-              <p className="text-[13px] text-subtle">{t('api.state.live')}</p>
+              <p className="text-caption text-subtle">{t('api.state.live')}</p>
               <Button type="submit" size="sm" disabled={changing}>
                 <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />{changing ? t('common.loading') : t('auth.reset.submit')}
               </Button>

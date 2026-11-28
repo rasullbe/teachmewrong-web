@@ -29,8 +29,8 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
     <Link to="/" className="group inline-flex items-center gap-2.5">
       <BrandMark size="sm" linked={false} />
       <span className="flex flex-col leading-none">
-        <span className="text-[13px] font-extrabold tracking-[-0.03em] text-navy">TEACH ME WRONG</span>
-        {!compact ? <span className="mt-1 text-[13px] font-semibold uppercase tracking-[0.18em] text-muted">{t('brand.wordmarkSub')}</span> : null}
+        <span className="text-caption font-extrabold tracking-[-0.03em] text-navy">TEACH ME WRONG</span>
+        {!compact ? <span className="mt-1 text-caption font-semibold uppercase tracking-[0.18em] text-muted">{t('brand.wordmarkSub')}</span> : null}
       </span>
     </Link>
   );

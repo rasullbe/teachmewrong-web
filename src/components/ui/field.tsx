@@ -4,11 +4,11 @@ import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 const controlClass =
-  'w-full rounded-tight border border-line-strong bg-surface px-3.5 py-2.5 text-sm leading-6 text-ink shadow-sm transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted hover:border-navy/40 focus:outline-none focus:border-navy focus:ring-4 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-muted';
+  'w-full rounded-tight border border-line-strong bg-surface px-3.5 py-2.5 text-sm leading-6 text-ink shadow-sm transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted hover:border-navy/40 focus:outline-none focus:border-navy focus:ring-4 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-navy-soft/60 disabled:text-muted';
 
 export function Label({ children, htmlFor, className }: { children: ReactNode; htmlFor?: string; className?: string }) {
   return (
-    <label htmlFor={htmlFor} className={cn('block text-[13px] font-bold text-ink', className)}>
+    <label htmlFor={htmlFor} className={cn('block text-caption font-bold text-ink', className)}>
       {children}
     </label>
   );
@@ -64,7 +64,7 @@ export function Select({ className, ...props }: SelectHTMLAttributes<HTMLSelectE
 
 export function FieldError({ children }: { children?: ReactNode }) {
   if (!children) return null;
-  return <p className="mt-1.5 text-[13px] font-semibold text-danger" role="alert">{children}</p>;
+  return <p className="mt-1.5 text-caption font-semibold text-danger" role="alert">{children}</p>;
 }
 
 export function Field({
@@ -84,7 +84,7 @@ export function Field({
     <div className="space-y-2">
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {hint && !error ? <p className="text-[13px] leading-relaxed text-muted">{hint}</p> : null}
+      {hint && !error ? <p className="text-caption leading-relaxed text-muted">{hint}</p> : null}
       <FieldError>{error}</FieldError>
     </div>
   );
