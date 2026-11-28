@@ -39,12 +39,11 @@ export type { FriendDto, FriendRequestDto, UserSettingsDto } from '@/types/api';
 /** Wire contracts for endpoints added after the generated API types snapshot. */
 export interface ResetPasswordDto {
   Token: string;
-  Password: string;
-  ConfirmPassword: string;
+  NewPassword: string;
 }
 
 export interface SendFriendRequestDto {
-  EmailOrId: string;
+  Email: string;
 }
 
 export interface UserProfileDto {
@@ -80,28 +79,27 @@ export const authApi = {
 
 export const accountRecoveryApi = {
   forgotPassword: (dto: ForgotPasswordDto) =>
-    apiRequest<string>('/api/Auth/forgot-password', {
+    apiRequest<string>('/api/AccountRecovery/password/forgot', {
       method: 'POST',
       body: dto,
       auth: false,
     }),
   resetPassword: (dto: ResetPasswordDto) =>
-    apiRequest<string>('/api/Auth/reset-password', {
+    apiRequest<string>('/api/AccountRecovery/password/reset', {
       method: 'POST',
       body: dto,
       auth: false,
     }),
   verifyEmail: (dto: VerifyEmailDto) =>
-    apiRequest<string>('/api/Auth/verify-email', {
+    apiRequest<string>('/api/AccountRecovery/email/verify', {
       method: 'POST',
       body: dto,
       auth: false,
     }),
-  resendVerification: (email: string) =>
-    apiRequest<string>('/api/Auth/resend-verification', {
+  // Backend resend is authenticated and takes no body: it uses the current user.
+  resendVerification: () =>
+    apiRequest<string>('/api/AccountRecovery/email/send-verification', {
       method: 'POST',
-      body: { Email: email },
-      auth: false,
     }),
 };
 

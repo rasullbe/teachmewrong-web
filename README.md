@@ -57,7 +57,7 @@ enabled in production. Never point a production build at that fallback.
 
 - Bearer token from `localStorage`.
 - `{ Success, Message, Data, Timestamp }` success envelope.
-- PascalCase DTOs from `src/types/api.ts`; no camelCase conversion.
+- PascalCase DTOs from `src/types/api.ts` and `src/lib/api/services.ts`; no camelCase conversion.
 - Localized, user-safe error messages. Raw provider and stack details are never
   shown.
 - `Retry-After` is exposed by backend CORS and read on quota errors.
@@ -66,19 +66,21 @@ enabled in production. Never point a production build at that fallback.
 
 Backend capabilities used by this frontend:
 
-- Auth: register, login, current user, change password, forgot/reset password,
-  email verification, and resend verification.
-- Users: account fields via `GET/PUT /api/Users/{id}` and settings via
+- Auth: register, login, current user, and change password.
+- Recovery: `POST /api/AccountRecovery/password/forgot|reset`,
+  `POST /api/AccountRecovery/email/verify`, and authenticated
+  `POST /api/AccountRecovery/email/send-verification`.
+- Users: profile via `GET/PUT /api/Users/me/profile` and settings via
   `GET/PUT /api/Users/me/settings`; admin status via `PATCH /api/Users/{id}/status`.
-  Recovery lives in `POST /api/AccountRecovery/...` endpoints.
 - Curriculum and catalog: tracks, topics, learning paths, my progress.
 - AI Teacher: lesson generation and topic explanation.
 - Examiner: assessment of persisted exercise attempts.
 - Code execution: supported languages and isolated execution via
   `GET/POST /api/CodeExecution`.
 - Projects: listing, submission, and submission status.
-- Gamification and friends: achievements, leaderboard, friend list, requests,
-  accept/decline, add, and remove.
+- Gamification: achievements and leaderboard.
+- Friends: `GET /api/Friends`, `GET /api/Friends/requests`, accept/decline,
+  `POST /api/Friends/requests` with `{ Email }`, and `DELETE /api/Friends/{id}`.
 
 Unavailable endpoints return localized errors. Local files in `src/mocks/` are
 reference content for public examples only; they are not a data source for

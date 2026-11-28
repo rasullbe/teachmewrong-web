@@ -103,7 +103,7 @@ export function ExaminerPage() {
       />
 
       {!real && !checkingSession ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-warning bg-warning-soft/40 px-4 py-3 text-[13px] leading-relaxed text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-warning bg-warning-soft/40 px-4 py-3 text-caption leading-relaxed text-muted">
           <span>{t('api.state.aiRequired')}</span>
           <Button asChild variant="outline" size="sm">
             <Link to="/auth/sign-in">{t('nav.signIn')}</Link>
@@ -144,31 +144,31 @@ export function ExaminerPage() {
         />
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <Panel>
           <PanelHeader title={t('examiner.formLabel')} />
           {checkingSession ? (
             <div className="p-5"><LoadingState label={t('api.state.checking')} /></div>
           ) : !real ? (
             <div className="space-y-4 p-5">
-              <p className="flex items-start gap-2 border-l-2 border-warning bg-warning-soft/40 p-3 text-[13px] leading-relaxed text-muted">
+              <p className="flex items-start gap-2 border-l-2 border-warning bg-warning-soft/40 p-3 text-caption leading-relaxed text-muted">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
-                {t('api.state.local')}
+                {t('api.state.aiRequired')}
               </p>
-              <p className="text-[13px] font-bold text-navy">{topicTitle}</p>
-              <p className="text-[13px] leading-relaxed text-muted">{t('api.state.aiRequired')}</p>
+              <p className="text-caption font-bold text-navy">{topicTitle}</p>
+              <p className="text-caption leading-relaxed text-muted">{t('api.state.aiRequired')}</p>
             </div>
           ) : exercise ? (
             <form onSubmit={(event) => void submit(event)} className="space-y-5 p-5">
               <div className="space-y-3 border border-line bg-paper p-4">
                 <p className="tmw-eyebrow">{t('examiner.exercise')}</p>
                 <p className="text-base font-bold text-navy">{exercise.Title}</p>
-                <p className="tmw-prose text-[13px]">{exercise.Prompt}</p>
-                <p className="text-[13px] text-muted">{t('ai.result.maxScore')}: {exercise.MaximumScore}</p>
+                <p className="tmw-prose text-caption">{exercise.Prompt}</p>
+                <p className="text-caption text-muted">{t('ai.result.maxScore')}: {exercise.MaximumScore}</p>
                 {criteria.length > 0 ? (
                   <ul className="space-y-2 border-t border-line pt-3">
                     {criteria.map((criterion) => (
-                      <li key={criterion.RubricCriterionId} className="text-[13px] leading-relaxed text-muted">
+                      <li key={criterion.RubricCriterionId} className="text-caption leading-relaxed text-muted">
                         <span className="font-bold text-navy">{criterion.Name}</span>
                         <span className="ml-2">{criterion.Description}</span>
                         <span className="ml-2 tabular-nums">{criterion.MaxScore}</span>
@@ -190,9 +190,7 @@ export function ExaminerPage() {
             </form>
           ) : (
             !exercisesQuery.isLoading ? (
-              <div className="p-5">
-                <EmptyState title={t('examiner.exercise')} message={t('ai.exercise.noExercise')} />
-              </div>
+              <EmptyState compact title={t('examiner.exercise')} message={t('ai.exercise.noExercise')} />
             ) : null
           )}
         </Panel>
@@ -219,13 +217,13 @@ export function ExaminerPage() {
                   <div className="space-y-3 border-t border-line pt-3">
                     {assessment.CriterionResults?.map((criterion, index) => (
                       <div key={criterion.AssessmentCriterionResultId || index}>
-                        <div className="flex items-center justify-between gap-3 text-[13px] font-bold text-navy">
+                        <div className="flex items-center justify-between gap-3 text-caption font-bold text-navy">
                           <span>{criterion.RubricCriterion?.Name ?? t('common.details')}</span>
                           <span className="tabular-nums">
                             {criterion.Score} / {criterion.RubricCriterion?.MaxScore ?? exercise?.MaximumScore ?? 0}
                           </span>
                         </div>
-                        <p className="mt-1 text-[13px] leading-relaxed text-muted">{criterion.Feedback}</p>
+                        <p className="mt-1 text-caption leading-relaxed text-muted">{criterion.Feedback}</p>
                       </div>
                     ))}
                   </div>
@@ -233,13 +231,13 @@ export function ExaminerPage() {
                 <div>
                   <p className="tmw-eyebrow">{t('examiner.mistakes')}</p>
                   {(assessment.Findings ?? []).length > 0 ? (
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-muted">
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-caption leading-relaxed text-muted">
                       {assessment.Findings?.map((finding, index) => (
                         <li key={finding.AssessmentFindingId || index}>{finding.Description}</li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-[13px] text-muted">{t('examiner.noMistakes')}</p>
+                    <p className="mt-2 text-caption text-muted">{t('examiner.noMistakes')}</p>
                   )}
                 </div>
                 <Button asChild variant="outline" size="sm">
@@ -249,8 +247,8 @@ export function ExaminerPage() {
             ) : (
               <div className="space-y-4 p-5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-tight bg-navy-soft text-navy"><ClipboardCheck className="h-4 w-4" /></span>
-                <p className="text-[13px] leading-relaxed text-muted">{t('examiner.pendingNote')}</p>
-                <p className="text-[13px] font-bold text-navy">{topicTitle}</p>
+                <p className="text-caption leading-relaxed text-muted">{t('examiner.pendingNote')}</p>
+                <p className="text-caption font-bold text-navy">{topicTitle}</p>
               </div>
             )}
           </Panel>

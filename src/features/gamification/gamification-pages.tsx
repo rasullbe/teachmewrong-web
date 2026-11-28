@@ -131,8 +131,8 @@ export function AchievementsPage() {
                   </Badge>
                 </div>
                 <h3 className="mt-5 text-sm font-bold text-navy">{achievement.Name}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">{achievement.Description}</p>
-                <p className="mt-4 border-t border-line pt-3 text-[13px] font-bold text-navy">
+                <p className="mt-2 text-caption leading-relaxed text-muted">{achievement.Description}</p>
+                <p className="mt-4 border-t border-line pt-3 text-caption font-bold text-navy">
                   {t('gamif.reward')}: {formatNumber(achievement.ExperienceReward, locale)} {t('common.xp')}
                 </p>
               </Panel>
@@ -201,8 +201,8 @@ export function LeaderboardPage() {
           <EmptyState title={t('gamif.leaderboard')} message={t('state.empty.message')} />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[620px] text-left text-[13px]">
-              <thead className="border-b border-line bg-paper/70 text-[13px] uppercase tracking-wide text-subtle">
+            <table className="w-full min-w-[620px] text-left text-caption">
+              <thead className="border-b border-line bg-paper/70 text-caption uppercase tracking-wide text-subtle">
                 <tr>
                   <th className="px-5 py-3 font-bold">{t('gamif.rank')}</th>
                   <th className="px-5 py-3 font-bold">{t('gamif.learner')}</th>
@@ -268,7 +268,7 @@ export function FriendsPage() {
 
   const reportError = (error: unknown) => toast.error(apiErrorMessage(error, t));
   const addMutation = useMutation({
-    mutationFn: (value: string) => friendsApi.add({ EmailOrId: value }),
+    mutationFn: (value: string) => friendsApi.add({ Email: value }),
     onSuccess: () => {
       setEmail('');
       toast.success(t('gamif.added'));
@@ -378,7 +378,7 @@ export function FriendsPage() {
               <li key={requestId(request)} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-navy">{friendName(request)}</p>
-                  {requestEmail(request) ? <p className="mt-1 truncate text-[13px] text-muted">{requestEmail(request)}</p> : null}
+                  {requestEmail(request) ? <p className="mt-1 truncate text-caption text-muted">{requestEmail(request)}</p> : null}
                 </div>
                 <div className="flex gap-2">
                   <Button
@@ -413,7 +413,7 @@ export function FriendsPage() {
               <li key={friendId(friend)} className="flex items-center justify-between gap-3 px-5 py-4">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-navy">{friendName(friend)}</p>
-                  {friend.Email ? <p className="mt-1 truncate text-[13px] text-muted">{friend.Email}</p> : null}
+                  {friend.Email ? <p className="mt-1 truncate text-caption text-muted">{friend.Email}</p> : null}
                 </div>
                 <Button
                   variant="ghost"

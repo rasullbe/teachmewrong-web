@@ -89,8 +89,10 @@ is exposed to the browser. Credentials are not used.
 
 - `Auth`: register, login, current user, and change password.
 - `AccountRecovery`: forgot/reset password, verify email, and authenticated resend.
-- `Users`: settings `GET/PUT /me/settings`, user updates `GET/PUT /{id}`, admin status `PATCH`.
-- `Friends`: list, pending/sent requests, accept/decline, add, and remove.
+- `Users`: profile `GET/PUT /me/profile`, settings `GET/PUT /me/settings`,
+  user updates `GET/PUT /{id}`, admin status `PATCH /{id}/status`.
+- `Friends`: list `GET /`, requests `GET /requests`, add `POST /requests` with
+  `{ "Email": "..." }`, accept/decline, and remove `DELETE /{id}`.
 - `CodeExecution`: supported languages and isolated execution.
 - `Curriculum`, `LearningPaths`, `Exercises`, `AiTeacher`, `AiExaminer`,
   `Projects`, `Gamification`, `Admin`: catalog, lessons, assessments, project

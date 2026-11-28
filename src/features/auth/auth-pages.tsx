@@ -43,7 +43,7 @@ function AuthCard({
       <h1 className="text-3xl font-bold tracking-tight text-navy">{title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted">{subtitle}</p>
       <div className="mt-8">{children}</div>
-      {footer ? <div className="mt-6 border-t border-line pt-5 text-[13px] leading-relaxed text-muted">{footer}</div> : null}
+      {footer ? <div className="mt-6 border-t border-line pt-5 text-caption leading-relaxed text-muted">{footer}</div> : null}
     </div>
   );
 }
@@ -59,7 +59,7 @@ function SuccessNotice({ children }: { children: ReactNode }) {
 
 function ErrorNotice({ children }: { children: ReactNode }) {
   return (
-    <p className="border-l-2 border-danger bg-danger-soft/50 px-3 py-2 text-[13px] leading-relaxed text-danger" role="alert">
+    <p className="border-l-2 border-danger bg-danger-soft/50 px-3 py-2 text-caption leading-relaxed text-danger" role="alert">
       {children}
     </p>
   );
@@ -149,7 +149,7 @@ export function SignInPage() {
             <PasswordInput id="password" autoComplete="current-password" {...register('password')} />
           </Field>
           <div className="flex items-center justify-between gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-[13px] font-medium text-ink">
+            <label className="flex cursor-pointer items-center gap-2 text-caption font-medium text-ink">
               <input
                 type="checkbox"
                 className="h-4 w-4 accent-navy"
@@ -158,7 +158,7 @@ export function SignInPage() {
               />
               {t('auth.signIn.remember')}
             </label>
-            <Link to="/auth/forgot-password" className="text-[13px] font-bold text-navy underline underline-offset-4">
+            <Link to="/auth/forgot-password" className="text-caption font-bold text-navy underline underline-offset-4">
               {t('auth.signIn.forgot')}
             </Link>
           </div>
@@ -266,11 +266,11 @@ export function SignUpPage() {
             <PasswordInput id="confirmPassword" autoComplete="new-password" {...register('confirmPassword')} />
           </Field>
           <div>
-            <label className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
+            <label className="flex items-start gap-2 text-caption leading-relaxed text-muted">
               <input type="checkbox" className="mt-0.5 accent-navy" {...register('agree')} />
               {t('auth.signUp.agree')}
             </label>
-            {errors.agree ? <p className="mt-1 text-[13px] text-danger" role="alert">{errors.agree.message}</p> : null}
+            {errors.agree ? <p className="mt-1 text-caption text-danger" role="alert">{errors.agree.message}</p> : null}
           </div>
           {formError ? <ErrorNotice>{formError}</ErrorNotice> : null}
           <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
@@ -372,8 +372,7 @@ export function ResetPasswordPage() {
     try {
       await accountRecoveryApi.resetPassword({
         Token: token,
-        Password: values.password,
-        ConfirmPassword: values.confirmPassword,
+        NewPassword: values.password,
       });
       setSaved(true);
     } catch (error) {
@@ -420,11 +419,6 @@ export function VerifyEmailPage() {
   const [formError, setFormError] = useState('');
   const [resent, setResent] = useState(false);
   const [resending, setResending] = useState(false);
-  const [resendEmail, setResendEmail] = useState(session?.user.email ?? '');
-
-  useEffect(() => {
-    if (session?.user.email) setResendEmail(session.user.email);
-  }, [session?.user.email]);
 
   useEffect(() => {
     if (!token) {
@@ -450,16 +444,15 @@ export function VerifyEmailPage() {
   }, [token, t]);
 
   const resend = async () => {
-    const email = resendEmail.trim();
-    if (!email) {
-      setFormError(t('auth.error.required'));
+    if (!session) {
+      setFormError(t('auth.verify.signInToResend'));
       return;
     }
     setFormError('');
     setResent(false);
     setResending(true);
     try {
-      await accountRecoveryApi.resendVerification(email);
+      await accountRecoveryApi.resendVerification();
       setResent(true);
     } catch (error) {
       setFormError(apiErrorMessage(error, t));
@@ -467,8 +460,6 @@ export function VerifyEmailPage() {
       setResending(false);
     }
   };
-
-  const canResend = resendEmail.trim().length > 0;
 
   return (
     <AuthLayout>
@@ -491,16 +482,17 @@ export function VerifyEmailPage() {
 
           {status === 'idle' || status === 'error' ? (
             <div className="space-y-3">
-              <Field label={t('auth.signIn.email')} htmlFor="verify-email">
-                <Input
-                  id="verify-email"
-                  type="email"
-                  autoComplete="email"
-                  value={resendEmail}
-                  onChange={(event) => setResendEmail(event.target.value)}
-                />
-              </Field>
-              <Button size="lg" className="w-full" onClick={() => void resend()} disabled={resending || !canResend}>
+              {!session ? (
+                <ErrorNotice>{t('auth.verify.signInToResend')}</ErrorNotice>
+              ) : (
+                <p className="text-caption leading-relaxed text-muted">
+                  {session.user.email}
+                </p>
+              )}
+              <Button asChild variant="outline" size="lg" className="w-full">
+                <Link to="/auth/sign-in">{t('nav.signIn')}</Link>
+              </Button>
+              <Button size="lg" className="w-full" onClick={() => void resend()} disabled={resending || !session}>
                 {resending ? t('common.loading') : t('auth.verify.resend')}
               </Button>
             </div>

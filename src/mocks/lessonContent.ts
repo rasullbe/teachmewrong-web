@@ -106,58 +106,6 @@ export const stageContent: Record<string, StageContent> = {
   },
 };
 
-export const practiceExercise = {
-  prompt: l(
-    'Какое утверждение об алгоритме верно? Выберите формулировку и объясните её одним предложением.',
-    'Algoritm haqida qaysi fikr to‘g‘ri? Formulirovkani tanlab, uni bir jumla bilan tushuntiring.',
-    'Which statement about an algorithm is correct? Pick the wording and explain it in one sentence.',
-  ),
-  hint: l(
-    'Вспомните: псевдокод тоже может быть алгоритмом, а работающий код не доказывает корректность.',
-    'Eslang: pseudokod ham algoritm bo‘lishi mumkin, kodning ishlashi esa to‘g‘rilikni isbotlamaydi.',
-    'Remember: pseudocode can be an algorithm, and a running program is not proof of correctness.',
-  ),
-  options: [
-    l('Алгоритм обязан быть записан на языке программирования', 'Algoritm dasturlash tilida yozilishi shart', 'An algorithm must be written in a programming language'),
-    l('Алгоритм: конечная однозначная последовательность шагов', 'Algoritm: chekli va aniq qadamlar ketma-ketligi', 'An algorithm is a finite, unambiguous sequence of steps'),
-    l('Если код запускается, алгоритм корректный', 'Kod ishga tushsa, algoritm to‘g‘ri', 'If code runs, the algorithm is correct'),
-  ],
-  correct: 1,
-};
-
-export const teachMeWrongChallenge = {
-  claim: l(
-    '«Алгоритм считается алгоритмом только после того, как он записан на языке программирования. Псевдокод: просто заметки, поэтому он не имеет отношения к алгоритмам.»',
-    '«Algoritm faqat dasturlash tilida yozilgandan keyin algoritm hisoblanadi. Pseudokod: faqat eslatmalar, shuning uchun u algoritmlarga aloqasi yo‘q.»',
-    '«An algorithm only counts as an algorithm once it is written in a programming language. Pseudocode is just notes, so it has nothing to do with algorithms.»',
-  ),
-  expectedCorrection: l(
-    'Алгоритм: конечная однозначная последовательность шагов; его можно записать и в псевдокоде.',
-    'Algoritm: chekli, aniq qadamlar ketma-ketligi; uni pseudokodda ham yozish mumkin.',
-    'An algorithm is a finite, unambiguous sequence of steps; it can be expressed in pseudocode too.',
-  ),
-  expectedReasoning: l(
-    'Носитель записи не определяет алгоритм. Важны конечность, однозначность и результат.',
-    'Yozish vositasi algoritmni belgilamaydi. Muhimlari: tugallilik, aniqlik va natija.',
-    'The notation does not define an algorithm. Finiteness, unambiguity, and a result matter.',
-  ),
-};
-
-export const knowledgeCheck = {
-  question: l('Что отличает алгоритм от программы?', 'Algoritmni dasturdan nima farqlaydi?', 'What distinguishes an algorithm from a program?'),
-  options: [
-    l('Программа всегда длиннее', 'Dastur doimo uzunroq', 'A program is always longer'),
-    l('Программа: алгоритм на конкретном языке для конкретного исполнителя', 'Dastur: muayyan til va bajaruvchi uchun yozilgan algoritm', 'A program is an algorithm in a specific language for a specific executor'),
-    l('Алгоритм не может быть проверен', 'Algoritm tekshirib bo‘lmaydi', 'An algorithm cannot be checked'),
-  ],
-  correct: 1,
-  explanation: l(
-    'Алгоритм: абстрактный метод. Программа добавляет синтаксис, типы и детали среды выполнения.',
-    'Algoritm: mavhum usul. Dastur sintaksis, turlar va ish muhiti tafsilotlarini qo‘shadi.',
-    'An algorithm is an abstract method. A program adds syntax, types, and runtime details.',
-  ),
-};
-
 export function starterCode(language: string): string {
   switch (language) {
     case 'python':

@@ -66,7 +66,7 @@ export const authCopy = {
     en: 'If the link did not work, sign in and request a new message.',
   },
   'auth.verify.signInToResend': {
-    ru: 'Повторная отправка доступна после входа в учётную запись.',
+    ru: 'Повторная отправка доступна после входа в аккаунт.',
     uz: 'Qayta yuborish hisobga kirgandan keyin mavjud.',
     en: 'Resending is available after you sign in.',
   },

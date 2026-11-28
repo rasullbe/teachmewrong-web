@@ -32,7 +32,7 @@ export interface CatalogPath {
   modules: CatalogModule[];
 }
 
-/** Snapshot of the backend catalog used only when the API is unreachable. Order is never changed here. */
+/** Reference snapshot of the backend catalog for labels and public examples. Server-backed screens read the API; order is never changed here. */
 export const catalogPaths: CatalogPath[] = [
   csharp as CatalogPath,
   python as CatalogPath,

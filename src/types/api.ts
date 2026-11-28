@@ -83,6 +83,25 @@ export interface VerifyEmailDto {
   Token: string;
 }
 
+export interface UserProfileDto {
+  UserId: number;
+  FirstName: string;
+  LastName: string;
+  Email: string;
+  Role?: string | null;
+  CreatedAt: string;
+  Bio?: string | null;
+  LearningDirections?: string[];
+}
+
+export interface UpdateProfileDto {
+  FirstName: string;
+  LastName: string;
+  Email: string;
+  Bio?: string | null;
+  LearningDirections?: string[];
+}
+
 export interface UserSettingsDto {
   Bio: string | null;
   LearningDirections: string[];

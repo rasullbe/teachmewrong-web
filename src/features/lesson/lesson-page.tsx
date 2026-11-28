@@ -12,7 +12,6 @@ import { apiErrorMessage } from '@/lib/api/errors';
 import { aiExaminerApi, aiTeacherApi, exercisesApi } from '@/lib/api/services';
 import { useBackendTopicId } from '@/lib/curriculum';
 import { cn, topicKey } from '@/lib/utils';
-import { knowledgeCheck, practiceExercise, stageContent, teachMeWrongChallenge } from '@/mocks/lessonContent';
 import {
   findDirection,
   findPath,
@@ -99,7 +98,7 @@ interface LessonTopicProps {
 }
 
 function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
-  const { t, locale, localize } = useI18n();
+  const { t, locale } = useI18n();
   const session = useAuthStore((state) => state.session);
   const verification = useAuthStore((state) => state.verification);
   const realAccount = Boolean(session && verification === 'verified');
@@ -205,7 +204,7 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+      <div className="flex flex-wrap items-center gap-2 text-caption text-muted">
         <Link to="/app/paths" className="hover:text-navy">{t('paths.title')}</Link>
         <span aria-hidden="true">/</span>
         <Link to={`/app/paths/${direction.id}`} className="hover:text-navy">{t(direction.translationKey)}</Link>
@@ -236,7 +235,7 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
       />
 
       {!real && !checkingSession ? (
-        <p className="border-l-2 border-warning bg-warning-soft/40 px-4 py-3 text-[13px] leading-relaxed text-muted">
+        <p className="border-l-2 border-warning bg-warning-soft/40 px-4 py-3 text-caption leading-relaxed text-muted">
           {t('api.state.aiRequired')}
         </p>
       ) : null}
@@ -246,15 +245,15 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
       }} /> : null}
       {real && backend.isLoading ? <LoadingState label={t('ai.exercise.loading')} /> : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
         <div className="min-w-0 space-y-6">
           <Panel className="p-5 md:p-7">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Badge tone="navy">{t(stageLabels[stage])}</Badge>
-                <span className="text-[13px] text-subtle">{progress}%</span>
+                <span className="text-caption text-subtle">{progress}%</span>
               </div>
-              <span className="text-[13px] text-subtle">{t(real ? 'api.state.live' : 'api.state.local')}</span>
+              <span className="text-caption text-subtle">{t(real ? 'api.state.live' : 'api.state.signInRequired')}</span>
             </div>
             <ProgressBar value={progress} className="mb-8" label={t('common.progress')} />
 
@@ -328,12 +327,12 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
                       disabled={locked}
                       onClick={() => setStage(item)}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-tight px-2 py-2 text-left text-[13px] font-semibold transition-colors',
-                        active ? 'bg-navy text-cream' : isDone ? 'text-navy hover:bg-navy-soft' : 'text-muted hover:bg-navy-soft/60',
+                        'flex w-full items-center gap-3 rounded-tight px-2 py-2 text-left text-caption font-semibold transition-colors',
+                        active ? 'bg-navy text-on-navy' : isDone ? 'text-navy hover:bg-navy-soft' : 'text-muted hover:bg-navy-soft/60',
                         locked ? 'cursor-not-allowed text-muted' : '',
                       )}
                     >
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-[13px]">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-caption">
                         {isDone ? <CheckCircle2 className="h-3 w-3" /> : index + 1}
                       </span>
                       <span className="flex-1">{t(stageLabels[item])}</span>
@@ -348,12 +347,12 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
           <Panel>
             <PanelHeader title={t('lesson.objective')} />
             <div className="space-y-4 p-4">
-              <p className="text-[13px] leading-relaxed text-muted">
+              <p className="text-caption leading-relaxed text-muted">
                 {real && lessonQuery.data
                   ? lessonQuery.data.Title
-                  : localize(stageContent.introduction.paragraphs[1])}
+                  : t('api.state.signInRequired')}
               </p>
-              <label htmlFor="lesson-note" className="flex items-center gap-2 text-[13px] font-bold text-navy">
+              <label htmlFor="lesson-note" className="flex items-center gap-2 text-caption font-bold text-navy">
                 <NotebookPen className="h-3.5 w-3.5" />{t('lesson.saveNote')}
               </label>
               <Textarea
@@ -361,7 +360,7 @@ function LessonTopic({ direction, path, entry, backend }: LessonTopicProps) {
                 value={note}
                 onChange={(event) => setNote(key, event.target.value)}
                 placeholder={t('lesson.notesPlaceholder')}
-                className="min-h-24 text-[13px]"
+                className="min-h-24 text-caption"
               />
             </div>
           </Panel>
@@ -402,12 +401,12 @@ function ExerciseBrief({ exercise }: { exercise: Exercise }) {
     <div className="space-y-3 border border-line bg-paper p-4">
       <p className="tmw-eyebrow">{t('examiner.exercise')}</p>
       <p className="text-base font-bold text-navy">{exercise.Title}</p>
-      <p className="tmw-prose text-[13px]">{exercise.Prompt}</p>
-      <p className="text-[13px] text-muted">{t('ai.result.maxScore')}: {exercise.MaximumScore}</p>
+      <p className="tmw-prose text-caption">{exercise.Prompt}</p>
+      <p className="text-caption text-muted">{t('ai.result.maxScore')}: {exercise.MaximumScore}</p>
       {criteria.length > 0 ? (
         <ul className="space-y-2 border-t border-line pt-3">
           {criteria.map((criterion) => (
-            <li key={criterion.RubricCriterionId} className="text-[13px] leading-relaxed text-muted">
+            <li key={criterion.RubricCriterionId} className="text-caption leading-relaxed text-muted">
               <span className="font-bold text-navy">{criterion.Name}</span>
               <span className="ml-2">{criterion.Description}</span>
               <span className="ml-2 tabular-nums">{criterion.MaxScore}</span>
@@ -440,18 +439,18 @@ function AssessmentReport({ assessment, maximumScore }: { assessment: ExerciseAs
         label={t('ai.result.maxScore')}
         tone={assessment.Passed ? 'success' : 'warning'}
       />
-      <p className="text-[13px] leading-relaxed text-muted">{assessment.Feedback || t('ai.result.noFeedback')}</p>
+      <p className="text-caption leading-relaxed text-muted">{assessment.Feedback || t('ai.result.noFeedback')}</p>
       {criteria.length > 0 ? (
         <div className="space-y-3 border-t border-line pt-3">
           {criteria.map((criterion, index) => (
             <div key={criterion.AssessmentCriterionResultId || index}>
-              <div className="flex items-center justify-between gap-3 text-[13px] font-bold text-navy">
+              <div className="flex items-center justify-between gap-3 text-caption font-bold text-navy">
                 <span>{criterion.RubricCriterion?.Name ?? t('common.details')}</span>
                 <span className="tabular-nums">
                   {criterion.Score} / {criterion.RubricCriterion?.MaxScore ?? maximumScore}
                 </span>
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted">{criterion.Feedback}</p>
+              <p className="mt-1 text-caption leading-relaxed text-muted">{criterion.Feedback}</p>
             </div>
           ))}
         </div>
@@ -459,13 +458,13 @@ function AssessmentReport({ assessment, maximumScore }: { assessment: ExerciseAs
       <div>
         <p className="tmw-eyebrow">{t('examiner.mistakes')}</p>
         {findings.length > 0 ? (
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-muted">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-caption leading-relaxed text-muted">
             {findings.map((finding, index) => (
               <li key={finding.AssessmentFindingId || index}>{finding.Description}</li>
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-[13px] text-muted">{t('examiner.noMistakes')}</p>
+          <p className="mt-2 text-caption text-muted">{t('examiner.noMistakes')}</p>
         )}
       </div>
     </div>
@@ -473,159 +472,87 @@ function AssessmentReport({ assessment, maximumScore }: { assessment: ExerciseAs
 }
 
 function LessonStage(props: StageProps) {
-  const { t, localize } = useI18n();
+  const { t } = useI18n();
+
+  if (!props.real) {
+    return <EmptyState title={t('api.state.signInRequired')} message={t('api.state.aiRequired')} />;
+  }
 
   if (props.stage === 'practice') {
-    if (props.real) {
-      return (
-        <div className="space-y-5">
-          {props.exerciseLoading ? <LoadingState label={t('ai.exercise.loading')} /> : null}
-          {props.exercise ? (
-            <ExerciseBrief exercise={props.exercise} />
-          ) : (
-            <EmptyState message={t('ai.exercise.noExercise')} />
-          )}
-          <Field label={t('examiner.answer')} htmlFor="lesson-practice-answer">
-            <Textarea
-              id="lesson-practice-answer"
-              value={props.answer}
-              onChange={(event) => props.setAnswerText(event.target.value)}
-              placeholder={t('examiner.placeholder')}
-            />
-          </Field>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              onClick={() => props.submitAnswer(props.answer)}
-              disabled={!props.answer.trim() || !props.exercise || props.evaluating}
-            >
-              {props.evaluating ? t('api.state.checking') : t('examiner.evaluate')}
-            </Button>
-            <span className="text-[13px] text-subtle">{t('examiner.scoreHelp')}</span>
-          </div>
-          {props.errorText ? <ErrorState message={props.errorText} /> : null}
-          {props.assessment && props.exercise ? (
-            <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
-          ) : null}
-        </div>
-      );
-    }
     return (
       <div className="space-y-5">
-        <p className="text-[13px] text-subtle">{t('api.state.local')}</p>
-        <div>
-          <p className="tmw-eyebrow">{t('lesson.practice.prompt')}</p>
-          <p className="tmw-prose mt-3">{localize(practiceExercise.prompt)}</p>
-        </div>
-        <Field label={t('examiner.answer')} htmlFor="lesson-local-answer">
+        {props.exerciseLoading ? <LoadingState label={t('ai.exercise.loading')} /> : null}
+        {props.exercise ? (
+          <ExerciseBrief exercise={props.exercise} />
+        ) : (
+          <EmptyState message={t('ai.exercise.noExercise')} />
+        )}
+        <Field label={t('examiner.answer')} htmlFor="lesson-practice-answer">
           <Textarea
-            id="lesson-local-answer"
+            id="lesson-practice-answer"
             value={props.answer}
             onChange={(event) => props.setAnswerText(event.target.value)}
-            placeholder={t('lesson.practice.placeholder')}
+            placeholder={t('examiner.placeholder')}
           />
         </Field>
-        <p className="text-[13px] leading-relaxed text-muted">
-          {t('ai.exercise.local')} {t('lesson.practice.hint')}: {localize(practiceExercise.hint)}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            onClick={() => props.submitAnswer(props.answer)}
+            disabled={!props.answer.trim() || !props.exercise || props.evaluating}
+          >
+            {props.evaluating ? t('api.state.checking') : t('examiner.evaluate')}
+          </Button>
+          <span className="text-caption text-subtle">{t('examiner.scoreHelp')}</span>
+        </div>
+        {props.errorText ? <ErrorState message={props.errorText} /> : null}
+        {props.assessment && props.exercise ? (
+          <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
+        ) : null}
       </div>
     );
   }
 
   if (props.stage === 'twm') {
-    if (props.real) {
-      return (
-        <div className="space-y-5">
-          {props.exercise ? <ExerciseBrief exercise={props.exercise} /> : <EmptyState message={t('ai.exercise.noExercise')} />}
-          <div className="space-y-2">
-            <label htmlFor="twm-correction" className="text-[13px] font-bold text-navy">{t('lesson.twm.correction')}</label>
-            <Textarea id="twm-correction" value={props.correction} onChange={(event) => props.setCorrection(event.target.value)} placeholder={t('lesson.twm.correctionPlaceholder')} />
-          </div>
-          <div className="space-y-2">
-            <label htmlFor="twm-reasoning" className="text-[13px] font-bold text-navy">{t('lesson.twm.reasoning')}</label>
-            <Textarea id="twm-reasoning" value={props.reasoning} onChange={(event) => props.setReasoning(event.target.value)} placeholder={t('lesson.twm.reasoningPlaceholder')} />
-          </div>
-          <Button
-            onClick={() => props.submitAnswer(`${props.correction}\n\n${props.reasoning}`)}
-            disabled={!props.correction.trim() || !props.reasoning.trim() || !props.exercise || props.evaluating}
-          >
-            {props.evaluating ? t('api.state.checking') : t('lesson.twm.send')}
-          </Button>
-          {props.errorText ? <ErrorState message={props.errorText} /> : null}
-          {props.assessment && props.exercise ? (
-            <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
-          ) : null}
-        </div>
-      );
-    }
     return (
       <div className="space-y-5">
-        <p className="text-[13px] text-subtle">{t('api.state.local')}</p>
-        <p className="tmw-prose">{t('lesson.twm.intro')}</p>
-        <div className="border-l-2 border-warning bg-warning-soft/35 p-4">
-          <p className="tmw-eyebrow">{t('lesson.twm.claim')}</p>
-          <p className="mt-2 text-sm italic leading-relaxed text-ink">{localize(teachMeWrongChallenge.claim)}</p>
-        </div>
+        {props.exercise ? <ExerciseBrief exercise={props.exercise} /> : <EmptyState message={t('ai.exercise.noExercise')} />}
         <div className="space-y-2">
-          <label htmlFor="twm-correction" className="text-[13px] font-bold text-navy">{t('lesson.twm.correction')}</label>
+          <label htmlFor="twm-correction" className="text-caption font-bold text-navy">{t('lesson.twm.correction')}</label>
           <Textarea id="twm-correction" value={props.correction} onChange={(event) => props.setCorrection(event.target.value)} placeholder={t('lesson.twm.correctionPlaceholder')} />
         </div>
         <div className="space-y-2">
-          <label htmlFor="twm-reasoning" className="text-[13px] font-bold text-navy">{t('lesson.twm.reasoning')}</label>
+          <label htmlFor="twm-reasoning" className="text-caption font-bold text-navy">{t('lesson.twm.reasoning')}</label>
           <Textarea id="twm-reasoning" value={props.reasoning} onChange={(event) => props.setReasoning(event.target.value)} placeholder={t('lesson.twm.reasoningPlaceholder')} />
         </div>
-        {!props.correction.trim() || !props.reasoning.trim() ? (
-          <p className="text-[13px] text-subtle">{t('lesson.correctionRequired')}</p>
+        <Button
+          onClick={() => props.submitAnswer(`${props.correction}\n\n${props.reasoning}`)}
+          disabled={!props.correction.trim() || !props.reasoning.trim() || !props.exercise || props.evaluating}
+        >
+          {props.evaluating ? t('api.state.checking') : t('lesson.twm.send')}
+        </Button>
+        {props.errorText ? <ErrorState message={props.errorText} /> : null}
+        {props.assessment && props.exercise ? (
+          <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
         ) : null}
-        <p className="border-l-2 border-warning bg-warning-soft/40 p-3 text-[13px] leading-relaxed text-muted">{t('ai.exercise.local')}</p>
       </div>
     );
   }
 
   if (props.stage === 'check') {
-    if (props.real) {
-      return (
-        <div className="space-y-5">
-          <Badge tone="navy">{t('api.state.live')}</Badge>
-          {props.assessment && props.exercise ? (
-            <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
-          ) : (
-            <EmptyState message={t('examiner.pendingNote')} />
-          )}
-        </div>
-      );
-    }
     return (
       <div className="space-y-5">
-        <p className="text-[13px] text-subtle">{t('api.state.local')}</p>
-        <p className="tmw-eyebrow">{t('lesson.check.question')}</p>
-        <p className="text-base font-bold text-navy">{localize(knowledgeCheck.question)}</p>
-        <fieldset className="space-y-2">
-          {knowledgeCheck.options.map((option, index) => (
-            <label key={index} className="flex cursor-pointer items-start gap-3 border border-line p-3 text-sm hover:border-line-strong">
-              <input type="radio" name="check-answer" checked={props.checkChoice === index} onChange={() => props.setCheckChoice(index)} className="mt-1 accent-navy" />
-              <span>{localize(option)}</span>
-            </label>
-          ))}
-        </fieldset>
-        {props.checkChoice !== null ? (
-          props.checkChoice === knowledgeCheck.correct ? (
-            <div className="border-l-2 border-success bg-success-soft/60 p-3 text-[13px] text-success">
-              <p className="font-bold">{t('common.completed')}</p>
-              <p className="mt-2 leading-relaxed text-muted">{localize(knowledgeCheck.explanation)}</p>
-            </div>
-          ) : (
-            <p className="border-l-2 border-danger bg-danger-soft/60 p-3 text-[13px] text-danger">{t('lesson.check.incorrect')}</p>
-          )
+        <Badge tone="navy">{t('api.state.live')}</Badge>
+        {props.assessment && props.exercise ? (
+          <AssessmentReport assessment={props.assessment} maximumScore={props.exercise.MaximumScore} />
         ) : (
-          <p className="text-[13px] text-subtle">{t('lesson.check.select')}</p>
+          <EmptyState message={t('examiner.pendingNote')} />
         )}
-        <p className="text-[13px] text-subtle">{t('ai.exercise.local')}</p>
       </div>
     );
   }
 
   if (props.stage === 'completion') {
-    if (props.real && !props.hasServerPass) {
+    if (!props.hasServerPass) {
       return <EmptyState title={t('examiner.report')} message={t('examiner.notPassed')} />;
     }
     return (
@@ -634,17 +561,13 @@ function LessonStage(props: StageProps) {
           <CheckCircle2 className="h-6 w-6" />
         </span>
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-navy">
-            {t(props.real ? 'lesson.completion.title' : 'common.completed')}
-          </h2>
-          <p className="tmw-prose mt-3">{t(props.real ? 'lesson.completion.body' : 'ai.exercise.local')}</p>
-          <p className="mt-2 text-[13px] text-subtle">{t(props.real ? 'api.state.live' : 'api.state.local')}</p>
+          <h2 className="text-xl font-bold tracking-tight text-navy">{t('lesson.completion.title')}</h2>
+          <p className="tmw-prose mt-3">{t('lesson.completion.body')}</p>
+          <p className="mt-2 text-caption text-subtle">{t('api.state.live')}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Badge tone={props.real ? 'success' : 'warning'}>
-            {t(props.real ? 'examiner.passed' : 'api.state.local')}
-          </Badge>
-          {props.real && props.assessment && props.exercise ? (
+          <Badge tone="success">{t('examiner.passed')}</Badge>
+          {props.assessment && props.exercise ? (
             <Badge tone="navy">{props.assessment.Score} / {props.exercise.MaximumScore}</Badge>
           ) : null}
           <Button asChild variant={props.nextLabel === t('lesson.completion.backPath') ? 'primary' : 'outline'} size="sm">
@@ -655,38 +578,18 @@ function LessonStage(props: StageProps) {
     );
   }
 
-  if (props.real) {
-    return (
-      <div className="space-y-4">
-        <Badge tone="navy">{t('ai.lesson.generated')}</Badge>
-        {props.lessonLoading ? <LoadingState label={t('ai.lesson.generating')} /> : null}
-        {props.lessonContent ? (
-          <MarkdownLesson content={props.lessonContent} />
-        ) : (
-          <EmptyState message={t('api.state.unavailable')} />
-        )}
-      </div>
-    );
-  }
-
-  const content = stageContent[props.stage];
   return (
     <div className="space-y-4">
-      <p className="text-[13px] text-subtle">{t('ai.lesson.static')}</p>
-      <div className="tmw-prose">
-        {content.paragraphs.map((paragraph, index) => <p key={index}>{localize(paragraph)}</p>)}
-        {content.bullets ? <ul>{content.bullets.map((bullet, index) => <li key={index}>{localize(bullet)}</li>)}</ul> : null}
-        {content.code ? (
-          <div className="mt-5">
-            {content.codeCaption ? <p className="tmw-eyebrow mb-2">{localize(content.codeCaption)}</p> : null}
-            <pre className="tmw-code-block overflow-x-auto border-l-2 border-navy bg-navy-soft/60 p-4"><code>{content.code}</code></pre>
-          </div>
-        ) : null}
-      </div>
+      <Badge tone="navy">{t('ai.lesson.generated')}</Badge>
+      {props.lessonLoading ? <LoadingState label={t('ai.lesson.generating')} /> : null}
+      {props.lessonContent ? (
+        <MarkdownLesson content={props.lessonContent} />
+      ) : (
+        <EmptyState message={t('api.state.unavailable')} />
+      )}
     </div>
   );
 }
-
 type LessonBlock =
   | { kind: 'heading'; level: 1 | 2 | 3; text: string }
   | { kind: 'paragraph'; text: string }
