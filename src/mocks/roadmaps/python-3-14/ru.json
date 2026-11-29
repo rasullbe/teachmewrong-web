@@ -14,7 +14,7 @@
   "contentPolicy": [
     "The product team owns this curriculum and its order. Treat these module and topic titles as the authoritative sequence.",
     "Do not add, remove, reorder, rename, or skip modules or topics when generating learning materials.",
-    "Generate content only for the selected topic, using earlier topics as prerequisite context and later topics only as out-of-scope context.",
+    "Generate content only for the selected topic. Use only earlier topics as prerequisite context. Never mention, summarize or preview later topics.",
     "This catalog contains titles, not approved learning objectives, examples, or assessment rubrics. Do not present invented objectives or criteria as team-approved; label generated suggestions for editorial review."
   ],
   "modules": [

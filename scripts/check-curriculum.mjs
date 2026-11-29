@@ -65,6 +65,10 @@ for (const root of roots) {
 
       if ('nameTranslations' in path) failures.push(`${id}/${locale}: legacy nameTranslations field`);
       if (!path.name?.trim()) failures.push(`${id}/${locale}: empty path name`);
+      if (path.id !== id) failures.push(`${id}/${locale}: path id mismatch`);
+      if (path.modules.some((module, index) => module.order !== index + 1)) {
+        failures.push(`${id}/${locale}: module order is not sequential`);
+      }
 
       const topicCount = path.modules.reduce((sum, module) => sum + module.topics.length, 0);
       if (path.modules.length !== expected[id]?.modules || topicCount !== expected[id]?.topics) {
@@ -80,6 +84,9 @@ for (const root of roots) {
         for (const topic of module.topics) {
           if (!topic.title?.trim()) failures.push(`${id}/${locale}: empty topic ${topic.order} title`);
           if ('titleTranslations' in topic) failures.push(`${id}/${locale}: legacy titleTranslations field`);
+          if (locale === 'uz' && /[\u0400-\u04FF]/.test(topic.title)) {
+            failures.push(`${id}/${locale}: Cyrillic text in topic ${topic.order} title`);
+          }
         }
       }
 
@@ -88,6 +95,16 @@ for (const root of roots) {
       } else if (baseline && signature(path) !== baseline) {
         failures.push(`${id}/${locale}: structural metadata differs from ru.json`);
       }
+    }
+  }
+}
+
+for (const id of Object.keys(expected)) {
+  for (const locale of locales) {
+    const backendFile = resolve(roots[0], id, `${locale}.json`);
+    const frontendFile = resolve(roots[1], id, `${locale}.json`);
+    if (readFileSync(backendFile, 'utf8') !== readFileSync(frontendFile, 'utf8')) {
+      failures.push(`${id}/${locale}: frontend snapshot differs from backend catalog`);
     }
   }
 }

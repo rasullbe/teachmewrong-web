@@ -31,8 +31,11 @@ Scripts:
 
 - `npm run dev` - Vite dev server.
 - `npm run typecheck` - strict TypeScript check.
-- `npm run build` - typecheck and production bundle in `dist/`.
+- `npm run build` - curriculum validation, typecheck, production bundle in `dist/`.
 - `npm run preview` - serve the production bundle locally.
+- `npm run check:curriculum` - validate all 15 backend and 15 frontend locale files.
+- `npm run check:visual` - route/state visual and contrast regression check.
+- `npm run check:scenarios` - live lesson scenarios across paths and locales.
 
 ## Environment
 
@@ -88,10 +91,14 @@ server-backed screens.
 
 ## Internationalization
 
-Russian is the default. Uzbek and English are complete. All user-facing copy
-lives in `src/i18n/*.ts`; no UI text is hardcoded in components. Technical
-topic titles stay in English, including in the Uzbek interface. Language is
-persisted in `localStorage` and applied to `document.documentElement.lang`.
+Russian is the default. Uzbek and English are complete. All user-facing UI copy
+lives in `src/i18n/*.ts`; no UI text is hardcoded in components. Curriculum
+titles and descriptions come from `src/mocks/roadmaps/{pathId}/{locale}.json`,
+byte-identical snapshots of the backend catalog. Uzbek uses natural Uzbek Latin
+grammar while keeping common software terms unchanged. Language is persisted
+in `localStorage`, applied to `document.documentElement.lang`, sent as
+`Accept-Language`, and switching it invalidates cached localized queries so
+titles update immediately. Progress stays tied to stable topic IDs.
 
 ## Structure
 
@@ -102,7 +109,7 @@ src/features/     landing, auth, dashboard, paths, lesson, AI, IDE,
                   projects, gamification, account, admin, static pages
 src/i18n/         dictionaries and locale provider
 src/lib/api/      typed client and endpoint services
-src/mocks/        curriculum snapshot and labelled public examples
+src/mocks/roadmaps/  per-path per-locale curriculum snapshots; other labelled examples
 src/store/        auth, learning, and UI state
 src/styles/       design tokens and global styles
 public/brand/     official TMW monogram
@@ -119,10 +126,12 @@ contrast.
 
 ## Deployment
 
-Build with `npm run build`; serve `dist/` with any static host. Configure SPA
-fallback to `index.html` for client routes such as `/app/leaderboard`. Set
-`VITE_API_BASE_URL` for the target backend and allow the deployed origin in
-backend CORS.
+Build with `npm run build`; serve `dist/` with any static host. The build runs
+`npm run check:curriculum` first and fails on any missing/mismatched locale
+file. Configure SPA fallback to `index.html` for client routes such as
+`/app/leaderboard`. Set `VITE_API_BASE_URL` for the target backend and allow the
+deployed origin in backend CORS. Keep frontend roadmap snapshots in sync with
+the backend `LearningPath` catalog on every curriculum change.
 
 For production, run the backend and isolated code runner as Docker services.
 Do not enable the local non-isolated execution fallback in a production
